@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션그래픽 용어 실험실 ver5</title>
+<meta name="claude:search" content="모션그래픽 용어 80여 개를 직접 움직여 보며 익히고, 정한 값을 CSS·JS와 After Effects용 코드로 복사하는 인터랙티브 실험실입니다. 이징, 바운스, 스프링, 스태거, 켄 번스, 패럴랙스, 돌리 줌, 매치 컷, 비네팅, 타입라이터, 프레임 드랍, 모션 블러, 미키 마우징, 스톱모션 데모를 슬라이더로 조정합니다. 밝은 배경 위 반투명 유리 카드에 데모가 놓인 애플 홈페이지풍 애니메이션 원칙 놀이터이자 이징 커브 편집기입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--glass:light-dark(rgba(255,255,255,.58),rgba(44,44,48,.5));--edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--acc:light-dark(#0071e3,#2997ff);--chip:light-dark(rgba(0,113,227,.09),rgba(41,151,255,.16));--field:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 20%,light-dark(rgba(0,113,227,.22),rgba(0,113,227,.35)),transparent 70%),radial-gradient(35% 30% at 85% 35%,light-dark(rgba(191,90,242,.2),rgba(191,90,242,.3)),transparent 70%),radial-gradient(40% 35% at 50% 90%,light-dark(rgba(255,159,10,.16),rgba(255,159,10,.22)),transparent 70%);filter:blur(20px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{padding:clamp(56px,9vw,110px) 0 clamp(36px,5vw,56px);text-align:center}
+header h1{font:700 clamp(40px,7vw,76px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:-.035em;margin:0 0 16px}
+header h1 b{font-weight:700;background:linear-gradient(90deg,#0071e3,#bf5af2 55%,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 auto;max-width:40em;color:var(--mut);font-size:clamp(17px,2vw,21px);line-height:1.45}
+nav{position:sticky;top:0;z-index:5;background:light-dark(rgba(245,245,247,.7),rgba(22,22,23,.7));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px 0;justify-content:safe center}
+nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:980px;font-size:13px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;opacity:.85}
+nav a:hover{background:var(--line);opacity:1}
+</style>
+<header><div class="wrap">
+<h1>모션그래픽 용어 <b>실험실</b></h1>
+<p>80여 개 용어를 9개 묶음으로 나눠 직접 움직여 보는 데모입니다. 슬라이더와 옵션을 바꾸면 바로 반영되고, 정한 값은 카드마다 웹(CSS·JS)과 영상 툴용 코드로 바로 복사할 수 있습니다.</p>
+</div></header>
+<nav aria-label="섹션"><div class="wrap scroll" id="nav"></div></nav>
+
+<style>
+section{padding:56px 0 8px}
+section h2{font:700 clamp(28px,4vw,44px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:-.025em;margin:0 0 8px;text-align:center}
+.lede{margin:0 auto 10px;color:var(--mut);text-align:center;font-size:19px;max-width:36em}
+.card{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:6px;padding:12px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border:1px solid var(--edge);border-radius:30px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 60px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.45));margin:24px 0}
+@media(max-width:880px){.card{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:881px){.stage{position:sticky;top:72px;align-self:start}}
+.stage{background:#1c1c1e;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.stage canvas{width:100%;aspect-ratio:16/9;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center;margin-top:auto}
+.bar button{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f5f5f7;cursor:pointer;font-size:15px}
+.bar button:hover{background:rgba(255,255,255,.18)}
+.bar button.pl{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600}
+.bar button.pl:hover{background:#0077ed}
+.bar .tm{margin-left:auto;color:#98989d;font-size:13px;font-variant-numeric:tabular-nums}
+.side{padding:14px 16px 10px}
+.side h3{margin:0 0 10px;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{background:var(--chip);color:var(--acc);font-size:13px;font-weight:600;padding:4px 12px;border-radius:980px}
+.ds{margin:0 0 6px;font-size:15px;color:var(--mut);line-height:1.55}
+.ctl label{display:block;font-size:14px;margin:14px 0 0;color:var(--ink)}
+.ctl .lr{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:2px 0 0}
+.ctl select,.ctl input[type=text]{display:block;width:100%;margin-top:6px;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+.ctl select option{background:light-dark(#fff,#2c2c2e);color:light-dark(#1d1d1f,#f5f5f7)}
+.ctl label.ck{display:flex;align-items:center;gap:10px;min-height:40px}
+.ctl .ck input{width:20px;height:20px;accent-color:var(--acc)}
+.ex{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.side .copy{margin-top:12px;min-height:44px;padding:0 18px;border-radius:980px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.side ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mut);columns:2;column-gap:20px}
+.side ol .on{color:var(--acc);font-weight:600}
+.exp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.exh{margin:0 0 8px;font-size:14px;font-weight:600}
+.tabs{display:inline-flex;padding:3px;border-radius:980px;background:var(--line);gap:2px}
+.tab{border:0;background:transparent;color:var(--ink);padding:0 14px;min-height:40px;border-radius:980px;font-size:13px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--field);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:600}
+pre.code{margin:10px 0 0;max-height:300px;overflow:auto;background:#1c1c1e;color:#e5e5ea;border-radius:14px;padding:14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.cprow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cp{min-height:44px;padding:0 20px;border-radius:980px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.cpmsg{font-size:13px;color:var(--mut)}
+</style>
+<main class="wrap" id="demos"></main>
+
+<style>
+footer{margin-top:64px;padding:40px 0 56px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+footer h2{color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+footer table{border-collapse:collapse;width:100%;margin-top:12px}
+footer td,footer th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+footer th{color:var(--ink);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<footer><div class="wrap"><p>모든 애니메이션과 장면 그림은 이 페이지에서 코드로 직접 그린 것입니다.</p></div></footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const S={bg:'#1c1c1e',ink:'#f5f5f7',mut:'#98989d',dim:'#3a3a3c',acc:'#0a84ff',sup:'#64d2ff',gold:'#ffd60a',vio:'#bf5af2'};
+const PAL=[S.acc,S.sup,S.gold,S.vio];
+const FONT='-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,fr=x=>x-Math.floor(x);
+const rnd=i=>fr(Math.sin(i*127.1+311.7)*43758.5453);
+const EZ={lin:t=>t,in:t=>t*t*t,out:t=>1-(1-t)**3,io:t=>t<.5?4*t*t*t:1-((2-2*t)**3)/2,back:t=>{const c=1.70158,u=t-1;return 1+(c+1)*u*u*u+c*u*u}};
+function dot(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2);c.fill()}
+function txt(c,s,x,y,f=S.mut,z=12,a='left',w=500){c.fillStyle=f;c.font=`${w} ${z}px ${FONT}`;c.textAlign=a;c.textBaseline='middle';c.fillText(s,x,y)}
+function ln(c,x1,y1,x2,y2,s,w=1,d){c.strokeStyle=s;c.lineWidth=w;c.setLineDash(d||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+function dia(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();c.fill()}
+function rr(c,x,y,w,h,r,f){c.fillStyle=f;c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));else c.rect(x,y,w,h);c.fill()}
+function poly(c,pts,f){c.fillStyle=f;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by,sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t;return x=>{if(x<=0)return 0;if(x>=1)return 1;let a=0,b=1,t=x;for(let i=0;i<24;i++){t=(a+b)/2;if(sx(t)<x)a=t;else b=t}return sy(t)}}
+const cache=new Map();function memo(k,fn){if(!cache.has(k)){if(cache.size>300)cache.clear();cache.set(k,fn())}return cache.get(k)}
+function off(w,h,draw,key){return memo('img'+key+w+'x'+h,()=>{const o=document.createElement('canvas');o.width=w;o.height=h;draw(o.getContext('2d'),w,h);return o})}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){AC=null}return AC}
+function blip(f=1000,d=.06,v=.25){const a=AC;if(!a||a.state!=='running')return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d+.02)}
+
+/* 장면 그림 */
+function sceneDay(c,w,h){const g=c.createLinearGradient(0,0,0,h*.62);g.addColorStop(0,'#7fc3e8');g.addColorStop(1,'#f6d9a8');c.fillStyle=g;c.fillRect(0,0,w,h);
+dot(c,w*.75,h*.28,h*.15,'rgba(255,241,196,.3)');dot(c,w*.75,h*.28,h*.08,'#fff1c4');
+const ridge=(base,a1,f1,col,s)=>{const p=[[0,h]];for(let i=0;i<=60;i++){const x=i/60*w;p.push([x,h*base-h*(Math.sin(x/w*f1+s)*a1+Math.sin(x/w*f1*2.3+s*2)*a1*.4+a1)])}p.push([w,h]);poly(c,p,col)};
+ridge(.56,.07,7,'#9db0cf',1);ridge(.64,.05,11,'#6f8f9c',3);
+c.fillStyle='#6fb2cf';c.fillRect(0,h*.66,w,h*.1);c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<14;i++)c.fillRect(rnd(i)*w,h*(.68+rnd(i+.5)*.06),w*.05,2);
+c.fillStyle='#6f9a52';c.fillRect(0,h*.75,w,h*.25);
+const hx=w*.25,hy=h*.74;c.fillStyle='#e9e2d0';c.fillRect(hx-w*.045,hy-h*.11,w*.09,h*.11);poly(c,[[hx-w*.058,hy-h*.11],[hx,hy-h*.19],[hx+w*.058,hy-h*.11]],'#c2452d');c.fillStyle='#3b4a5e';c.fillRect(hx-w*.014,hy-h*.075,w*.028,h*.04);
+[[.08,.78,1],[.14,.8,.8],[.42,.79,1.1],[.5,.82,.8],[.88,.8,1.2],[.94,.83,.9]].forEach(([x,y,s])=>{poly(c,[[w*x-w*.025*s,h*y],[w*x,h*y-h*.14*s],[w*x+w*.025*s,h*y]],'#2f5e3e');c.fillStyle='#5a3d2a';c.fillRect(w*x-2*s,h*y,4*s,h*.02)})}
+function sceneNight(c,w,h){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#33386a');c.fillStyle=g;c.fillRect(0,0,w,h);
+for(let i=0;i<160;i++)dot(c,rnd(i)*w,rnd(i+.37)*h*.7,rnd(i+.71)*1.6+.4,`rgba(255,250,230,${.3+rnd(i+.9)*.7})`);
+dot(c,w*.72,h*.26,h*.16,'rgba(244,236,208,.12)');dot(c,w*.72,h*.26,h*.085,'#f4ecd0');
+const ridge=(base,a1,f1,col,s)=>{const p=[[0,h]];for(let i=0;i<=60;i++){const x=i/60*w;p.push([x,h*base-h*(Math.sin(x/w*f1+s)*a1+a1)])}p.push([w,h]);poly(c,p,col)};
+ridge(.72,.05,6,'#1c2450',2);ridge(.84,.04,9,'#0f1430',5);
+for(let i=0;i<9;i++){c.fillStyle='#f5c443';c.fillRect(w*(.1+rnd(i+3)*.8),h*(.8+rnd(i+4)*.1),4,5)}}
+
+const R=(k,l,min,max,s,v,u='')=>({t:'r',k,l,min,max,s,v,u}),SEL=(k,l,o,v)=>({t:'s',k,l,o,v}),CHK=(k,l,v)=>({t:'c',k,l,v}),TX=(k,l,v)=>({t:'x',k,l,v});
+
+const SEC=[['s8','1. 애니메이션의 원칙과 역사','고전 애니메이션에서 시작된 기본기입니다.'],['s1','2. 타이밍과 이징','움직임의 속도가 시간에 따라 어떻게 변하는지를 다룹니다.'],['s2','3. 물리감과 생동감','실제 물체처럼 튀고, 출렁이고, 숨 쉬고, 모양을 바꾸게 합니다.'],['s3','4. 여러 요소를 순서대로 움직이기','같은 동작을 시차를 두고 이어 붙입니다.'],['s9','5. 등장, 강조, 퇴장','화면 요소의 시작, 주목, 끝을 설계합니다.'],['s6','6. 텍스트 모션','글자가 화면에 나타나고 말하듯 움직이는 방식입니다.'],['s4','7. 카메라 무빙과 공간감','보이는 창을 옮기고 확대해 시선과 공간감을 만듭니다.'],['s5','8. 편집, 전환, 화면 처리','장면과 장면을 잇는 방법, 그리고 시선을 모으는 처리입니다.'],['s7','9. 프레임과 질감','초당 장수, 잔상, 입자와 질감이 화면의 인상을 정합니다.']];
+
+/* ---------- 데모 정의 ---------- */
+const PRE={ease:[.25,.1,.25,1],in:[.42,0,1,1],out:[0,0,.58,1],io:[.42,0,.58,1],back:[.34,1.56,.64,1],snap:[.1,.9,.2,1]};
+function rampTab(p){return memo('ramp'+[p.slow,p.pos,p.wid,p.soft],()=>{const N=400,A=[0],h=p.wid/2,e=h*p.soft;const r=x=>{const d=Math.abs(x-p.pos);let b=0;if(d<=h-e)b=1;else if(d<h){const q=(h-d)/e;b=q*q*(3-2*q)}return 1-(1-p.slow)*b};for(let i=0;i<N;i++)A.push(A[i]+1/N/r((i+.5)/N));return{T:A[N],A,r,N}})}
+function bnc(p){return memo('b'+[p.e,p.n,p.T],()=>{const s=[{t0:0,d:p.T,pk:1,fall:1}];let t0=p.T;for(let i=1;i<=p.n;i++){const d=2*p.T*p.e**i;s.push({t0,d,pk:p.e**(2*i)});t0+=d}return{s,end:t0}})}
+function bh(p,t){const {s,end}=bnc(p);if(t<0)return 1;if(t>=end)return 0;for(const g of s)if(t<g.t0+g.d){const q=(t-g.t0)/g.d;return g.fall?1-q*q:g.pk*4*q*(1-q)}return 0}
+function spr(p){return memo('s'+[p.k,p.z,p.m],()=>{let x=0,v=0,mx=0;const a=[0],dt=1/240;for(let i=0;i<240*6;i++){const f=-p.k*(x-1)-p.z*v;v+=f/p.m*dt;x+=v*dt;a.push(x);mx=Math.max(mx,x);if(i>30&&Math.abs(x-1)<.001&&Math.abs(v)<.002)break}return{a,mx,dt}})}
+const VO=[[1.2,2.8],[4,4.8],[5.4,7]],inV=t=>VO.some(([a,b])=>t>=a&&t<b);
+function duckCurve(p){return memo('d'+[p.depth,p.att,p.rel],()=>{const dt=1/120,a=[];let g=0;for(let i=0;i<=960;i++){const t=i*dt,tg=inV(t)?p.depth:0;if(g>tg)g=Math.max(tg,g+p.depth/p.att*dt);else g=Math.min(tg,g-p.depth/p.rel*dt);a.push(g)}return a})}
+function tyT(p){return memo('ty'+p.txt+[p.cps,p.jit,p.pun],()=>{const ch=Array.from(p.txt||' '),T=[];let t=.4;const b=1/p.cps;for(let i=0;i<ch.length;i++){T.push(t);t+=b*(1+p.jit*(rnd(i+1)*2-1)*.9);if(p.pun&&/[.,!?…:;]/.test(ch[i]))t+=b*5}return{ch,T,end:t}})}
+const SC=[(c,W,H)=>{c.fillStyle='#ff9f0a';c.fillRect(0,0,W,H);dot(c,W*.62,H*.42,H*.26,'#f6e7c8');c.fillStyle='#2b1a14';c.fillRect(0,H*.78,W,H*.22);txt(c,'장면 A',W*.05,H*.1,'#2b1a14',Math.max(13,W/36),'left',700)},
+(c,W,H)=>{c.fillStyle='#39c6c0';c.fillRect(0,0,W,H);for(let i=0;i<6;i++){c.fillStyle='#2aa39e';c.fillRect(0,i*H/6,W,H/14)}poly(c,[[W*.3,H*.86],[W*.5,H*.24],[W*.7,H*.86]],'#14151a');txt(c,'장면 B',W*.05,H*.1,'#14151a',Math.max(13,W/36),'left',700)},
+(c,W,H)=>{c.fillStyle='#1d2147';c.fillRect(0,0,W,H);for(let i=0;i<50;i++)dot(c,rnd(i+9)*W,rnd(i+19)*H,1.4,'#f2efe8');dot(c,W*.3,H*.5,H*.2,'#f5c443');c.fillStyle='#0f1226';c.fillRect(W*.55,H*.3,W*.3,H*.5);txt(c,'장면 C',W*.05,H*.1,'#f2efe8',Math.max(13,W/36),'left',700)}];
+function blob(c,x,y,R,ang,seed,boil){c.fillStyle='#e08a5a';c.beginPath();for(let v=0;v<=24;v++){const a=v/24*Math.PI*2,rr2=R*(1+(boil?(rnd(seed*31+v%24)-.5)*boil:0));const px=x+Math.cos(a)*rr2,py=y+Math.sin(a)*rr2*.92;v?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill();
+const ex=Math.cos(ang)*R*.35;dot(c,x+ex-R*.22,y-R*.15,R*.13,'#14151a');dot(c,x+ex+R*.22,y-R*.15,R*.13,'#14151a');dot(c,x+Math.cos(ang+1.2)*R*.6,y+Math.sin(ang+1.2)*R*.5,R*.1,'#b8643c')}
+
+const D=[
+/* 1. 타이밍 */
+{id:'ease4',sec:'s1',title:'키프레임과 이즈 인·아웃 비교',terms:['키프레임','보간','리니어','이즈 인','이즈 아웃','이즈 인 아웃'],
+desc:'노란 마름모가 키프레임(시작과 끝)입니다. 네 공은 같은 시간에 같은 거리를 가지만 속도를 나누는 방식이 다릅니다. 흐린 점은 1초에 12번 찍은 위치로, 점 사이가 넓을수록 빠른 구간입니다.',
+ctl:[R('dur','길이',.3,4,.1,1.6,'초'),R('k','가속·감속 강도',1.2,5,.1,3),CHK('ghost','프레임 간격 점 표시',true),CHK('key','키프레임 표시',true)],
+dur:p=>p.dur,
+draw(c,W,H,t,p){const u=cl(t/p.dur),x0=W*.26,x1=W*.93,rh=H/4,k=p.k,cols=['#c9c6bd',S.sup,S.acc,S.gold],
+L=[['리니어',x=>x],['이즈 인',x=>x**k],['이즈 아웃',x=>1-(1-x)**k],['이즈 인 아웃',x=>x<.5?((2*x)**k)/2:1-((2-2*x)**k)/2]];
+L.forEach(([n,f],i)=>{const y=rh*(i+.5);txt(c,n,W*.03,y,S.ink,Math.max(11,W/46));ln(c,x0,y,x1,y,S.dim,2);
+if(p.key){dia(c,x0,y,7,S.gold);dia(c,x1,y,7,S.gold)}
+if(p.ghost){const n2=Math.floor(u*p.dur*12+1e-6);for(let j=0;j<=n2;j++)dot(c,lerp(x0,x1,f(cl(j/(p.dur*12)))),y,2.5,'rgba(242,239,232,.45)')}
+dot(c,lerp(x0,x1,f(u)),y,Math.min(13,rh*.26),cols[i])})}},
+
+{id:'bez',sec:'s1',title:'이징 커브 직접 만들기',terms:['이징','이즈 인 아웃','cubic-bezier','그래프 에디터 (속도 그래프)'],
+desc:'왼쪽 그래프의 가로는 시간, 세로는 진행 정도입니다. 노란 핸들 두 개를 슬라이더로 옮겨 곡선을 바꿔 보세요. 세로 값을 1보다 크게 하면 목표를 지나쳤다 돌아오는 오버슈트가 생깁니다.',
+ctl:[SEL('pre','프리셋',[['io','ease-in-out'],['ease','ease (CSS 기본)'],['in','ease-in'],['out','ease-out'],['back','오버슈트 (back)'],['snap','급출발 후 긴 감속'],['custom','직접 조정']],'io'),R('x1','핸들 1 가로 (x1)',0,1,.01,.42),R('y1','핸들 1 세로 (y1)',-.6,1.6,.01,0),R('x2','핸들 2 가로 (x2)',0,1,.01,.58),R('y2','핸들 2 세로 (y2)',-.6,1.6,.01,1),R('dur','길이',.3,4,.1,1.4,'초')],
+extra:'<button class="copy" type="button">CSS 값 복사</button>',
+dur:p=>p.dur,
+setup(d){d.on('pre',v=>{if(PRE[v])['x1','y1','x2','y2'].forEach((k,i)=>d.set(k,PRE[v][i]))});['x1','y1','x2','y2'].forEach(k=>d.on(k,()=>d.set('pre','custom')));
+const b=d.el.querySelector('.copy');b.onclick=async()=>{const s=`cubic-bezier(${[d.p.x1,d.p.y1,d.p.x2,d.p.y2].join(', ')})`;try{await navigator.clipboard.writeText(s);b.textContent='복사했습니다'}catch(e){b.textContent=s}setTimeout(()=>b.textContent='CSS 값 복사',1800)}},
+draw(c,W,H,t,p){const u=cl(t/p.dur),f=bez(p.x1,p.y1,p.x2,p.y2),top=H*.06,bot=H*.94,gh=bot-top,gw=gh/1.6,gx=W*.07,X=v=>gx+v*gw,Y=v=>bot-(v+.3)/1.6*gh;
+c.strokeStyle=S.dim;c.lineWidth=1;c.strokeRect(X(0),Y(1),gw,Y(0)-Y(1));
+ln(c,X(0),Y(0),X(p.x1),Y(p.y1),S.mut,1.5);ln(c,X(1),Y(1),X(p.x2),Y(p.y2),S.mut,1.5);
+c.strokeStyle=S.sup;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=80;i++){const x=i/80;i?c.lineTo(X(x),Y(f(x))):c.moveTo(X(x),Y(f(x)))}c.stroke();
+dot(c,X(p.x1),Y(p.y1),6,S.gold);dot(c,X(p.x2),Y(p.y2),6,S.gold);ln(c,X(u),Y(0),X(u),Y(f(u)),'rgba(255,90,54,.4)',1);dot(c,X(u),Y(f(u)),6,S.acc);
+txt(c,'시간 →',X(1),Y(0)+12,S.mut,11,'right');
+const a=X(1)+W*.08,b=W*.93,y=H*.36;ln(c,a,y,b,y,S.dim,2);dia(c,a,y,6,S.gold);dia(c,b,y,6,S.gold);dot(c,lerp(a,b,f(u)),y,Math.min(15,H*.05),S.acc);
+c.save();c.translate((a+b)/2,H*.64);c.rotate(f(u)*Math.PI);rr(c,-H*.07,-H*.07,H*.14,H*.14,6,S.sup);c.restore();
+txt(c,`cubic-bezier(${[p.x1,p.y1,p.x2,p.y2].map(v=>+v.toFixed(2)).join(', ')})`,a,H*.88,S.ink,Math.max(11,W/54))}},
+
+{id:'ramp',sec:'s1',title:'스피드 램프',terms:['스피드 램프'],
+desc:'한 장면 안에서 재생 속도를 바꿉니다. 회색 구간에서 슬로모션이 걸리고, 아래 그래프가 위치별 재생 속도를 보여줍니다. 전환 부드러움을 0으로 하면 속도가 뚝 끊기듯 바뀝니다.',
+ctl:[R('base','원래 길이',1,5,.1,2.4,'초'),R('slow','느려지는 속도',.05,1,.05,.2,'배속'),R('pos','램프 위치',.2,.8,.01,.5),R('wid','램프 구간 폭',.1,.6,.01,.3),R('soft','전환 부드러움',0,1,.05,.6)],
+dur:p=>rampTab(p).T*p.base,
+draw(c,W,H,t,p){const R2=rampTab(p),tt=t/p.base;let x=1;if(tt<R2.T){let a=0,b=R2.N;while(b-a>1){const m=(a+b)>>1;if(R2.A[m]<=tt)a=m;else b=m}x=(a+(tt-R2.A[a])/(R2.A[a+1]-R2.A[a]))/R2.N}
+const L=W*.08,Rr=W*.92,y=H*.3,X=v=>lerp(L,Rr,v);c.fillStyle='rgba(255,255,255,.07)';c.fillRect(X(p.pos-p.wid/2),y-H*.1,X(p.pos+p.wid/2)-X(p.pos-p.wid/2),H*.2);
+ln(c,L,y,Rr,y,S.dim,2);for(let i=1;i<6;i++)dot(c,X(cl(x-i*.012*R2.r(x))),y,9-i,`rgba(255,90,54,${.35-i*.05})`);dot(c,X(x),y,Math.min(14,H*.045),S.acc);
+const g0=H*.56,g1=H*.88;c.fillStyle='rgba(57,198,192,.22)';c.beginPath();c.moveTo(L,g1);for(let i=0;i<=100;i++){const v=i/100;c.lineTo(X(v),lerp(g1,g0,R2.r(v)))}c.lineTo(Rr,g1);c.fill();
+c.strokeStyle=S.sup;c.lineWidth=2;c.beginPath();for(let i=0;i<=100;i++){const v=i/100;i?c.lineTo(X(v),lerp(g1,g0,R2.r(v))):c.moveTo(X(v),lerp(g1,g0,R2.r(v)))}c.stroke();
+ln(c,X(x),g0,X(x),g1,S.acc,2);txt(c,'재생 속도',L,g0-12,S.mut,11);txt(c,`현재 ${R2.r(x).toFixed(2)}×`,Rr,g0-12,S.ink,Math.max(12,W/50),'right',700)}},
+
+/* 2. 물리감 */
+{id:'bounce',sec:'s2',title:'바운스',terms:['바운스','스쿼시 앤 스트레치'],
+desc:'떨어진 공이 튈 때마다 높이와 시간이 줄어듭니다. 탄성이 높을수록 오래 튀고, 스쿼시 앤 스트레치를 켜면 착지 순간 납작해지고 빠를 때 길쭉해집니다.',
+ctl:[R('e','탄성 (반발 계수)',.2,.9,.05,.6),R('n','튀는 횟수',1,8,1,4,'번'),R('T','첫 낙하 시간',.3,1.5,.05,.6,'초'),CHK('sq','스쿼시 앤 스트레치',true)],
+dur:p=>bnc(p).end+.3,
+draw(c,W,H,t,p){const end=bnc(p).end,gr=H*.86,top=H*.1,R0=H*.06,vmax=2/p.T,X=tt=>lerp(W*.12,W*.88,cl(tt/(end+.3))),Yh=h=>gr-R0-h*(gr-top-2*R0);
+ln(c,0,gr,W,gr,S.mut,2);
+for(let j=8;j>=1;j--){const tj=t-j/15;if(tj<0)continue;dot(c,X(tj),Yh(bh(p,tj)),R0*.35,`rgba(242,239,232,${.25-j*.025})`)}
+const h=bh(p,t),v=(bh(p,t+.008)-bh(p,t-.008))/.016,sp=cl(Math.abs(v)/vmax),imp=t<end?cl(1-h/.035)*cl(sp*1.6):0;
+let sy=1,sx=1;if(p.sq){sy=(1+.3*sp*(1-imp))*(1-.42*imp);sx=1/sy}
+c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(X(t),gr+2,R0*(1.3-h*.6),R0*.22,0,0,Math.PI*2);c.fill();
+const cy=Math.min(Yh(h),gr-R0*sy);c.fillStyle=S.acc;c.beginPath();c.ellipse(X(t),cy,R0*sx,R0*sy,0,0,Math.PI*2);c.fill()}},
+
+{id:'spring',sec:'s2',title:'스프링',terms:['스프링','오버슈트'],
+desc:'목표 지점(점선)을 지나쳤다가 되돌아오며 출렁인 뒤 멈춥니다. 강성을 올리면 빨라지고, 감쇠를 내리면 더 많이 출렁이며, 질량을 올리면 묵직해집니다.',
+ctl:[R('k','강성 (stiffness)',20,400,5,170),R('z','감쇠 (damping)',1,40,.5,10),R('m','질량 (mass)',.5,5,.1,1)],
+dur:p=>spr(p).a.length*spr(p).dt+.3,
+draw(c,W,H,t,p){const {a,mx,dt}=spr(p),i=Math.min(a.length-1,Math.floor(t/dt)),x=a[i],x0=W*.14,x1=W*.72,y=H*.25,bw=H*.14,bx=lerp(x0,x1,x);
+ln(c,x1+bw/2,H*.08,x1+bw/2,H*.42,S.gold,1.5,[5,5]);c.fillStyle=S.dim;c.fillRect(W*.03,H*.1,6,H*.3);
+c.strokeStyle=S.mut;c.lineWidth=2;c.beginPath();c.moveTo(W*.03+6,y);const zz=12;for(let k=1;k<=zz;k++)c.lineTo(lerp(W*.03+6,bx,k/zz),y+(k%2?-1:1)*H*.04*(k<zz?1:0));c.stroke();
+rr(c,bx,y-bw/2,bw,bw,8,S.acc);
+const L=W*.08,Rr=W*.94,g0=H*.52,g1=H*.9,ym=Math.max(1.2,mx*1.05),X=k=>lerp(L,Rr,k/(a.length-1)),Y=v=>lerp(g1,g0,v/ym);
+ln(c,L,Y(1),Rr,Y(1),S.gold,1,[5,5]);ln(c,L,g1,Rr,g1,S.dim,1);
+c.strokeStyle=S.sup;c.lineWidth=2;c.beginPath();for(let k=0;k<a.length;k+=2)k?c.lineTo(X(k),Y(a[k])):c.moveTo(X(k),Y(a[k]));c.stroke();dot(c,X(i),Y(x),5,S.acc);
+txt(c,`오버슈트 ${Math.max(0,(mx-1)*100).toFixed(0)}% · 멈출 때까지 ${(a.length*dt).toFixed(2)}초`,L,g0-12,S.ink,Math.max(11,W/54),'left',600)}},
+
+{id:'drift',sec:'s2',title:'슬로 드리프트',terms:['슬로 드리프트'],
+desc:'거의 느껴지지 않을 만큼 천천히 움직여서 정지된 그림에 생기를 줍니다. 왼쪽 정지 화면과 오른쪽을 비교해 보세요. 크기를 키울수록 움직임이 드러납니다.',
+ctl:[R('amt','움직임 크기',0,20,.5,6,'%'),R('per','한 주기',4,30,1,12,'초'),SEL('mode','움직임 종류',[['zoom','천천히 확대'],['pan','좌우로 흐름'],['float','둥실 떠다님']],'zoom'),CHK('cmp','정지 화면과 나란히 비교',true)],
+dur:p=>p.per,hold:0,
+draw(c,W,H,t,p){const img=off(Math.round(W*1.5),Math.round(H*1.5),sceneNight,'night'),ph=(1-Math.cos(2*Math.PI*t/p.per))/2,a=p.amt/100;
+const view=(x0,w0)=>{let s=1,dx=0,dy=0;if(p.mode==='zoom')s=1+a*ph;else{s=1+a;if(p.mode==='pan')dx=(ph-.5)*a*W*.95;else{dx=Math.sin(2*Math.PI*t/p.per)*a*W*.45;dy=Math.sin(4*Math.PI*t/p.per)*a*H*.3}}
+c.save();c.beginPath();c.rect(x0,0,w0,H);c.clip();c.translate(W/2+dx,H/2+dy);c.scale(s,s);c.drawImage(img,-W/2,-H/2,W,H);c.restore()};
+if(p.cmp){c.save();c.beginPath();c.rect(0,0,W/2,H);c.clip();c.drawImage(img,0,0,W,H);c.restore();view(W/2,W/2);ln(c,W/2,0,W/2,H,S.bg,3);txt(c,'정지',12,18,S.ink,13,'left',700);txt(c,'슬로 드리프트',W/2+12,18,S.ink,13,'left',700)}else view(0,W)}},
+
+{id:'duck',sec:'s2',title:'더킹',terms:['더킹'],
+desc:'대사(위쪽 블록)가 나오는 동안 배경음악 볼륨을 자동으로 낮췄다가 끝나면 되돌립니다. 어택은 내려가는 시간, 릴리스는 돌아오는 시간입니다. 소리로 듣기를 켜면 단순한 화음과 버즈음으로 들려줍니다.',
+ctl:[R('depth','줄이는 정도',-24,-3,1,-12,' dB'),R('att','어택',.02,1,.02,.16,'초'),R('rel','릴리스',.1,2,.05,.6,'초'),CHK('snd','소리로 듣기',false)],
+dur:()=>8,hold:0,
+setup(d){d.on('snd',v=>{if(v)ac();else d.stop()});d.stop=()=>{if(d.au){d.au.mg.gain.value=0;d.au.vg.gain.value=0}}},
+draw(c,W,H,t,p,d){const tt=t%8,cur=duckCurve(p),i=Math.min(960,Math.floor(tt*120)),a=W*.06,b=W*.95,X=s=>lerp(a,b,s/8);
+txt(c,'대사',a,H*.08,S.ink,12,'left',600);VO.forEach(([s,e])=>rr(c,X(s),H*.13,X(e)-X(s),H*.1,4,S.sup));
+const gt=H*.4,gb=H*.84,Y=db=>gt+(-db/24)*(gb-gt);txt(c,'배경음악 볼륨',a,H*.32,S.ink,12,'left',600);
+ln(c,a,Y(0),b,Y(0),S.dim,1,[4,4]);ln(c,a,Y(-24),b,Y(-24),S.dim,1);txt(c,'0 dB',b,Y(0)-9,S.mut,10,'right');txt(c,'−24 dB',b,Y(-24)+10,S.mut,10,'right');
+c.fillStyle='rgba(255,90,54,.25)';c.beginPath();c.moveTo(a,gb);for(let k=0;k<=960;k+=4)c.lineTo(X(k/120),Y(cur[k]));c.lineTo(b,gb);c.fill();
+c.strokeStyle=S.acc;c.lineWidth=2;c.beginPath();for(let k=0;k<=960;k+=4)k?c.lineTo(X(k/120),Y(cur[k])):c.moveTo(X(k/120),Y(cur[k]));c.stroke();
+ln(c,X(tt),H*.1,X(tt),gb,S.ink,1.5);txt(c,`현재 음악 ${cur[i].toFixed(1)} dB`,b,H*.94,S.ink,Math.max(11,W/54),'right',700);
+if(p.snd&&d.playing&&AC&&AC.state==='running'){if(!d.au){const A=AC,mg=A.createGain(),vg=A.createGain();mg.gain.value=0;vg.gain.value=0;mg.connect(A.destination);vg.connect(A.destination);[220,277.18,329.63].forEach(f=>{const o=A.createOscillator();o.frequency.value=f;o.connect(mg);o.start()});const o=A.createOscillator(),bp=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=140;bp.type='bandpass';bp.frequency.value=900;bp.Q.value=2;o.connect(bp).connect(vg);o.start();d.au={mg,vg}}
+d.au.mg.gain.setTargetAtTime(.07*10**(cur[i]/20),AC.currentTime,.01);d.au.vg.gain.setTargetAtTime(inV(tt)?.05*(.6+.4*Math.sin(tt*28)):0,AC.currentTime,.01)}else d.stop()}},
+
+/* 3. 스태거 */
+{id:'stagger',sec:'s3',title:'스태거와 캐스케이드',terms:['스태거','캐스케이드'],
+desc:'같은 등장 동작을 요소마다 조금씩 늦게 시작합니다(스태거). 목록에서 위에서부터 차례로 흘러내리면 캐스케이드라고 부릅니다. 시차를 0으로 하면 모두 동시에 움직입니다.',
+ctl:[R('n','요소 개수',3,48,1,20,'개'),R('dl','시차',0,300,5,60,' ms'),R('dur','요소별 길이',.15,1.5,.05,.5,'초'),SEL('lay','배치',[['grid','격자'],['list','목록'],['ring','원형'],['row','가로 한 줄']],'grid'),SEL('ord','순서',[['seq','순서대로'],['center','가운데부터 퍼짐'],['diag','대각선'],['rand','무작위']],'seq'),SEL('fx','등장 방식',[['up','아래에서 올라오기'],['scale','커지며 등장'],['rot','회전하며 등장'],['drop','위에서 떨어지기']],'up'),SEL('ez','이징',[['out','이즈 아웃'],['back','오버슈트'],['lin','리니어']],'out')],
+dur:p=>{const n=p.n;return(p.ord==='diag'&&p.lay==='grid'?Math.ceil(Math.sqrt(n*1.78))*2:n)*p.dl/1000+p.dur+.6},
+draw(c,W,H,t,p){const n=p.n,lay=p.lay,e=EZ[p.ez],pos=[];
+if(lay==='grid'){const cols=Math.ceil(Math.sqrt(n*W/H)),rows=Math.ceil(n/cols),cw=W*.9/cols,ch=H*.86/rows;for(let i=0;i<n;i++)pos.push({x:W*.05+(i%cols+.5)*cw,y:H*.07+(Math.floor(i/cols)+.5)*ch,w:cw*.82,h:ch*.82,col:i%cols,row:Math.floor(i/cols),cols,rows})}
+else if(lay==='list'){const ch=H*.86/n;for(let i=0;i<n;i++){const w=W*.6*(.55+rnd(i)*.45);pos.push({x:W*.05+w/2,y:H*.07+(i+.5)*ch,w,h:ch*.62,col:0,row:i,cols:1,rows:n})}}
+else if(lay==='ring'){const R0=H*.36,s=Math.min(H*.16,2*Math.PI*R0/n*.8);for(let i=0;i<n;i++){const a=i/n*Math.PI*2-Math.PI/2;pos.push({x:W/2+Math.cos(a)*R0,y:H/2+Math.sin(a)*R0,w:s,h:s,col:i,row:0,cols:n,rows:1})}}
+else{const gap=W*.9/n,s=Math.min(H*.3,gap*.8);for(let i=0;i<n;i++)pos.push({x:W*.05+gap*(i+.5),y:H/2,w:s,h:s,col:i,row:0,cols:n,rows:1})}
+const rk=Array.from({length:n},(_,i)=>i).sort((a,b)=>rnd(a+.5)-rnd(b+.5)),rank=[];rk.forEach((v,i)=>rank[v]=i);
+pos.forEach((P,i)=>{let key=i;if(p.ord==='center')key=lay==='ring'?Math.min(i,n-i):Math.round(Math.hypot(P.col-(P.cols-1)/2,P.row-(P.rows-1)/2)*1.4);else if(p.ord==='diag')key=P.col+P.row;else if(p.ord==='rand')key=rank[i];
+const q0=cl((t-key*p.dl/1000)/p.dur),q=e(q0);if(q0<=0)return;c.save();c.globalAlpha=cl(q0*1.8);c.translate(P.x,P.y);
+if(p.fx==='up')c.translate(0,(1-q)*Math.max(P.h,H*.08)*1.1);else if(p.fx==='scale')c.scale(Math.max(0,q),Math.max(0,q));else if(p.fx==='rot'){c.rotate((1-q)*Math.PI*.8);const s=lerp(.3,1,q);c.scale(s,s)}else c.translate(0,-(1-q)*H*.55);
+rr(c,-P.w/2,-P.h/2,P.w,P.h,Math.min(10,P.h*.25),PAL[i%4]);c.restore()})}},
+
+/* 4. 카메라 */
+{id:'ken',sec:'s4',title:'켄 번스',terms:['켄 번스'],
+desc:'멈춰 있는 사진에 느린 확대와 이동을 걸어 살아 있는 화면처럼 만듭니다. 오른쪽 아래 작은 지도에서 지금 보이는 영역(흰 사각형)을 확인할 수 있습니다.',
+ctl:[R('z0','시작 배율',1,2.5,.05,1.05,'×'),R('z1','끝 배율',1,2.5,.05,1.6,'×'),SEL('dir','이동 방향',[['lr','왼쪽 → 오른쪽'],['rl','오른쪽 → 왼쪽'],['tb','위 → 아래'],['sun','해를 향해'],['house','집을 향해'],['cen','가운데 고정']],'house'),R('dur','길이',3,15,.5,7,'초'),SEL('ez','속도',[['io','이즈 인 아웃'],['lin','일정한 속도'],['in','이즈 인 (가속)'],['out','이즈 아웃 (감속)'],['soft','부드러운 출발 · 긴 감속'],['expo','지수 감속']],'io')],
+dur:p=>p.dur,hold:.8,
+draw(c,W,H,t,p){const IW=1600,IH=900,img=off(IW,IH,sceneDay,'day'),u=EZ[p.ez](cl(t/p.dur)),z=lerp(p.z0,p.z1,u),vw=IW/z,vh=IH/z;
+const P={lr:[[.3,.5],[.7,.5]],rl:[[.7,.5],[.3,.5]],tb:[[.5,.3],[.5,.7]],sun:[[.5,.5],[.75,.28]],house:[[.5,.5],[.25,.66]],cen:[[.5,.5],[.5,.5]]}[p.dir];
+const cx=cl(lerp(P[0][0],P[1][0],u)*IW,vw/2,IW-vw/2),cy=cl(lerp(P[0][1],P[1][1],u)*IH,vh/2,IH-vh/2);
+c.drawImage(img,cx-vw/2,cy-vh/2,vw,vh,0,0,W,H);
+const mw=W*.22,mh=mw*9/16,mx=W-mw-10,my=H-mh-10;c.fillStyle='#14151a';c.fillRect(mx-3,my-3,mw+6,mh+6);c.drawImage(img,mx,my,mw,mh);c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(mx+(cx-vw/2)/IW*mw,my+(cy-vh/2)/IH*mh,vw/IW*mw,vh/IH*mh);
+txt(c,`배율 ${z.toFixed(2)}×`,12,18,'#14151a',13,'left',700)}},
+
+{id:'para',sec:'s4',title:'패럴랙스',terms:['패럴랙스'],
+desc:'가까운 층은 빠르게, 먼 층은 느리게 움직여 깊이감을 만듭니다. 깊이 차이를 0으로 내리면 모든 층이 같은 속도가 되어 납작한 그림처럼 보입니다.',
+ctl:[R('n','레이어 수',2,5,1,4,'개'),R('dep','깊이 차이',0,1,.05,.8),R('sp','이동 속도',10,240,5,80,' px/초'),CHK('lab','레이어 속도 표시',true)],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f6c9a0');g.addColorStop(1,'#f7e6cf');c.fillStyle=g;c.fillRect(0,0,W,H);dot(c,W*.7,H*.3,H*.1,'#fff4dc');
+const C=['#c7b3c9','#9a85a8','#6b5a82','#3f3657','#1d1a2c'],n=p.n;
+for(let i=0;i<n;i++){const f=n>1?i/(n-1):1,sp=p.sp*(1-p.dep*(1-(i+1)/n)),o=t*sp,yb=lerp(H*.5,H*.86,f),A=lerp(H*.1,H*.05,f),fq=lerp(.006,.014,f)*640/W,col=C[Math.round(f*4)];
+const pts=[[0,H]];for(let x=0;x<=W+8;x+=8){const X=x+o;pts.push([x,yb-A*(1+Math.sin(X*fq+i*2)+.4*Math.sin(X*fq*2.7+i))])}pts.push([W,H]);poly(c,pts,col);
+if(i===n-1){const sp2=W*.22;for(let k=-1;k<W/sp2+2;k++){const tx=k*sp2-(o%sp2)+sp2*.3*rnd(Math.floor((o)/sp2)+k);const ty=yb-A*.6;poly(c,[[tx-H*.04,ty+H*.02],[tx,ty-H*.16],[tx+H*.04,ty+H*.02]],'#0f0d18')}}
+if(p.lab)txt(c,`×${(sp/p.sp).toFixed(2)}`,W-10,yb-A*2.2,i>=n-2?'#f2efe8':'#3f3657',12,'right',700)}}},
+
+{id:'dolly',sec:'s4',title:'돌리 줌',terms:['돌리 줌','달리 vs 줌','역방향 줌'],
+desc:'카메라는 물러나면서 렌즈는 줌인합니다(또는 반대로). 사람은 같은 크기로 남고 배경 기둥들이 다가오거나 멀어져 어지러운 듯한 긴장감이 생깁니다. 비교 방식에서 줌만, 돌리만도 볼 수 있습니다.',
+ctl:[R('amt','효과 강도',.2,1,.05,.7),R('dur','한 방향 길이',1.5,8,.5,3.5,'초'),SEL('dir','방향',[['back','물러나며 줌인 (배경이 다가옴)'],['fwd','다가가며 줌아웃 (배경이 멀어짐)']],'back'),SEL('mode','비교',[['dolly','돌리 줌'],['zoom','줌만'],['dollyonly','돌리(이동)만']],'dolly')],
+dur:p=>2*p.dur+1.2,hold:0,
+draw(c,W,H,t,p){const T=p.dur,ph=t<T?EZ.io(t/T):t<T+.6?1:t<2*T+.6?1-EZ.io((t-T-.6)/T):0;
+const dA=3,dB=3+p.amt*12,ds=p.dir==='back'?dA:dB,de=p.dir==='back'?dB:dA,d=lerp(ds,de,ph),K=H*.42/1.8;let cd,f;
+if(p.mode==='dolly'){cd=d;f=K*d}else if(p.mode==='zoom'){cd=ds;f=K*d}else{cd=d;f=K*ds}
+const cx=W/2,hy=H*.5,ch=1.6,P=(X,Y,Z)=>{const z=Z+cd;return[cx+f*X/z,hy+f*Y/z]};
+const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#2b1d3d');g.addColorStop(1,'#c96b4a');c.fillStyle=g;c.fillRect(0,0,W,hy);c.fillStyle='#3a2a2a';c.fillRect(0,hy,W,H-hy);
+for(let X=-6;X<=6;X+=2){const a=P(X,ch,Math.max(-cd+.4,-1)),b=P(X,ch,80);ln(c,a[0],a[1],b[0],b[1],'rgba(255,220,190,.18)',1)}
+for(let Z=0;Z<=80;Z+=4){const a=P(-8,ch,Z),b=P(8,ch,Z);ln(c,a[0],a[1],b[0],b[1],'rgba(255,220,190,.12)',1)}
+for(let Z=78;Z>=2;Z-=4)for(const X of[-3.2,3.2]){const a=P(X-.3,ch-6,Z),b=P(X+.3,ch,Z),fog=cl(Z/90);c.fillStyle=`rgb(${lerp(245,150,fog)|0},${lerp(196,110,fog)|0},${lerp(83,100,fog)|0})`;c.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}
+const s1=P(-.3,ch-1.45,0),s2=P(.3,ch,0),hd=P(0,ch-1.65,0);rr(c,s1[0],s1[1],s2[0]-s1[0],s2[1]-s1[1],(s2[0]-s1[0])*.3,S.sup);dot(c,hd[0],hd[1],f*.17/cd,S.sup);
+const fov=2*Math.atan(W/2/f)*180/Math.PI;txt(c,`카메라 거리 ${cd.toFixed(1)} m · 화각 ${fov.toFixed(0)}°`,12,H-16,S.ink,Math.max(11,W/54),'left',600)}},
+
+/* 5. 편집 */
+{id:'cut',sec:'s5',title:'하드 컷과 다른 전환',terms:['하드 컷','크로스 디졸브','딥 투 블랙 · 화이트','와이프'],
+desc:'하드 컷은 아무 효과 없이 한 프레임 만에 다음 장면으로 바뀝니다. 크로스 디졸브, 페이드, 와이프와 바꿔 보면 하드 컷이 얼마나 단호한지 느껴집니다.',
+ctl:[R('hold','장면 길이',.3,3,.1,1.2,'초'),SEL('tr','전환 방식',[['cut','하드 컷'],['dis','크로스 디졸브'],['fade','딥 투 블랙 (페이드)'],['white','딥 투 화이트'],['wipe','와이프']],'cut'),R('td','전환 길이',.1,1.5,.05,.5,'초')],
+dur:p=>3*p.hold,hold:0,
+draw(c,W,H,t,p){const tt=t%(3*p.hold),i=Math.min(2,Math.floor(tt/p.hold)),lt=tt-i*p.hold,nx=(i+1)%3,td=Math.min(p.td,p.hold*.9),k=p.tr==='cut'?0:cl((lt-(p.hold-td))/td);
+SC[i](c,W,H);if(k>0){if(p.tr==='dis'){c.globalAlpha=k;SC[nx](c,W,H);c.globalAlpha=1}else if(p.tr==='fade'||p.tr==='white'){if(k>.5)SC[nx](c,W,H);c.fillStyle=`rgba(${p.tr==='white'?'255,255,255':'0,0,0'},${1-Math.abs(1-2*k)})`;c.fillRect(0,0,W,H)}else{c.save();c.beginPath();c.rect(0,0,W*EZ.io(k),H);c.clip();SC[nx](c,W,H);c.restore()}}
+const bw=W*.3;for(let j=0;j<3;j++)rr(c,W*.05+j*bw,H-14,bw-3,6,3,j===i?'#f2efe8':'rgba(242,239,232,.3)');dot(c,W*.05+(tt/p.hold)*bw,H-11,5,'#f2efe8')}},
+
+{id:'match',sec:'s5',title:'매치 컷',terms:['매치 컷'],
+desc:'낮에 던진 공이 컷 이후 밤하늘의 달로 이어집니다. 앞뒤 장면의 모양·위치·크기를 맞추면 컷이 끊기지 않고 의미가 연결됩니다. 맞추기를 끄면 같은 컷이 그냥 장면 전환으로 보입니다.',
+ctl:[CHK('match','모양·위치·크기 맞추기',true),R('at','컷 시점',1,3,.1,1.6,'초'),SEL('tr','이음 방식',[['cut','컷'],['dis','짧은 디졸브'],['white','화이트 플래시'],['black','딥 투 블랙']],'cut')],
+dur:p=>p.at+2.4,hold:.3,
+draw(c,W,H,t,p){const at=p.at,P=[W*.64,H*.3],r=H*.085;
+const A=()=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8fd0ec');g.addColorStop(1,'#e8f4f8');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#7cb66b';c.fillRect(0,H*.82,W,H*.18);
+const u=cl(t/at),x=lerp(W*.16,P[0],u),y=lerp(H*.78,P[1],EZ.out(u));c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x,H*.84,r*(1-u*.6),r*.2,0,0,7);c.fill();dot(c,x,y,r,'#ff8a3d')};
+const B=()=>{c.drawImage(off(Math.round(W),Math.round(H),(o,w,h)=>{const g=o.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#2b3060');o.fillStyle=g;o.fillRect(0,0,w,h);for(let i=0;i<120;i++)dot(o,rnd(i)*w,rnd(i+.4)*h*.75,rnd(i+.8)*1.5+.3,'rgba(255,250,230,.8)');const p2=[[0,h]];for(let i=0;i<=40;i++)p2.push([i/40*w,h*.8-Math.sin(i/40*7)*h*.04]);p2.push([w,h]);poly(o,p2,'#0f1430')},'mB'),0,0,W,H);
+const q=t-at,mp=p.match?P:[W*.22,H*.6],mr=p.match?r:r*.55;dot(c,mp[0]+q*W*.008,mp[1]-q*H*.006,mr*1.9,'rgba(244,236,208,.12)');dot(c,mp[0]+q*W*.008,mp[1]-q*H*.006,mr,'#f4ecd0')};
+if(p.tr==='dis'){const k=cl((t-at+.2)/.4);if(k<=0)A();else if(k>=1)B();else{A();c.globalAlpha=k;B();c.globalAlpha=1}}else(t<at?A:B)();if(p.tr==='white'||p.tr==='black'){const fl=cl(1-Math.abs(t-at)/.22);if(fl>0){c.fillStyle=p.tr==='white'?`rgba(255,255,255,${fl})`:`rgba(0,0,0,${fl})`;c.fillRect(0,0,W,H)}}
+const L=W*.05,Rr=W*.95,tot=at+2.4;ln(c,L,H-12,Rr,H-12,'rgba(242,239,232,.35)',3);ln(c,lerp(L,Rr,at/tot),H-22,lerp(L,Rr,at/tot),H-4,S.acc,2);dot(c,lerp(L,Rr,cl(t/tot)),H-12,5,'#f2efe8')}},
+
+{id:'vig',sec:'s5',title:'비네팅과 아이리스',terms:['비네팅','아이리스 인·아웃','모양 마스크'],
+desc:'화면 가장자리를 어둡게 해 시선을 가운데로 모읍니다. 아이리스를 켜면 무성영화처럼 원이 닫혔다 열리며 장면을 시작하고 끝냅니다.',
+ctl:[R('s','강도',0,1,.05,.65),R('rad','반경',.2,1.2,.05,.75),R('soft','부드러움',.05,1,.05,.55),SEL('shape','모양',[['ell','화면 비율 타원'],['cir','원'],['wide','시네마 (가로로 넓은 타원)'],['tall','세로 타원'],['rect','둥근 사각형']],'ell'),CHK('iris','아이리스 인·아웃 애니메이션',false)],
+dur:p=>p.iris?4:1,hold:0,
+draw(c,W,H,t,p){c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);const cx=W/2,cy=H/2,sh=p.shape,ax={ell:W/H,cir:1,wide:W/H*1.45,tall:.72,rect:1}[sh],R0=Math.hypot(W/2/ax,H/2);
+if(sh==='rect'){const iw=W*Math.min(1,p.rad)*.92,ih=H*Math.min(1,p.rad)*.92,b=p.soft*Math.min(W,H)*.18;c.save();if(HASF)c.filter=`blur(${b.toFixed(1)}px)`;c.fillStyle=`rgba(0,0,0,${p.s})`;c.beginPath();c.rect(-W,-H,W*3,H*3);if(c.roundRect)c.roundRect(cx-iw/2,cy-ih/2,iw,ih,Math.min(iw,ih)*.12);else c.rect(cx-iw/2,cy-ih/2,iw,ih);c.fill('evenodd');c.restore()}
+else{c.save();c.translate(cx,cy);c.scale(ax,1);const R1=R0*p.rad,g=c.createRadialGradient(0,0,R1*(1-p.soft),0,0,R1);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${p.s})`);c.fillStyle=g;c.fillRect(-W*3,-H*3,W*6,H*6);c.restore()}
+if(p.iris){const q=t/4,f=q<.3?1:q<.5?1-EZ.io((q-.3)/.2):q<.6?0:q<.85?EZ.io((q-.6)/.25):1;c.save();c.fillStyle='#000';c.beginPath();c.rect(0,0,W,H);if(sh==='rect'){const iw=Math.max(.2,W*f*1.02),ih=Math.max(.2,H*f*1.02);if(c.roundRect)c.roundRect(cx-iw/2,cy-ih/2,iw,ih,Math.min(iw,ih)*.12);else c.rect(cx-iw/2,cy-ih/2,iw,ih)}else c.ellipse(cx,cy,Math.max(.1,f*R0*1.02*ax),Math.max(.1,f*R0*1.02),0,0,Math.PI*2);c.fill('evenodd');c.restore()}}},
+
+/* 6. 텍스트 */
+{id:'type',sec:'s6',title:'타입라이터',terms:['타입라이터'],
+desc:'글자가 타자 치듯 한 글자씩 나타납니다. 문장을 직접 바꿔 보고, 리듬 불규칙성을 올리면 사람이 치는 듯한 느낌이 납니다.',
+ctl:[TX('txt','문장','모션그래픽은 시간을 디자인하는 일입니다. 속도, 리듬, 멈춤까지.'),R('cps','타이핑 속도',2,40,1,12,' 글자/초'),R('jit','리듬 불규칙성',0,1,.05,.35),CHK('pun','문장부호에서 잠깐 멈춤',true),SEL('cur','커서 모양',[['bar','막대'],['under','밑줄'],['block','블록'],['none','없음']],'bar'),CHK('bl','멈춰 있을 때 커서 깜빡임',true)],
+dur:p=>tyT(p).end+2,hold:0,
+draw(c,W,H,t,p){const {ch,T}=tyT(p),fs=cl(W/19,14,40),lh=fs*1.5,x0=W*.07,mw=W*.86;c.font=`600 ${fs}px ${FONT}`;c.textBaseline='middle';c.textAlign='left';
+const pos=[];let x=x0,row=0;for(const k of ch){const w=c.measureText(k).width;if(x+w>x0+mw&&k!==' '){x=x0;row++}pos.push([x,row,w]);x+=w}const endPos=[x,row];
+const y0=(H-(row+1)*lh)/2+lh/2;let n=0;while(n<ch.length&&T[n]<=t)n++;
+c.fillStyle='#f2efe8';for(let i=0;i<n;i++)c.fillText(ch[i],pos[i][0],y0+pos[i][1]*lh);
+const cp=n<ch.length?pos[n]:endPos,idle=t-(n?T[n-1]:0)>.5,on=!p.bl||!idle||Math.floor(t*2.2)%2===0,cxp=cp[0],cyp=y0+cp[1]*lh,cw=n<ch.length?pos[n][2]||fs*.5:fs*.5;
+if(on&&p.cur!=='none'){c.fillStyle=S.acc;if(p.cur==='bar')c.fillRect(cxp+1,cyp-fs*.55,3,fs*1.1);else if(p.cur==='under')c.fillRect(cxp,cyp+fs*.5,cw,3);else{c.globalAlpha=.75;c.fillRect(cxp,cyp-fs*.55,cw,fs*1.1);c.globalAlpha=1}}
+txt(c,`${n} / ${ch.length} 글자`,W-12,H-14,S.mut,11,'right')}},
+
+/* 7. 기술 */
+{id:'drop',sec:'s7',title:'프레임 드랍',terms:['프레임 드랍','프레임레이트'],
+desc:'위 공은 매 화면마다 그린 기준이고, 아래 공은 정한 프레임레이트로 그리면서 일부 프레임을 빠뜨립니다. 빠진 프레임(아래 띠의 빨간 칸)에서는 직전 그림이 한 번 더 보여서 뚝뚝 끊깁니다.',
+ctl:[SEL('fps','프레임레이트',[['60','60 fps'],['30','30 fps'],['24','24 fps'],['15','15 fps'],['12','12 fps'],['8','8 fps']],'24'),R('dp','프레임 드랍 확률',0,.5,.01,.12),R('sp','왕복 속도',.2,2,.05,.6,' 회/초')],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const fps=+p.fps,X=tt=>W*.5+W*.36*Math.sin(2*Math.PI*p.sp*tt),y1=H*.22,y2=H*.52,dr=k=>k>0&&rnd(k*1.37+fps)<p.dp;
+txt(c,'기준 (매 화면)',W*.03,y1-H*.1,S.mut,12);txt(c,`${fps} fps + 드랍`,W*.03,y2-H*.1,S.mut,12);ln(c,W*.1,y1,W*.9,y1,S.dim,2);ln(c,W*.1,y2,W*.9,y2,S.dim,2);
+dot(c,X(t),y1,Math.min(14,H*.045),S.sup);const k=Math.floor(t*fps);let kk=k,g=0;while(dr(kk)&&g<20){kk--;g++}dot(c,X(kk/fps),y2,Math.min(14,H*.045),S.acc);
+const sx=W*.06,ex=W*.94,yy=H*.78,n=Math.ceil(1.5*fps),w=(ex-sx)/n;for(let j=0;j<n;j++){const fk=k-n+1+j;if(fk<0)continue;c.fillStyle=dr(fk)?S.acc:j===n-1?'#f2efe8':'#4a4d5a';c.fillRect(sx+j*w,yy,Math.max(1,w-1.5),H*.06)}
+txt(c,'최근 1.5초의 프레임',sx,yy-12,S.mut,11);txt(c,`실제로 보이는 프레임 ≈ ${(fps*(1-p.dp)).toFixed(0)} fps`,ex,H*.93,S.ink,Math.max(11,W/54),'right',700)}},
+
+{id:'blur',sec:'s7',title:'모션 블러',terms:['모션 블러','셔터 각도'],
+desc:'셔터가 열린 짧은 시간 동안 물체가 지나간 길이만큼 잔상이 남습니다. 영화 기본값은 셔터 180°이고, 0°면 블러가 없어 24fps에서 뚝뚝 끊겨 보입니다. 빠른 구간일수록 블러가 길어집니다.',
+ctl:[R('sh','셔터 각도',0,360,15,180,'°'),R('smp','샘플 수 (품질)',1,32,1,14),R('sp','속도',.2,3,.05,1.2),SEL('obj','물체',[['ball','공'],['wheel','바퀴'],['text','글자'],['card','카드']],'ball'),CHK('cmp','블러 없는 것과 위아래 비교',true)],
+dur:p=>4/p.sp,hold:0,
+draw(c,W,H,t,p){const fps=24,tq=Math.floor(t*fps)/fps,ex=(p.sh/360)/fps,pos=tt=>{const q=fr(tt*p.sp*.5),tri=q<.5?q*2:2-q*2;return W*.12+W*.76*EZ.io(tri)};
+const lane=(y0,h,n,lab)=>{for(let j=0;j<n;j++){const ts=tq-ex*(n>1?j/(n-1):0)+ex/2;c.globalAlpha=1/(j+1);c.save();c.beginPath();c.rect(0,y0,W,h);c.clip();c.fillStyle=S.bg;c.fillRect(0,y0,W,h);ln(c,0,y0+h*.82,W,y0+h*.82,S.dim,2);
+if(p.obj==='ball')dot(c,pos(ts),y0+h*.5,h*.22,S.acc);else if(p.obj==='text')txt(c,'FAST',pos(ts),y0+h*.5,'#fff',h*.34,'center',800);else if(p.obj==='card')rr(c,pos(ts)-h*.3,y0+h*.22,h*.6,h*.5,10,S.sup);else{const x=W*.5,yc=y0+h*.48,R2=h*.34,a=ts*p.sp*Math.PI*2.4;c.strokeStyle=S.gold;c.lineWidth=Math.max(2,h*.04);c.beginPath();c.arc(x,yc,R2,0,7);c.stroke();for(let s=0;s<6;s++){const b=a+s*Math.PI/3;ln(c,x,yc,x+Math.cos(b)*R2,yc+Math.sin(b)*R2,S.gold,Math.max(2,h*.03))}dot(c,x+Math.cos(a)*R2*.7,yc+Math.sin(a)*R2*.7,h*.06,S.acc)}c.restore()}c.globalAlpha=1;txt(c,lab,12,y0+14,S.ink,12,'left',600)};
+if(p.cmp){lane(0,H/2,1,'블러 없음 (셔터 0°)');lane(H/2,H/2,p.sh>0?p.smp:1,`모션 블러 (셔터 ${p.sh}°)`);ln(c,0,H/2,W,H/2,'#000',2)}else lane(0,H,p.sh>0?p.smp:1,`모션 블러 (셔터 ${p.sh}°)`)}},
+
+/* 8. 역사·원칙 */
+{id:'mickey',sec:'s8',title:'미키 마우징',terms:['미키 마우징','박자 맞추기 · 드롭 맞추기'],
+desc:'캐릭터의 동작을 음악 박자에 정확히 맞춥니다. 위의 불빛이 박자이고, 아래 띠의 흰 점이 착지 시점입니다. 맞추기를 끄거나 어긋남을 주면 둘이 따로 노는 것이 보입니다. 박자 소리로 들으면 차이가 더 확실합니다.',
+ctl:[R('bpm','템포',60,180,1,110,' BPM'),CHK('sync','동작을 박자에 맞추기',true),R('off','박자 어긋남',-.5,.5,.05,0,'박'),CHK('snd','박자 소리 듣기',false)],
+dur:()=>3600,hold:0,
+setup(d){d.on('snd',v=>{if(v)ac()})},
+draw(c,W,H,t,p,d){const b=60/p.bpm,ph=t/b,beat=Math.floor(ph);if(p.snd&&d.playing&&beat!==d.lb)blip(beat%4===0?1500:1000);d.lb=beat;
+const per=p.sync?1:1.37,hp=p.sync?ph-p.off:ph/per,q=fr(hp),gy=H*.68,R0=H*.09,x=W*.5;
+for(let i=0;i<4;i++){const on=i===beat%4,fl=on?1-fr(ph):0;dot(c,W*.5+(i-1.5)*W*.07,H*.1,Math.min(10,H*.03)+fl*4,on?`rgba(245,196,67,${.4+.6*fl})`:S.dim)}
+const land=Math.min(q,1-q),sq=land<.08?1-.35*(1-land/.08):1+.15*Math.sin(q*Math.PI),y=gy-4*q*(1-q)*H*.28;
+ln(c,W*.2,gy,W*.8,gy,S.dim,2);c.fillStyle=S.acc;c.beginPath();c.ellipse(x,y-R0*sq,R0/sq,R0*sq,0,0,7);c.fill();dot(c,x-R0*.3,y-R0*sq*1.2,R0*.12,'#14151a');dot(c,x+R0*.3,y-R0*sq*1.2,R0*.12,'#14151a');
+const ty=H*.86,sx=W*.12;ln(c,0,ty,W,ty,S.dim,1);for(let k=beat-6;k<=beat+6;k++){const bx=W*.5+(k-ph)*sx;ln(c,bx,ty-8,bx,ty+8,k%4===0?S.gold:S.mut,k%4===0?2:1)}
+for(let m=Math.floor((ph-6)/per)-1;m<=Math.ceil((ph+6)/per)+1;m++){const bpos=p.sync?m+p.off:m*per,bx=W*.5+(bpos-ph)*sx;if(bx>-10&&bx<W+10)dot(c,bx,ty,4,'#f2efe8')}
+ln(c,W*.5,ty-14,W*.5,ty+14,S.acc,2);txt(c,p.sync&&Math.abs(p.off)<.03?'착지 = 박자 (미키 마우징)':'착지와 박자가 어긋남',W*.03,H*.94,S.ink,Math.max(11,W/54),'left',600)}},
+
+{id:'princ',sec:'s8',title:'애니메이션 12원칙 일부',terms:['스쿼시 앤 스트레치','예비동작','아크','슬로 인·아웃','팔로우 스루'],
+desc:'캐릭터가 점프하는 한 동작에 원칙 다섯 가지가 들어 있습니다. 하나씩 끄면서 무엇이 어색해지는지 보세요. 아래 목록의 굵은 항목이 이 데모에서 볼 수 있는 원칙입니다.',
+extra:'<ol><li class="on">스쿼시 앤 스트레치</li><li class="on">예비동작</li><li>연출(스테이징)</li><li>스트레이트 어헤드·포즈 투 포즈</li><li class="on">팔로우 스루·오버래핑</li><li class="on">슬로 인·슬로 아웃</li><li class="on">아크</li><li>부수 동작</li><li>타이밍</li><li>과장</li><li>입체적 드로잉</li><li>어필(매력)</li></ol>',
+ctl:[R('sq','스쿼시 앤 스트레치 정도',0,.6,.05,.3),CHK('ant','예비동작 (점프 전 웅크리기)',true),CHK('arc','아크 (포물선 궤적)',true),CHK('sio','슬로 인·슬로 아웃',true),CHK('ft','팔로우 스루 (더듬이 흔들림)',true)],
+dur:()=>2.6,hold:.2,
+draw(c,W,H,t,p){const A=p.ant?.5:.08,J=.8,L=.35,x0=W*.2,x1=W*.8,g=H*.8,jh=H*.45,R0=H*.09;
+const st=tt=>{if(tt<A){const k=tt/A;return{x:x0,y:g,sy:p.ant?1-(.5*p.sq+.12)*EZ.out(cl(k/.8)):1}}if(tt<A+J){const k=(tt-A)/J,hx=p.sio?EZ.io(k):k;return{x:lerp(x0,x1,hx),y:p.arc?g-jh*4*k*(1-k):g-jh*(k<.5?k*2:2-2*k),sy:1+p.sq*.7*Math.abs(1-2*k)*(p.arc?1:.6)}}if(tt<A+J+L){const k=(tt-A-J)/L;return{x:x1,y:g,sy:1-p.sq*.8*Math.sin(Math.PI*k)}}return{x:x1,y:g,sy:1}};
+c.setLineDash([3,6]);c.strokeStyle='rgba(242,239,232,.25)';c.lineWidth=1.5;c.beginPath();for(let i=0;i<=40;i++){const s=st(A+J*i/40);i?c.lineTo(s.x,s.y-R0):c.moveTo(s.x,s.y-R0)}c.stroke();c.setLineDash([]);ln(c,0,g,W,g,S.dim,2);
+const s=st(t),s0=st(Math.max(0,t-.03)),vx=(s.x-s0.x)/.03/W,vy=(s.y-s0.y)/.03/H,sy=Math.max(.3,s.sy),sx=1/Math.sqrt(sy);
+let th=0;if(p.ft){th=cl(-vx*1.4,-1,1)+cl(vy*.6,-.8,.8);const tl=A+J;if(t>tl)th+=.6*Math.exp(-4*(t-tl))*Math.sin(18*(t-tl))}
+const top=s.y-2*R0*sy,ax=s.x,ay=top+R0*.15,len=R0*1.1,tx=ax+Math.sin(th)*len,tyy=ay-Math.cos(th)*len;
+ln(c,ax,ay,tx,tyy,S.gold,3);dot(c,tx,tyy,R0*.16,S.gold);
+c.fillStyle=S.sup;c.beginPath();c.ellipse(s.x,s.y-R0*sy,R0*sx,R0*sy,0,0,7);c.fill();dot(c,s.x-R0*.3*sx+R0*.15,s.y-R0*sy*1.25,R0*.13,'#14151a');dot(c,s.x+R0*.3*sx+R0*.15,s.y-R0*sy*1.25,R0*.13,'#14151a')}},
+
+{id:'stop',sec:'s8',title:'스톱모션',terms:['스톱모션','원스·투스'],
+desc:'실제 물체를 조금씩 옮기며 한 장씩 찍은 것처럼 보이게 합니다. 프레임 수를 줄이면 툭툭 끊기고, 떨림과 윤곽 떨림(보일링)을 올리면 손으로 만진 흔적이 드러납니다.',
+ctl:[SEL('fps','초당 장수',[['24','24장 (원스)'],['12','12장 (투스)'],['8','8장'],['6','6장']],'12'),R('jit','프레임마다 떨림',0,1,.05,.35),CHK('boil','윤곽 떨림 (보일링)',true),CHK('cmp','부드러운 버전과 비교',true)],
+dur:()=>6,hold:0,
+draw(c,W,H,t,p){const fps=+p.fps,fn=Math.floor(t*fps),tq=fn/fps;
+const lane=(y0,h,stop,lab)=>{c.fillStyle='#3a2a22';c.fillRect(0,y0,W,h);c.strokeStyle='rgba(255,220,180,.08)';c.lineWidth=1;for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,y0+h*(i+.5)/6);c.lineTo(W,y0+h*(i+.5)/6+4);c.stroke()}
+const tt=stop?tq:t,u=fr(tt/6),R0=h*.2;let x=lerp(W*.08,W*.92,u),y=y0+h*.62-Math.abs(Math.sin(u*Math.PI*8))*h*.12,r=R0;
+if(stop){x+=(rnd(fn*3.1)-.5)*p.jit*W*.014;y+=(rnd(fn*5.3)-.5)*p.jit*h*.05;r*=1+(rnd(fn*7.7)-.5)*p.jit*.12}
+c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y0+h*.84,r,r*.2,0,0,7);c.fill();blob(c,x,y,r,u*Math.PI*16,stop?fn:0,stop&&p.boil?.06+p.jit*.1:0);txt(c,lab,12,y0+14,'#f2efe8',12,'left',600)};
+if(p.cmp){lane(0,H/2,false,'부드러운 움직임');lane(H/2,H/2,true,`스톱모션 ${fps}장/초`);ln(c,0,H/2,W,H/2,'#000',2)}else lane(0,H,true,`스톱모션 ${fps}장/초`)}}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('nav').innerHTML=SEC.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('');
+
+/* ---------- 코드 내보내기 ---------- */
+const f2=(v,d=2)=>String(+(+v).toFixed(d));
+const POW={2:{g:'power1',in:'.55, .085, .68, .53',out:'.25, .46, .45, .94',io:'.455, .03, .515, .955'},3:{g:'power2',in:'.55, .055, .675, .19',out:'.215, .61, .355, 1',io:'.645, .045, .355, 1'},4:{g:'power3',in:'.895, .03, .685, .22',out:'.165, .84, .44, 1',io:'.77, 0, .175, 1'},5:{g:'power4',in:'.755, .05, .855, .06',out:'.23, 1, .32, 1',io:'.86, 0, .07, 1'}};
+const KBP={lr:[[.3,.5],[.7,.5]],rl:[[.7,.5],[.3,.5]],tb:[[.5,.3],[.5,.7]],sun:[[.5,.5],[.75,.28]],house:[[.5,.5],[.25,.66]],cen:[[.5,.5],[.5,.5]]};
+const CODE={
+ease4:p=>{const k=Math.min(5,Math.max(2,Math.round(p.k))),P=POW[k],inf=Math.min(100,Math.round(33+(p.k-2)*22)),K=f2(p.k,1),D=f2(p.dur);return{
+web:`/* 길이 ${D}초 · 강도 ${K} (가장 가까운 표준 곡선: ${P.g}) */
+.ball { transition: transform ${D}s; }
+.linear      { transition-timing-function: linear; }
+.ease-in     { transition-timing-function: cubic-bezier(${P.in}); }
+.ease-out    { transition-timing-function: cubic-bezier(${P.out}); }
+.ease-in-out { transition-timing-function: cubic-bezier(${P.io}); }
+.ball.go { transform: translateX(400px); }
+
+// GSAP
+gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.in" });     // 이즈 인
+gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.out" });    // 이즈 아웃
+gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.inOut" });  // 이즈 인 아웃
+
+// 강도 ${K}를 그대로 쓰는 이징 함수
+const easeIn    = t => t ** ${K};
+const easeOut   = t => 1 - (1 - t) ** ${K};
+const easeInOut = t => t < 0.5 ? (2 * t) ** ${K} / 2 : 1 - (2 - 2 * t) ** ${K} / 2;`,
+ae:`[After Effects] 위치 키프레임 2개: 0초, ${D}초
+리니어: 키프레임 그대로 (선형)
+이즈 인 (천천히 출발): 첫 키프레임 → Easy Ease Out (Ctrl/Cmd+Shift+F9)
+이즈 아웃 (천천히 도착): 끝 키프레임 → Easy Ease In (Shift+F9)
+이즈 인 아웃: 두 키프레임 → Easy Ease (F9)
+
+강도 ${K}에 맞추기: 키프레임 우클릭 → Keyframe Velocity
+  Speed: 0    Influence: ${inf}%   (기본 Easy Ease는 33%, 클수록 강함 · 근사값)
+
+※ AE의 'Ease In'은 키프레임에 도착할 때의 감속이라 CSS 이름과 반대입니다.
+[Premiere Pro] Effect Controls에서 키프레임 우클릭 → Temporal Interpolation → Ease In / Ease Out`}},
+
+bez:p=>{const{x1,y1,x2,y2,dur}=p,B=`${f2(x1)}, ${f2(y1)}, ${f2(x2)}, ${f2(y2)}`,v=400/dur,o=x1>0?f2(y1/x1*v,0):'∞',i=x2<1?f2((1-y2)/(1-x2)*v,0):'∞';return{
+web:`.box { transition: transform ${f2(dur)}s cubic-bezier(${B}); }
+.box.go { transform: translateX(400px); }
+
+/* CSS 애니메이션으로 쓸 때 */
+.box { animation: move ${f2(dur)}s cubic-bezier(${B}) both; }
+@keyframes move { to { transform: translateX(400px); } }
+
+// 라이브러리 없이 (Web Animations API)
+el.animate([{ transform: "translateX(0)" }, { transform: "translateX(400px)" }],
+  { duration: ${Math.round(dur*1000)}, easing: "cubic-bezier(${B})", fill: "forwards" });
+
+// GSAP (CustomEase 플러그인)
+CustomEase.create("myEase", "${B}");
+gsap.to(".box", { x: 400, duration: ${f2(dur)}, ease: "myEase" });`,
+ae:`[After Effects] 400 px를 ${f2(dur)}초 동안 이동하는 경우
+위치 키프레임 0초 → ${f2(dur)}초 (Separate Dimensions로 X만 쓰면 정확)
+첫 키프레임 → Keyframe Velocity → Outgoing
+  Speed: ${o} px/초    Influence: ${f2(Math.max(.1,x1*100),1)}%
+끝 키프레임 → Keyframe Velocity → Incoming
+  Speed: ${i} px/초    Influence: ${f2(Math.max(.1,(1-x2)*100),1)}%
+
+※ 이동 거리가 다르면 Speed = (거리 ÷ 길이) × 비율
+   비율: 시작 ${x1>0?f2(y1/x1):'∞'} · 끝 ${x2<1?f2((1-y2)/(1-x2)):'∞'}
+※ Flow 같은 이징 플러그인에는 cubic-bezier(${B})를 그대로 붙여 넣으면 됩니다.`}},
+
+ramp:p=>{const R2=rampTab(p),tot=R2.T*p.base,pts=[];for(let i=0;i<=10;i++){const tt=i/10*R2.T;let x=1;if(i<10){let a=0,b=R2.N;while(b-a>1){const m=(a+b)>>1;if(R2.A[m]<=tt)a=m;else b=m}x=(a+(tt-R2.A[a])/(R2.A[a+1]-R2.A[a]))/R2.N}pts.push([i*10,x])}return{
+web:`/* 원래 ${f2(p.base)}초짜리 움직임 → 스피드 램프 적용 후 ${f2(tot)}초 */
+.runner { --dist: 600px; animation: ramp ${f2(tot)}s linear both; }
+@keyframes ramp {
+${pts.map(([q,x])=>`  ${q}% { transform: translateX(calc(var(--dist) * ${f2(x,3)})); }`).join('\n')}
+}
+
+// 동영상에 적용할 때: 구간에서 재생 속도 바꾸기
+const v = document.querySelector("video");
+v.addEventListener("timeupdate", () => {
+  const inRamp = v.currentTime > ${f2((p.pos-p.wid/2)*p.base)} && v.currentTime < ${f2((p.pos+p.wid/2)*p.base)};
+  v.playbackRate = inRamp ? ${f2(p.slow)} : 1;   // 전환은 끊기듯 바뀜
+});`,
+ae:`[After Effects] 레이어 우클릭 → Time → Enable Time Remapping
+레이어 길이를 ${f2(tot)}초로 늘린 뒤 아래 시간에 Time Remap 키프레임
+(실제 시간 → 원본 시간)
+${pts.map(([q,x])=>`  ${f2(tot*q/100)}초 → ${f2(x*p.base)}초`).join('\n')}
+모든 키프레임 선택 → F9 (전환 부드러움 ${f2(p.soft)})
+
+[Premiere Pro] 클립 → Show Clip Keyframes → Time Remapping → Speed
+  ${f2((p.pos-p.wid/2)*p.base)}초부터 ${f2(p.slow*100,0)}% 속도, ${f2((p.pos+p.wid/2)*p.base)}초에 100%로 복귀
+  속도 키프레임을 반으로 벌려 전환 구간을 만들면 부드러워집니다.`}},
+
+bounce:p=>({
+web:`// 탄성 ${f2(p.e)} · ${p.n}번 · 첫 낙하 ${f2(p.T)}초
+const E = ${f2(p.e)}, N = ${p.n}, T = ${f2(p.T)}, HEIGHT = 300; // px
+function bounceHeight(t) {             // t: 시작 후 초 → 높이 0~1
+  if (t < T) return 1 - (t / T) ** 2;  // 첫 낙하
+  let t0 = T;
+  for (let i = 1; i <= N; i++) {
+    const d = 2 * T * E ** i;          // i번째 튐의 길이
+    if (t < t0 + d) { const q = (t - t0) / d; return E ** (2 * i) * 4 * q * (1 - q); }
+    t0 += d;
+  }
+  return 0;
+}
+const start = performance.now();
+requestAnimationFrame(function loop(now) {
+  const t = (now - start) / 1000;
+  ball.style.transform = "translateY(" + (-bounceHeight(t) * HEIGHT) + "px)";
+  requestAnimationFrame(loop);
+});
+
+// 간단히: GSAP 기본 바운스 (탄성은 고정값)
+gsap.from(".ball", { y: -300, duration: ${f2(bnc(p).end)}, ease: "bounce.out" });${p.sq?`
+// 스쿼시 앤 스트레치: 착지 순간 scale(1.3, 0.7) → 0.1초 뒤 scale(1, 1)`:''}`,
+ae:`// [After Effects] 위치(Position)에 익스프레션 (레이어의 현재 위치 = 바닥)
+var E = ${f2(p.e)}, N = ${p.n}, T = ${f2(p.T)}, H = 300; // H: 떨어지는 높이(px)
+var t = time - inPoint, h = 0, t0 = T;
+if (t < T) { h = 1 - Math.pow(t / T, 2); }
+else {
+  for (var i = 1; i <= N; i++) {
+    var d = 2 * T * Math.pow(E, i);
+    if (t < t0 + d) { var q = (t - t0) / d; h = Math.pow(E, 2 * i) * 4 * q * (1 - q); break; }
+    t0 += d;
+  }
+}
+[value[0], value[1] - h * H];
+// 전체 길이: 약 ${f2(bnc(p).end)}초${p.sq?`
+// 스쿼시 앤 스트레치: 앵커 포인트를 공 아래로 옮기고, 착지 프레임마다
+// Scale [130, 70] → 3프레임 뒤 [100, 100] 키프레임`:''}`}),
+
+spring:p=>{const{a,dt}=spr(p),dur=a.length*dt,pts=[];for(let i=0;i<=40;i++)pts.push(f2(a[Math.min(a.length-1,Math.round(i/40*(a.length-1)))],3));const Z=f2(p.z,1),M=f2(p.m,1);return{
+web:`/* 강성 ${p.k} · 감쇠 ${Z} · 질량 ${M} → 약 ${f2(dur)}초 */
+
+// React (Motion / Framer Motion)
+<motion.div animate={{ x: 400 }}
+  transition={{ type: "spring", stiffness: ${p.k}, damping: ${Z}, mass: ${M} }} />
+
+// iOS (SwiftUI)
+.animation(.interpolatingSpring(mass: ${M}, stiffness: ${p.k}, damping: ${Z}), value: moved)
+
+/* CSS만으로: linear() 이징 (최신 브라우저) */
+.box { transition: transform ${f2(dur)}s linear(${pts.join(', ')}); }
+.box.go { transform: translateX(400px); }`,
+ae:`// [After Effects] 위치에 키프레임 2개(시작·끝)를 찍고 익스프레션으로 붙여 넣기
+var k = ${p.k}, c = ${Z}, m = ${M};
+if (numKeys < 2) { value; } else {
+  var a = key(1).value, b = key(2).value, t = time - key(1).time;
+  if (t <= 0) { a; } else {
+    var w = Math.sqrt(k / m), z = c / (2 * Math.sqrt(k * m)), x;
+    if (z < 1) {
+      var wd = w * Math.sqrt(1 - z * z);
+      x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+    } else { x = 1 - Math.exp(-w * t) * (1 + w * t); }
+    add(a, mul(sub(b, a), x));
+  }
+}
+// 두 번째 키프레임의 시간은 무시되고, 길이는 스프링 값이 정합니다 (약 ${f2(dur)}초).`}},
+
+drift:p=>{const a=p.amt/100,s=f2(1+a,3),A=f2(p.amt,1);const kf=p.mode==='zoom'?`  from { transform: scale(1); }
+  to   { transform: scale(${s}); }`:p.mode==='pan'?`  from { transform: scale(${s}) translateX(${f2(-a*47.5/(1+a))}%); }
+  to   { transform: scale(${s}) translateX(${f2(a*47.5/(1+a))}%); }`:`  0%, 50%, 100% { transform: scale(${s}) translate(0, 0); }
+  25% { transform: scale(${s}) translate(${f2(a*45/(1+a))}%, ${f2(a*30/(1+a))}%); }
+  75% { transform: scale(${s}) translate(${f2(-a*45/(1+a))}%, ${f2(-a*30/(1+a))}%); }`;
+const ae=p.mode==='zoom'?`Scale에 익스프레션:
+var per = ${p.per}, amt = ${A};
+var s = 100 + amt * (1 - Math.cos(2 * Math.PI * time / per)) / 2;
+[s, s];`:p.mode==='pan'?`Scale: ${f2(100+p.amt,1)}%로 고정, Position에 익스프레션:
+var per = ${p.per};
+var ph = (1 - Math.cos(2 * Math.PI * time / per)) / 2;
+[value[0] + (ph - 0.5) * ${f2(a*.95,4)} * thisComp.width, value[1]];`:`Scale: ${f2(100+p.amt,1)}%로 고정, Position에 익스프레션:
+var per = ${p.per};
+[value[0] + Math.sin(2 * Math.PI * time / per) * ${f2(a*.45,4)} * thisComp.width,
+ value[1] + Math.sin(4 * Math.PI * time / per) * ${f2(a*.3,4)} * thisComp.height];`;
+return{web:`/* 슬로 드리프트: 크기 ${A}% · 주기 ${p.per}초 */
+.bg { animation: drift ${p.mode==='float'?p.per:f2(p.per/2,1)}s ease-in-out infinite${p.mode==='float'?'':' alternate'}; }
+@keyframes drift {
+${kf}
+}`,ae:`[After Effects] 배경 이미지 레이어
+${ae}`}},
+
+duck:p=>({
+web:`// Web Audio: 대사가 나오면 음악을 ${p.depth} dB로, 끝나면 0 dB로
+const DUCK = Math.pow(10, ${p.depth} / 20);    // = ${f2(10**(p.depth/20),3)} (볼륨 배율)
+const ATTACK = ${f2(p.att)}, RELEASE = ${f2(p.rel)};   // 초
+function rampTo(ctx, gainNode, target, sec) {
+  const g = gainNode.gain, now = ctx.currentTime;
+  g.cancelScheduledValues(now);
+  g.setValueAtTime(g.value, now);
+  g.linearRampToValueAtTime(target, now + sec);
+}
+voice.addEventListener("play",  () => rampTo(ctx, musicGain, DUCK, ATTACK));
+voice.addEventListener("ended", () => rampTo(ctx, musicGain, 1, RELEASE));`,
+ae:`[Premiere Pro] 음악 클립 → Essential Sound 패널 → Music → Ducking 체크
+  Duck against: Dialogue
+  Duck Amount: ${p.depth} dB
+  Fades: ${Math.round((p.att+p.rel)/2*1000)} ms  (어택 ${Math.round(p.att*1000)} ms와 릴리스 ${Math.round(p.rel*1000)} ms의 평균)
+  → Generate Keyframes
+
+[After Effects / 직접 키프레임] 음악 레이어 Audio Levels, 대사마다 4개
+  대사 시작:              0 dB
+  대사 시작 + ${f2(p.att)}초:  ${p.depth} dB
+  대사 끝:                ${p.depth} dB
+  대사 끝 + ${f2(p.rel)}초:    0 dB`}),
+
+stagger:p=>{const from={seq:'"start"',center:'"center"',diag:'"start", grid: "auto"',rand:'"random"'}[p.ord],fx={up:'y: 40, opacity: 0',scale:'scale: 0, opacity: 0',rot:'rotation: -144, scale: 0.3, opacity: 0',drop:'y: -300, opacity: 0'}[p.fx],ez={out:'power2.out',back:'back.out(1.7)',lin:'none'}[p.ez],cez={out:'cubic-bezier(.215, .61, .355, 1)',back:'cubic-bezier(.34, 1.56, .64, 1)',lin:'linear'}[p.ez],ckf={up:'from { transform: translateY(40px); opacity: 0; }',scale:'from { transform: scale(0); opacity: 0; }',rot:'from { transform: rotate(-144deg) scale(.3); opacity: 0; }',drop:'from { transform: translateY(-300px); opacity: 0; }'}[p.fx],ord={seq:'순서대로',center:'가운데부터',diag:'대각선',rand:'무작위'}[p.ord];return{
+web:`// GSAP
+gsap.from(".item", {
+  ${fx},
+  duration: ${f2(p.dur)},
+  ease: "${ez}",
+  stagger: { each: ${f2(p.dl/1000,3)}, from: ${from} }   // 시차 ${p.dl} ms · ${ord}
+});
+
+/* CSS만으로 (요소마다 style="--i:0", "--i:1" … 순번 지정) */
+.item {
+  animation: enter ${f2(p.dur)}s ${cez} both;
+  animation-delay: calc(var(--i) * ${p.dl}ms);
+}
+@keyframes enter { ${ckf} }`,
+ae:`[After Effects] 레이어 ${p.n}개 · 시차 ${p.dl} ms (${f2(p.dl/1000*30,1)}프레임 @30fps)
+방법 1) 레이어 모두 선택 → Animation → Keyframe Assistant → Sequence Layers
+        (Overlap 체크, 시작점이 ${p.dl} ms씩 밀리도록 Duration 조정)
+방법 2) 1번 레이어에 등장 애니메이션을 만들고, 나머지 레이어 Position에 익스프레션:
+  var L = thisComp.layer(1).transform.position, lag = ${f2(p.dl/1000,3)} * (index - 1);
+  add(value, sub(L.valueAtTime(time - lag), L.valueAtTime(0)));
+  (Opacity·Scale은 thisComp.layer(1).transform.opacity.valueAtTime(time - lag))
+순서 '${ord}': 레이어 순서(index)를 그 순서대로 정렬
+요소별 길이 ${f2(p.dur)}초 · 이징: ${p.ez==='lin'?'선형':p.ez==='back'?'끝 키프레임 Easy Ease In + 살짝 넘치는 값 키프레임 하나 추가':'끝 키프레임 Easy Ease In (Shift+F9)'}`}},
+
+type:p=>{const n=[...p.txt].length,D=f2(n/p.cps),cur={bar:'|',under:'_',block:'█',none:''}[p.cur];return{
+web:`const TEXT = ${JSON.stringify(p.txt)};
+const CPS = ${p.cps}, JITTER = ${f2(p.jit)}, PUNCT_PAUSE = ${p.pun};
+const chars = Array.from(TEXT), el = document.querySelector(".typed");
+let i = 0;
+function next() {
+  el.textContent = chars.slice(0, ++i).join("");
+  if (i >= chars.length) return;
+  let delay = 1000 / CPS * (1 + JITTER * (Math.random() * 2 - 1) * 0.9);
+  if (PUNCT_PAUSE && /[.,!?…:;]/.test(chars[i - 1])) delay += 5000 / CPS;
+  setTimeout(next, delay);
+}
+next();
+
+/* 커서 */
+.typed::after { content: "${cur}"; color: #0a84ff;${p.bl?' animation: blink 0.9s steps(1) infinite;':''} }
+@keyframes blink { 50% { opacity: 0; } }`,
+ae:`[After Effects] 텍스트 레이어 → Animate → Opacity
+  Animator 1의 Opacity: 0%
+  Range Selector 1 → Advanced → Based On: Characters, Shape: Square, Smoothness: 0%
+  Range Selector Start 키프레임: 0초 = 0%, ${D}초 = 100%   (글자 ${n}개 ÷ 초당 ${p.cps}글자)${p.jit>0?`
+  리듬 불규칙성: Start에 익스프레션
+    linear(time, 0, ${D}, 0, 100) + (wiggle(${p.cps}, ${f2(p.jit*4,1)}) - value);`:''}${p.pun?`
+  문장부호에서 멈춤: 해당 글자 위치에서 Start 키프레임 두 개를 ${f2(5/p.cps)}초 간격으로 같은 값에 추가 (Hold)`:''}
+커서: 별도 텍스트 레이어 "${cur}"${p.bl?`, Opacity에 익스프레션 Math.floor(time * 2.2) % 2 ? 0 : 100`:''}
+(Effects & Presets → Animation Presets → Text → Animate In → Typewriter에서 시작해도 됩니다)`}},
+
+ken:p=>{const P=KBP[p.dir],cc=(c,z)=>Math.min(1-1/(2*z),Math.max(1/(2*z),c)),s0=[cc(P[0][0],p.z0),cc(P[0][1],p.z0)],s1=[cc(P[1][0],p.z1),cc(P[1][1],p.z1)],tr=c=>f2((.5-c)*100,1),ez=p.ez==='io'?'ease-in-out':'linear',pos=(s,z)=>`${Math.round(960-z*(s[0]-.5)*1920)}, ${Math.round(540-z*(s[1]-.5)*1080)}`;return{
+web:`.photo-frame { overflow: hidden; aspect-ratio: 16 / 9; }
+.photo-frame img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: kenburns ${f2(p.dur,1)}s ${ez} forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(${f2(p.z0)}) translate(${tr(s0[0])}%, ${tr(s0[1])}%); }
+  to   { transform: scale(${f2(p.z1)}) translate(${tr(s1[0])}%, ${tr(s1[1])}%); }
+}`,
+ae:`[After Effects] 1920×1080 컴포지션, 사진을 화면 크기에 맞춤 (앵커 포인트는 가운데)
+0초        Scale ${f2(p.z0*100,1)}%    Position ${pos(s0,p.z0)}
+${f2(p.dur,1)}초    Scale ${f2(p.z1*100,1)}%    Position ${pos(s1,p.z1)}
+${p.ez==='io'?'두 키프레임 선택 → F9 (Easy Ease)':'키프레임은 선형 그대로'}
+[Premiere Pro] Effect Controls → Motion의 Scale·Position에 같은 값으로 키프레임`}},
+
+para:p=>{const n=p.n,fs=[];for(let i=0;i<n;i++)fs.push(1-p.dep*(1-(i+1)/n));const zoom=2666.7;return{
+web:`/* 레이어 ${n}개 · 1번이 가장 먼 층 */
+${fs.map((f,i)=>`.layer-${i+1} { --speed: ${f2(f)}; }`).join('\n')}
+
+// 스크롤 패럴랙스: 먼 층일수록 덜 움직임
+const layers = document.querySelectorAll("[class*='layer-']");
+window.addEventListener("scroll", () => {
+  layers.forEach(el => {
+    const s = parseFloat(getComputedStyle(el).getPropertyValue("--speed"));
+    el.style.transform = "translateY(" + (window.scrollY * (1 - s)) + "px)";
+  });
+});
+
+/* 자동으로 흐르는 배경 (기준 ${p.sp} px/초, 가로로 이어지는 1200px 타일 이미지) */
+${fs.map((f,i)=>`.layer-${i+1} { animation: pan ${f2(1200/(p.sp*f),1)}s linear infinite; }`).join('\n')}
+@keyframes pan { to { background-position-x: -1200px; } }`,
+ae:`[After Effects] 방법 1) 3D 레이어 + 카메라 (50mm 기본, Zoom ${zoom} px)
+레이어별 Z 위치와 원래 크기 유지용 Scale
+${fs.map((f,i)=>`  레이어 ${i+1}: Z = ${Math.round(zoom*(1/f-1))}    Scale = ${f2(100/f,1)}%    (속도 ×${f2(f)})`).join('\n')}
+카메라 Position X를 초당 ${p.sp} px씩 이동 (예: 0초 960 → 10초 ${960+p.sp*10})
+
+방법 2) 2D: 레이어마다 Position에 익스프레션 (speed만 레이어별로 바꿈)
+  var speed = ${f2(fs[0])};   // 위 목록의 속도 배율
+  [value[0] - time * ${p.sp} * speed, value[1]];`}},
+
+dolly:p=>{const d0=p.dir==='back'?3:3+p.amt*12,d1=p.dir==='back'?3+p.amt*12:3,PX=300,fov=d=>2*Math.atan((1.8/.42)/2/d)*180/Math.PI,r=f2(1080/((1.8/.42)*PX),3);return{
+web:`// three.js: 카메라가 움직이는 동안 피사체 크기가 같도록 화각(fov)을 계속 맞춤
+const SUBJECT_H = 1.8, FRAME_RATIO = 0.42;   // 피사체 높이(m), 화면 높이 중 피사체 비율
+const D0 = ${f2(d0,1)}, D1 = ${f2(d1,1)}, DURATION = ${f2(p.dur,1)};   // 거리(m), 초
+function dollyZoom(t) {                       // t: 0~1
+  const e = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;   // 이즈 인 아웃
+  const d = D0 + (D1 - D0) * e;
+  camera.position.z = subject.position.z + ${p.mode==='zoom'?'D0':'d'};
+  camera.fov = 2 * Math.atan((SUBJECT_H / FRAME_RATIO) / 2 / ${p.mode==='dollyonly'?'D0':'d'}) * 180 / Math.PI;
+  camera.updateProjectionMatrix();
+}
+// 세로 화각: ${f2(fov(d0),0)}° → ${f2(p.mode==='dollyonly'?fov(d0):fov(d1),0)}°`,
+ae:`[After Effects] 3D 피사체 레이어 + 카메라 (1 m = ${PX} px로 가정)
+카메라 Point of Interest를 피사체에 두고 Position Z 키프레임:
+  0초: 피사체에서 ${Math.round((p.mode==='zoom'?d0:d0)*PX)} px 뒤  →  ${f2(p.dur,1)}초: ${Math.round((p.mode==='zoom'?d0:d1)*PX)} px 뒤
+${p.mode==='dolly'?`카메라 Zoom에 익스프레션 (거리에 비례해 줌을 바꿔 피사체 크기 고정):
+  length(transform.position, transform.pointOfInterest) * ${r};`:p.mode==='zoom'?`줌만: Position은 고정, Zoom 키프레임 ${Math.round(r*d0*PX)} → ${Math.round(r*d1*PX)} px`:`돌리만: Zoom은 ${Math.round(r*d0*PX)} px로 고정`}
+두 키프레임 선택 → F9 (Easy Ease)`}},
+
+cut:p=>{const td=Math.min(p.td,p.hold*.9),nm={cut:'하드 컷',dis:'크로스 디졸브',fade:'페이드 투 블랙',wipe:'와이프'}[p.tr];const css={cut:`.scene { visibility: hidden; }
+.scene.active { visibility: visible; }   /* 하드 컷: 전환 효과 없음 */`,dis:`.scene { opacity: 0; transition: opacity ${f2(td)}s linear; }
+.scene.prev { opacity: 1; transition: none; }
+.scene.active { opacity: 1; z-index: 1; }`,fade:`.stage { background: #000; }
+.scene { opacity: 0; transition: opacity ${f2(td/2)}s linear; }
+.scene.active { opacity: 1; transition-delay: ${f2(td/2)}s; }`,wipe:`.scene { clip-path: inset(0 100% 0 0); }
+.scene.prev { clip-path: inset(0); }
+.scene.active { clip-path: inset(0); z-index: 1; transition: clip-path ${f2(td)}s ease-in-out; }`}[p.tr];return{
+web:`/* 장면 ${f2(p.hold,1)}초씩 · 전환: ${nm} */
+.scene { position: absolute; inset: 0; }
+${css}
+
+// ${f2(p.hold,1)}초마다 다음 장면
+const scenes = document.querySelectorAll(".scene");
+let i = 0;
+scenes[0].classList.add("active");
+setInterval(() => {
+  scenes.forEach(s => s.classList.remove("prev"));
+  scenes[i].classList.replace("active", "prev");
+  i = (i + 1) % scenes.length;
+  scenes[i].classList.add("active");
+}, ${Math.round(p.hold*1000)});`,
+ae:`[Premiere Pro / After Effects] 클립을 ${f2(p.hold,1)}초씩 (30fps면 ${Math.round(p.hold*30)}프레임) 이어 붙이기
+${p.tr==='cut'?'전환 효과 없이 붙이면 하드 컷입니다.':`전환: Effects → Video Transitions → ${{dis:'Dissolve → Cross Dissolve',fade:'Dissolve → Dip to Black',wipe:'Wipe → Wipe (또는 After Effects의 Linear Wipe, 각도 90°)'}[p.tr]}
+길이: ${f2(td)}초 (${Math.round(td*30)}프레임 @30fps)`}`}},
+
+match:p=>({
+web:`/* 장면 A의 공과 장면 B의 달을 같은 자리·같은 크기에 둡니다 */
+.ball-end, .moon {
+  position: absolute; left: 64%; top: 30%;
+  width: 17vh; height: 17vh; border-radius: 50%;
+  transform: translate(-50%, -50%);
+}${p.match?'':`
+/* 맞추기를 끄면 달을 다른 자리(예: left: 22%; top: 60%; 크기 9vh)에 두어 비교 */`}
+
+// ${f2(p.at,1)}초에 장면 전환${p.tr==='dis'?' (0.4초 디졸브)':' (컷)'}
+setTimeout(() => {
+${p.tr==='dis'?`  sceneB.style.transition = "opacity 0.4s";
+  sceneB.style.opacity = 1;          // 장면 A 위에 겹쳐서 나타남`:`  sceneA.hidden = true;
+  sceneB.hidden = false;`}
+}, ${Math.round(p.at*1000)});`,
+ae:`[After Effects / Premiere Pro]
+1) 장면 A의 마지막 프레임(${f2(p.at,1)}초)에서 공의 Position·Scale 값을 확인
+2) 장면 B의 달을 같은 Position·Scale에 놓기
+   1920×1080이면 중심 ${Math.round(.64*1920)}, ${Math.round(.3*1080)} · 지름 ${Math.round(.17*1080)} px
+3) ${f2(p.at,1)}초에서 ${p.tr==='dis'?'Cross Dissolve 0.4초(12프레임 @30fps)로':'효과 없이 컷으로'} 잇기
+팁: 두 레이어를 겹친 상태에서 위 레이어 Opacity를 50%로 낮추고 위치를 맞춘 뒤 되돌리면 정확합니다.`}),
+
+vig:p=>{const inner=f2(p.rad*(1-p.soft)*100,1),outer=f2(p.rad*100,1),sh=p.shape==='ell'?'ellipse':'circle',full=sh==='ellipse'?'ellipse(71% 71% at 50% 50%)':'circle(71% at 50% 50%)',zero=sh==='ellipse'?'ellipse(0% 0% at 50% 50%)':'circle(0% at 50% 50%)';return{
+web:`.frame { position: relative; }
+.frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(${sh} farthest-corner at center,
+    transparent ${inner}%, rgba(0, 0, 0, ${f2(p.s)}) ${outer}%);
+}${p.iris?`
+
+/* 아이리스 인·아웃 (4초 주기) */
+.stage { background: #000; }
+.frame { animation: iris 4s ease-in-out infinite; }
+@keyframes iris {
+  0%, 30%   { clip-path: ${full}; }
+  50%, 60%  { clip-path: ${zero}; }
+  85%, 100% { clip-path: ${full}; }
+}`:''}`,
+ae:`[After Effects / Premiere Pro] Lumetri Color → Vignette (근사값)
+  Amount: ${f2(-p.s*3,1)}   (음수 = 어둡게)
+  Midpoint: ${f2(Math.min(100,p.rad*60),0)}
+  Roundness: ${p.shape==='ell'?'0 (화면 비율 타원)':'100 (원)'}
+  Feather: ${f2(p.soft*100,0)}${p.iris?`
+아이리스: 검은 단색 레이어에 타원 마스크(Inverted) → Mask Expansion 키프레임
+  0초·1.2초 크게 열림 → 2초·2.4초 0까지 닫힘 → 3.4초 다시 열림, Mask Feather 0
+  Premiere: Video Transitions → Iris → Iris Round`:''}`}},
+
+drop:p=>{const fps=+p.fps;return{
+web:`// 정한 프레임레이트(${fps} fps)로만 화면 갱신
+const FPS = ${fps}, FRAME = 1000 / FPS;
+let last = 0;
+requestAnimationFrame(function loop(now) {
+  if (now - last >= FRAME) {
+    last = now - ((now - last) % FRAME);
+    ${p.dp>0?`if (Math.random() >= ${f2(p.dp)}) draw(now);   // 드랍 확률 ${f2(p.dp*100,0)}% 흉내`:'draw(now);'}
+  }
+  requestAnimationFrame(loop);
+});
+
+/* CSS만으로 낮은 프레임레이트 느낌 */
+.ball { animation: move ${f2(1/(2*p.sp))}s steps(${Math.max(1,Math.round(fps/(2*p.sp)))}) infinite alternate; }
+
+// GSAP 전체 프레임레이트 제한
+gsap.ticker.fps(${fps});
+// 실제 드랍 확인: Chrome 개발자 도구 → Performance 패널`,
+ae:`[After Effects] Composition Settings → Frame Rate: ${fps}
+레이어만 끊기게: Effect → Time → Posterize Time, Frame Rate ${fps}
+또는 속성에 익스프레션:  posterizeTime(${fps}); value;${p.dp>0?`
+프레임 드랍 흉내 (${f2(p.dp*100,0)}%): 속성에 익스프레션
+  var f = Math.floor(time * ${fps}); seedRandom(f, true);
+  valueAtTime((random() < ${f2(p.dp)} ? f - 1 : f) / ${fps});`:''}`}},
+
+blur:p=>{const ex=p.sh/360/24;return{
+web:`// CSS에는 진짜 모션 블러가 없어 '속도에 비례한 가로 번짐'으로 흉내냅니다.
+// 노출 시간 = (셔터 ${p.sh}° ÷ 360) ÷ 24fps = ${f2(ex,4)}초
+// 번짐(px) = 속도(px/초) × 노출 시간
+const EXPOSURE = ${f2(ex,5)};
+const blurNode = document.querySelector("#motion feGaussianBlur");
+let prevX = 0, prevT = performance.now();
+function update(x, now) {
+  const v = Math.abs(x - prevX) / ((now - prevT) / 1000);
+  blurNode.setAttribute("stdDeviation", (v * EXPOSURE / 2) + " 0");
+  ball.style.transform = "translateX(" + x + "px)";
+  prevX = x; prevT = now;
+}
+/* HTML에 한 번 넣고, 공에 style="filter: url(#motion)" 지정
+<svg width="0" height="0"><filter id="motion"><feGaussianBlur stdDeviation="0 0"/></filter></svg> */
+// 샘플 ${p.smp}개 수준의 정확한 블러: canvas에 같은 프레임을 ${p.smp}번 그려 평균`,
+ae:`[After Effects] Composition Settings → Advanced
+  Shutter Angle: ${p.sh}
+  Shutter Phase: ${-p.sh/2}
+  Samples Per Frame: ${p.smp}
+  Adaptive Sample Limit: ${Math.max(p.smp,128)}
+  Frame Rate: 24
+레이어의 Motion Blur 스위치와 타임라인 위쪽 Motion Blur 버튼을 켜기
+[Premiere Pro] Transform 효과 → Use Composition's Shutter Angle 해제 → Shutter Angle ${p.sh}`}},
+
+mickey:p=>{const b=60/p.bpm,bb=p.sync?b:b*1.37,off=p.sync?p.off:0,st=((off%1)+1)%1*b;return{
+web:`/* BPM ${p.bpm} → 1박 = ${f2(b,3)}초 */
+.hero {
+  animation: hop ${f2(bb,3)}s infinite;
+  animation-delay: ${f2(off*b,3)}s;   /* 박자 어긋남 ${f2(off)}박 */
+}
+@keyframes hop {
+  0%   { transform: translateY(0) scale(1.2, 0.8); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  50%  { transform: translateY(-120px) scale(1, 1); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  100% { transform: translateY(0) scale(1.2, 0.8); }
+}
+
+// 실제 음악과 맞추기 (Tone.js)
+Tone.Transport.bpm.value = ${p.bpm};
+Tone.Transport.scheduleRepeat(time => {
+  Tone.Draw.schedule(() => hop(), time);    // 박자마다 착지 동작 시작
+}, "4n", ${f2(st,3)});
+Tone.Transport.start();`,
+ae:`[After Effects] BPM ${p.bpm} · 1박 = ${f2(b,3)}초 = ${f2(b*24,2)}프레임 @24fps / ${f2(b*30,2)}프레임 @30fps
+캐릭터 Position에 익스프레션 (박자마다 한 번 뛰기):
+  var b = ${f2(bb,4)}, off = ${f2(off,2)}, H = 120;
+  var q = ((time / b - off) % 1 + 1) % 1;
+  [value[0], value[1] - 4 * q * (1 - q) * H];${p.sync?'':`
+(맞추기 꺼짐: b가 1박의 1.37배라 박자와 어긋납니다. 맞추려면 b = ${f2(b,4)})`}
+팁: 음악 레이어를 재생하며 박자마다 * 키로 마커를 찍어 착지 프레임 확인`}},
+
+princ:p=>{const c1=1-(.5*p.sq+.12),st=1+p.sq*.7,sq=Math.max(.2,1-p.sq*.8);return{
+web:`// GSAP 타임라인 (점프 한 번)
+const tl = gsap.timeline({ defaults: { transformOrigin: "50% 100%" } });
+${p.ant?`tl.to(".hero", { scaleY: ${f2(c1)}, scaleX: ${f2(1/c1)}, duration: 0.4, ease: "power2.out" });   // 예비동작
+`:''}tl.addLabel("jump")
+  .to(".hero", { x: 360, duration: 0.8, ease: "${p.sio?'power2.inOut':'none'}" }, "jump")   // ${p.sio?'슬로 인·아웃':'일정한 속도'}
+  .to(".hero", { y: -160, duration: 0.4, ease: "${p.arc?'power2.out':'none'}" }, "jump")
+  .to(".hero", { y: 0, duration: 0.4, ease: "${p.arc?'power2.in':'none'}" }, "jump+=0.4")   // ${p.arc?'포물선 아크':'직선 궤적'}
+  .to(".hero", { scaleY: ${f2(st)}, scaleX: ${f2(1/st)}, duration: 0.1 }, "jump")             // 스트레치
+  .to(".hero", { scaleY: 1, scaleX: 1, duration: 0.3 }, "jump+=0.1")
+  .to(".hero", { scaleY: ${f2(sq)}, scaleX: ${f2(1/sq)}, duration: 0.12, ease: "power2.out" }, "jump+=0.8")   // 착지 스쿼시
+  .to(".hero", { scaleY: 1, scaleX: 1, duration: 0.23, ease: "back.out(3)" });${p.ft?`
+// 팔로우 스루: 더듬이가 본체보다 늦게 따라감
+tl.to(".antenna", { rotation: -25, duration: 0.15 }, "jump")
+  .to(".antenna", { rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.3)" }, "jump+=0.8");`:''}`,
+ae:`[After Effects] 앵커 포인트를 발밑으로 옮긴 캐릭터
+1) Position 우클릭 → Separate Dimensions
+2) X Position: 점프 시작 → 0.8초 뒤 360 px 이동, ${p.sio?'두 키프레임 F9 (슬로 인·아웃)':'선형 유지'}
+3) Y Position: 바닥 → 0.4초 뒤 160 px 위 → 0.8초 뒤 바닥, ${p.arc?'꼭대기 키프레임만 F9 (포물선 아크)':'모두 선형 (직선 궤적)'}
+4) Scale: ${p.ant?`점프 전 0.4초 웅크리기 [${f2(100/c1,0)}, ${f2(100*c1,0)}]% → `:''}이륙 [${f2(100/st,0)}, ${f2(100*st,0)}]% → 공중 [100, 100]% → 착지 [${f2(100/sq,0)}, ${f2(100*sq,0)}]% → 0.2초 뒤 [100, 100]%${p.ft?`
+5) 더듬이 레이어를 본체에 Parent로 연결하고 Rotation에 익스프레션:
+   -parent.transform.xPosition.velocity / 40;`:''}`}},
+
+stop:p=>{const fps=+p.fps;return{
+web:`/* ${fps}장/초 스톱모션: 움직임을 계단식(steps)으로 */
+.blob { animation: walk 6s steps(${fps*6}) infinite; }
+@keyframes walk { to { transform: translateX(80vw); } }
+
+// 프레임마다 조금씩 떨림
+const FPS = ${fps}, JITTER = ${f2(p.jit)};
+setInterval(() => {
+  blob.style.translate = ((Math.random() - 0.5) * JITTER * 8) + "px " + ((Math.random() - 0.5) * JITTER * 4) + "px";
+  blob.style.scale = 1 + (Math.random() - 0.5) * JITTER * 0.12;
+}, 1000 / FPS);${p.boil?`
+
+/* 윤곽 떨림(보일링): SVG 노이즈 필터의 seed를 프레임마다 바꿈
+<svg width="0" height="0"><filter id="boil">
+  <feTurbulence id="turb" baseFrequency="0.03" numOctaves="2" seed="0"/>
+  <feDisplacementMap in="SourceGraphic" scale="${f2(2+p.jit*6,1)}"/>
+</filter></svg>   →  .blob { filter: url(#boil); } */
+setInterval(() => turb.setAttribute("seed", Math.floor(Math.random() * 100)), 1000 / FPS);`:''}`,
+ae:`[After Effects]
+움직임을 ${fps}장/초로 끊기: Effect → Time → Posterize Time, Frame Rate ${fps}
+떨림: Position에 익스프레션
+  posterizeTime(${fps}); wiggle(${fps}, ${f2(p.jit*6,1)});${p.boil?`
+보일링: Effect → Distort → Turbulent Displace, Amount ${f2(10+p.jit*30,0)}, Size 30
+  Evolution에 익스프레션: posterizeTime(${fps}); random(0, 360);`:''}
+[Premiere Pro] Video Effects → Time → Posterize Time, ${fps}`}}
+};
+
+/* ---------- ver5 추가: 도우미 ---------- */
+EZ.expo=t=>t>=1?1:1-2**(-10*t);
+EZ.soft=bez(.2,0,0,1);
+const EZCSS={lin:'linear',io:'cubic-bezier(.645, .045, .355, 1)',in:'cubic-bezier(.55, .055, .675, .19)',out:'cubic-bezier(.215, .61, .355, 1)',expo:'cubic-bezier(.16, 1, .3, 1)',soft:'cubic-bezier(.2, 0, 0, 1)',back:'cubic-bezier(.34, 1.56, .64, 1)'};
+const EZGS={lin:'none',io:'power2.inOut',in:'power2.in',out:'power2.out',expo:'expo.out',soft:'power4.out',back:'back.out(1.7)'};
+const EZAE={lin:'키프레임은 선형 그대로',io:'두 키프레임 선택 → F9 (Easy Ease)',in:'첫 키프레임 → Easy Ease Out (Ctrl/Cmd+Shift+F9)',out:'끝 키프레임 → Easy Ease In (Shift+F9)',expo:'끝 키프레임 Incoming Influence 90%, 첫 키프레임 Outgoing Influence 10% (지수 감속 근사)',soft:'첫 키프레임 Outgoing Influence 60%, 끝 키프레임 Incoming Influence 100%',back:'끝 값보다 5~10% 넘친 키프레임을 하나 더 두고 되돌아오기'};
+const EZSEL=[['io','이즈 인 아웃'],['out','이즈 아웃 (감속)'],['soft','부드러운 출발 · 긴 감속'],['expo','지수 감속'],['back','오버슈트'],['in','이즈 인 (가속)'],['lin','리니어']];
+const HASF=(()=>{try{return typeof document.createElement('canvas').getContext('2d').filter==='string'}catch(e){return false}})();
+function blurred(c,px,fn){if(!HASF||px<.4){fn();return}c.save();c.filter=`blur(${px.toFixed(1)}px)`;fn();c.restore()}
+function shade(hex,k){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k);return`rgb(${f(r)},${f(g)},${f(b)})`}
+function cardG(c,x,y,w,h,r,col){const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,shade(col,.25));g.addColorStop(1,shade(col,-.3));rr(c,x,y,w,h,r,g)}
+function ball(c,x,y,r,col){const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);g.addColorStop(0,shade(col,.5));g.addColorStop(1,shade(col,-.4));c.fillStyle=g;c.beginPath();c.arc(x,y,Math.max(.5,r),0,Math.PI*2);c.fill()}
+const COLS={yellow:'#ffd60a',sky:'#64d2ff',pink:'#ff6fae',green:'#9be15d'};
+function person(c,x,y,h,col='#1b1e27',rim='rgba(255,214,140,.55)'){const hr=h*.13;c.fillStyle=col;c.beginPath();c.arc(x,y-h+hr,hr,0,Math.PI*2);c.fill();c.beginPath();c.moveTo(x-h*.36,y);c.bezierCurveTo(x-h*.36,y-h*.42,x-h*.2,y-h*.6,x,y-h*.62);c.bezierCurveTo(x+h*.2,y-h*.6,x+h*.36,y-h*.42,x+h*.36,y);c.closePath();c.fill();c.fillRect(x-hr*.45,y-h+hr*1.7,hr*.9,h*.12);c.strokeStyle=rim;c.lineWidth=Math.max(1,h*.012);c.beginPath();c.arc(x,y-h+hr,hr,-2.6,-.6);c.stroke()}
+function wordsLayout(c,words,W,fs,font){c.font=font;const sp=fs*.3,maxW=W*.86,lines=[];let cur=[],w=0;for(const t of words){const ww=c.measureText(t).width;if(cur.length&&w+sp+ww>maxW){lines.push({ws:cur,w});cur=[];w=0}w+=(cur.length?sp:0)+ww;cur.push({t,w:ww})}if(cur.length)lines.push({ws:cur,w});const out=[];lines.forEach((L,li)=>{let x=(W-L.w)/2;L.ws.forEach(o=>{out.push({t:o.t,x,w:o.w,li});x+=o.w+sp})});return{items:out,n:lines.length}}
+
+/* 가상 카메라 세계 (2.5D 레이어 세 장) */
+function farLayer(c,W,H){const g=c.createLinearGradient(0,-H*1.8,0,H*1.8);g.addColorStop(0,'#24336e');g.addColorStop(.5,'#e7a98a');g.addColorStop(1,'#2c2440');c.fillStyle=g;c.fillRect(-W*2.4,-H*2.4,W*4.8,H*4.8);dot(c,W*.3,-H*.3,H*.12,'rgba(255,240,210,.9)');
+for(let k=0;k<2;k++){c.fillStyle=k?'#463a66':'#6d5c8c';c.beginPath();c.moveTo(-W*2.4,H*2.4);for(let i=0;i<=90;i++){const x=-W*2.4+i/90*W*4.8;c.lineTo(x,H*(.3+k*.28)-H*.13*(1+Math.sin(x/W*3+k*2)+.4*Math.sin(x/W*7.7+k)))}c.lineTo(W*2.4,H*2.4);c.fill()}}
+function cardLayer(c,W,H,cam){for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const w=W*.36,h=H*.42,id=(j+1)*3+i+1,cen=!i&&!j;c.save();c.translate(i*W*.95,j*H*.95);if(cam.orb&&cen)c.scale(Math.max(.2,Math.cos(cam.orb)),1);rr(c,-w/2+6,-h/2+10,w,h,18,'rgba(0,0,0,.25)');cardG(c,-w/2,-h/2,w,h,18,cen?S.acc:PAL[1+id%3]);txt(c,cen?'핵심':String(id+1),0,0,'#fff',Math.max(14,h*.26),'center',700);c.restore()}}
+function nearLayer(c,W,H){for(let k=-4;k<=4;k++)for(const sy of[-1,1]){const x=k*W*.62+(sy>0?0:W*.31),y=sy*H*.66;c.save();c.translate(x,y);c.rotate(k*.7+sy);c.fillStyle='rgba(12,26,20,.92)';c.beginPath();c.ellipse(0,0,W*.09,H*.05,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(W*.06,H*.03,W*.07,H*.035,.8,0,Math.PI*2);c.fill();c.restore()}}
+function camWorld(c,W,H,cam,dep,over){const dc=lerp(1,.55,dep),zc=lerp(1,.35+.65*.55,dep);c.save();c.translate(W/2,H/2);c.rotate(cam.r||0);
+for(const [d0,f] of [[.15,farLayer],[.55,cardLayer],[1,nearLayer]]){const d=lerp(1,d0,dep)/dc,zk=lerp(1,.35+.65*d0,dep)/zc,s=Math.pow(cam.z||1,zk),ox=cam.orb?-Math.sin(cam.orb)*(d0-.55)*W*1.6*dep:0;c.save();c.scale(s,s);c.translate(-(cam.x||0)*W*.95*d+ox,-(cam.y||0)*H*.95*d);f(c,W,H,cam);if(f===cardLayer&&over)over(c);c.restore()}c.restore()}
+function miniMap(c,W,H,cam,sub){const mw=W*.24,mh=mw*.6,mx=W-mw-12,my=12,sx=mw/(W*3.1),sy=mh/(H*3.1),cx=mx+mw/2,cy=my+mh/2;rr(c,mx,my,mw,mh,8,'rgba(16,16,20,.75)');
+for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)rr(c,cx+(i*W*.95-W*.18)*sx,cy+(j*H*.95-H*.21)*sy,W*.36*sx,H*.42*sy,2,!i&&!j?S.acc:'rgba(255,255,255,.35)');
+if(sub!=null)dot(c,cx+sub*W*.95*sx,cy+H*.3*sy,3,S.gold);c.save();c.translate(cx+(cam.x||0)*W*.95*sx,cy+(cam.y||0)*H*.95*sy);c.rotate(-(cam.r||0));c.strokeStyle='#fff';c.lineWidth=1.5;const vw=W/(cam.z||1),vh=H/(cam.z||1);c.strokeRect(-vw/2*sx,-vh/2*sy,vw*sx,vh*sy);c.restore();txt(c,'가상 카메라 창',mx+6,my+mh+11,'rgba(255,255,255,.85)',10)}
+
+/* 모양 표본 (모프용) */
+function shapePts(kind,R,N=96){const P=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2;let x,y;
+if(kind==='circle'){x=Math.cos(a);y=Math.sin(a)}else if(kind==='square'){const c0=Math.cos(a),s0=Math.sin(a);x=Math.sign(c0)*Math.abs(c0)**.5*.9;y=Math.sign(s0)*Math.abs(s0)**.5*.9}
+else if(kind==='star'){const r=.55+.45*Math.cos(5*(a+Math.PI/2));x=Math.cos(a)*r;y=Math.sin(a)*r}
+else if(kind==='heart'){const t=i/N*Math.PI*2;x=16*Math.sin(t)**3/17;y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17}
+else{const r=1+.14*Math.sin(3*a+.6)+.08*Math.sin(5*a+1.3);x=Math.cos(a)*r*.9;y=Math.sin(a)*r*.9}P.push([x*R,y*R])}return P}
+function drawPts(c,P,x,y,col){c.fillStyle=col;c.beginPath();P.forEach(([px,py],i)=>i?c.lineTo(x+px,y+py):c.moveTo(x+px,y+py));c.closePath();c.fill()}
+const mixPts=(A,B,k)=>A.map((p,i)=>[lerp(p[0],B[i][0],k),lerp(p[1],B[i][1],k)]);
+function mixCol(a,b,k){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),f=s=>Math.round(lerp(A>>s&255,B>>s&255,k));return`rgb(${f(16)},${f(8)},${f(0)})`}
+
+/* 질감 이미지 */
+function grainImg(i){return memo('grain'+i,()=>{const o=document.createElement('canvas');o.width=240;o.height=135;const x=o.getContext('2d'),im=x.createImageData(240,135);for(let k=0;k<im.data.length;k+=4){const v=Math.random()*255|0;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255}x.putImageData(im,0,0);return o})}
+function paperImg(){return memo('paper',()=>{const o=document.createElement('canvas');o.width=480;o.height=270;const x=o.getContext('2d');x.fillStyle='#f3e9d2';x.fillRect(0,0,480,270);for(let i=0;i<900;i++){x.strokeStyle=`rgba(120,95,60,${rnd(i+7)*.18})`;x.lineWidth=.6;x.beginPath();const px=rnd(i)*480,py=rnd(i+.3)*270,a=rnd(i+.6)*Math.PI;x.moveTo(px,py);x.lineTo(px+Math.cos(a)*8,py+Math.sin(a)*8);x.stroke()}return o})}
+
+/* ---------- ver5 추가: 데모 ---------- */
+const NEWD=[
+{id:'cam',sec:'s4',title:'가상 카메라 무빙',terms:['가상 카메라','레이어와 깊이 (2.5D)','푸시 인','풀 아웃','팬','틸트','트럭','롤 · 더치 앵글','오비트','팔로우'],
+desc:'여기서 말하는 카메라는 렌즈가 아니라, 그림들이 놓인 판 위에서 화면에 보일 영역을 정하는 창입니다. 무빙 종류를 바꿔 보세요. 팬·틸트는 모든 층이 같이 움직이고, 트럭·오비트는 가까운 층이 더 많이 움직여 입체감이 생깁니다.',
+ctl:[SEL('mv','카메라 무빙',[['pushin','푸시 인 (다가가기)'],['pullout','풀 아웃 (물러나며 전체 공개)'],['pan','팬 (제자리에서 좌우)'],['tilt','틸트 (제자리에서 위아래)'],['truck','트럭 (옆으로 이동)'],['roll','롤 · 더치 앵글 (기울이기)'],['orbit','오비트 (대상 주위를 돌기)'],['follow','팔로우 (움직이는 대상 따라가기)']],'pushin'),R('amt','움직임 양',.1,1,.05,.6),R('dur','길이',.6,6,.1,2.4,'초'),SEL('ez','이징',EZSEL,'io'),R('dep','레이어 깊이 차이 (2.5D)',0,1,.05,.8),CHK('map','가상 카메라 창 보기',true)],
+dur:p=>p.dur,hold:.8,
+draw(c,W,H,t,p){const u=EZ[p.ez](cl(t/p.dur)),a=p.amt,cam={x:0,y:0,z:1,r:0,orb:0};let dep=p.dep,sub=null;
+if(p.mv==='pushin')cam.z=1+a*1.6*u;else if(p.mv==='pullout')cam.z=1+a*1.6*(1-u);else if(p.mv==='pan'){cam.x=lerp(-1,1,u)*a;dep=0}else if(p.mv==='tilt'){cam.y=lerp(-1,1,u)*a;dep=0}else if(p.mv==='truck')cam.x=lerp(-1,1,u)*a;else if(p.mv==='roll'){cam.r=lerp(-1,1,u)*a*.35;cam.z=1.25}else if(p.mv==='orbit')cam.orb=lerp(-1,1,u)*a*.8;else{const sx=tt=>lerp(-1.2,1.2,EZ[p.ez](cl(tt/p.dur)));sub=sx(t);cam.x=sx(t-(.05+.45*(1-a)))}
+camWorld(c,W,H,cam,dep,sub==null?null:cc=>ball(cc,sub*W*.95,H*.3,H*.07,S.gold));if(p.map)miniMap(c,W,H,cam,sub);
+txt(c,{pushin:'푸시 인',pullout:'풀 아웃',pan:'팬 · 층 사이 차이 없음',tilt:'틸트 · 층 사이 차이 없음',truck:'트럭 · 가까운 층이 더 빨리',roll:'롤',orbit:'오비트',follow:'팔로우 · 조금 늦게 따라감'}[p.mv],12,H-16,'#fff',12,'left',600)}},
+
+{id:'fast',sec:'s4',title:'빠른 카메라: 휩 팬 · 크래시 줌 · 흔들림',terms:['휩 팬','크래시 줌 · 스냅 줌','카메라 흔들림 (임팩트)'],
+desc:'아주 짧은 시간에 크게 움직여 에너지를 주는 무빙입니다. 휩 팬은 옆 장면으로 확 돌리고, 크래시 줌은 한 점으로 확 당기며, 흔들림은 부딪히는 순간을 강조합니다. 모션 블러를 끄면 같은 움직임이 얼마나 뚝뚝 끊기는지 보입니다.',
+ctl:[SEL('tp','종류',[['whip','휩 팬'],['crash','크래시 줌 (스냅 줌)'],['shake','카메라 흔들림 (임팩트)'],['cs','크래시 줌 + 흔들림']],'whip'),R('amt','세기',.2,1,.05,.7),R('mv','이동 시간',.08,.8,.01,.22,'초'),R('freq','흔들림 빈도',4,30,1,14,' 회/초'),R('decay','흔들림 줄어드는 빠르기',2,14,.5,6),CHK('bl','모션 블러',true)],
+dur:p=>.8+p.mv+1.3,hold:0,
+draw(c,W,H,t,p){const t0=.8,t1=t0+p.mv,a=p.amt,eio=x=>x<=0?0:x>=1?1:x<.5?2**(20*x-10)/2:(2-2**(-20*x+10))/2;
+const camAt=tt=>{const cam={x:0,y:0,z:1,r:0},k=cl((tt-t0)/p.mv);if(p.tp==='whip')cam.x=eio(k);if(p.tp==='crash'||p.tp==='cs')cam.z=1+a*2.2*EZ.expo(k);
+if(p.tp==='shake'||p.tp==='cs'){const tau=tt-(p.tp==='cs'?t1:t0);if(tau>0){const e=Math.exp(-p.decay*tau)*a,w=2*Math.PI*p.freq*tau;cam.x+=e*.05*Math.sin(w);cam.y+=e*.06*Math.sin(w*1.3+1);cam.r=e*.035*Math.sin(w*.7+2)}}return cam};
+const n=p.bl?8:1,win=1/40;for(let j=0;j<n;j++){c.globalAlpha=1/(j+1);camWorld(c,W,H,camAt(t-win*(n>1?j/(n-1):0)),.8,null)}c.globalAlpha=1;
+if(p.tp==='shake'||p.tp==='cs'){const tau=t-(p.tp==='cs'?t1:t0);if(tau>0&&tau<.12){c.fillStyle=`rgba(255,255,255,${(1-tau/.12)*.3*a})`;c.fillRect(0,0,W,H)}}
+txt(c,t<t0?'대기':t<t1?'이동 중':'도착',12,H-16,'#fff',12,'left',600)}},
+
+{id:'lens',sec:'s4',title:'렌즈와 초점: 광각 vs 망원 · 랙 포커스',terms:['망원 vs 광각','피사계 심도','랙 포커스'],
+desc:'사람 크기가 같도록 거리를 맞춘 채 렌즈만 바꿉니다. 광각은 배경이 작고 멀어 보이고, 망원은 배경이 크게 압축되어 다가옵니다. 조리개를 열수록(숫자가 작을수록) 초점 밖이 많이 흐려지고, 랙 포커스는 초점을 다른 대상으로 옮겨 시선을 이동시킵니다.',
+ctl:[SEL('lens','렌즈',[['24','광각 24mm'],['35','35mm'],['50','표준 50mm'],['85','85mm'],['135','망원 135mm'],['200','망원 200mm']],'50'),SEL('ap','조리개',[['1.4','f/1.4 (많이 흐림)'],['2.8','f/2.8'],['5.6','f/5.6'],['11','f/11 (거의 다 선명)']],'2.8'),SEL('fp','처음 초점',[['near','앞 나뭇잎'],['mid','사람'],['far','뒤 산']],'mid'),CHK('rack','랙 포커스 (초점 옮기기)',true),SEL('to','옮길 곳',[['near','앞 나뭇잎'],['mid','사람'],['far','뒤 산']],'far'),R('dur','초점 이동 시간',.3,3,.1,1.2,'초')],
+dur:p=>p.rack?.8+p.dur+1.2:1,hold:0,
+draw(c,W,H,t,p){const f=+p.lens,N=+p.ap,D=5*f/50,fp=.45*H*D/1.7,hy=H*.5,cx=W/2,zN=Math.max(.6,D-2.5),zT=D+15,zM=D+400,Z={near:zN,mid:D,far:zM};
+const i0=1/Z[p.fp],i1=1/Z[p.to],k=p.rack?EZ.io(cl((t-.8)/p.dur)):0,inv=lerp(i0,i1,k),zf=1/inv,bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z))*H/360;
+const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#7fb3e6');g.addColorStop(1,'#f3d9b7');c.fillStyle=g;c.fillRect(0,0,W,hy+1);
+blurred(c,bl(zM),()=>{c.fillStyle='#8b93b8';c.beginPath();c.moveTo(0,hy+2);for(let xs=0;xs<=W+8;xs+=8){const wx=(xs-cx)*zM/fp,h=60*(.6+.4*Math.sin(wx/40)+.2*Math.sin(wx/13));c.lineTo(xs,hy-fp*h/zM)}c.lineTo(W,hy+2);c.fill()});
+const gg=c.createLinearGradient(0,hy,0,H);gg.addColorStop(0,'#86a96a');gg.addColorStop(1,'#3e6a3a');c.fillStyle=gg;c.fillRect(0,hy,W,H-hy);
+blurred(c,bl(zT),()=>{for(let X=-60;X<=60;X+=4.5){const z=zT+rnd(X+90)*3,base=hy+fp*1.6/z,h=6+rnd(X)*3,sx=cx+fp*X/z,th=fp*h/z;if(sx<-th||sx>W+th)continue;poly(c,[[sx-th*.22,base],[sx,base-th],[sx+th*.22,base]],'#2f5a3c')}});
+blurred(c,bl(D),()=>person(c,cx,hy+fp*1.6/D,fp*1.7/D,'#2a2f3d'));
+blurred(c,bl(zN),()=>{for(let i=0;i<7;i++){const X=-1.6+i*.2,Y=1.35+Math.sin(i*1.7)*.25,sx=cx+fp*X/zN,sy=hy-fp*(Y-1.6)/zN,r=fp*.12/zN;c.save();c.translate(sx,sy);c.rotate(i*.9);c.fillStyle=i%2?'#3f7a3a':'#2c5e2e';c.beginPath();c.ellipse(0,0,r*1.6,r*.7,0,0,Math.PI*2);c.fill();c.restore()}});
+txt(c,`${f}mm · f/${N} · 사람까지 ${f2(D,1)}m · 초점 ${f2(zf,1)}m`,12,H-14,'#fff',Math.max(11,W/54),'left',600)}},
+
+{id:'fly',sec:'s4',title:'플라이스루 · 플라이오버 · 원 테이크',terms:['플라이스루','플라이오버','원 테이크'],
+desc:'카메라가 날아가듯 장면들을 지나칩니다. 모든 장면을 한 무대에 늘어놓고 카메라 하나로 지나가면, 컷 없이 한 호흡으로 이어진 원 테이크가 됩니다. 원 테이크를 끄면 같은 장면들이 컷으로 끊겨 이어집니다.',
+ctl:[SEL('path','경로',[['straight','직진 (플라이스루)'],['curve','S자 곡선 (플라이스루)'],['over','위에서 내려다보기 (플라이오버)']],'straight'),R('sp','속도',.3,3,.1,1,'×'),R('n','통과할 장면 수',2,6,1,4,'개'),SEL('ez','속도 변화',[['io','장면마다 감속'],['lin','일정한 속도'],['expo','빠르게 다가가 길게 감속']],'io'),CHK('oner','원 테이크 (컷 없이 이어 가기)',true)],
+dur:p=>p.n*2/p.sp,hold:0,
+draw(c,W,H,t,p){const Z=10,segT=2/p.sp,seg=Math.min(p.n-1,Math.floor(t/segT)),k=cl(t/segT-seg),e=p.oner?EZ[p.ez](k):0,cz=p.oner?(seg+e)*Z-6:seg*Z+4+k*1.5,F=W*.567,cx=W/2;
+if(p.path==='over'){const hy=H*.16,Hc=8;const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#8fc1ea');g.addColorStop(1,'#dcecf5');c.fillStyle=g;c.fillRect(0,0,W,hy+1);c.fillStyle='#7fae63';c.fillRect(0,hy,W,H-hy);
+const P=(x,z)=>[cx+F*x/(z-cz),hy+F*Hc/(z-cz)];for(let z=Math.floor(cz/3)*3+60;z>cz+.8;z-=3)for(let x=-15;x<15;x+=3){const q=[P(x,z),P(x+3,z),P(x+3,z+3),P(x,z+3)],r=rnd(Math.round(x*7+z*3.1));poly(c,q,r<.33?'#8dbb6a':r<.66?'#a9c776':'#d8c87a')}
+for(let z=Math.floor(cz)+60;z>cz+.8;z-=1){const rx=Math.sin(z/15)*4,a=P(rx-1,z),b=P(rx+1,z),a2=P(rx-1,z+1),b2=P(rx+1,z+1);poly(c,[a,b,b2,a2],'#5aa6d6')}
+for(let i=p.n;i>=1;i--){const z=i*Z+4;if(z-cz<1)continue;const x=(i%2?-1:1)*3.2,b0=P(x-1,z),b1=P(x+1,z),top=hy+F*(Hc-4)/(z-cz);cardG(c,b0[0],top,b1[0]-b0[0],b0[1]-top,4,PAL[i%4]);txt(c,'장면 '+i,(b0[0]+b1[0])/2,top-10,'#1d1d1f',Math.max(10,12*6/(z-cz)),'center',700)}}
+else{const g=c.createRadialGradient(cx,H/2,0,cx,H/2,W*.8);g.addColorStop(0,'#2b2f5a');g.addColorStop(1,'#0b0c1a');c.fillStyle=g;c.fillRect(0,0,W,H);for(let i=0;i<70;i++)dot(c,rnd(i+40)*W,rnd(i+41)*H,rnd(i+42)+.3,'rgba(255,255,255,.5)');
+const XI=i=>p.path==='curve'?Math.sin(i*1.7)*3:0,ci=Math.max(0,cz/Z),fl=Math.floor(ci),camX=lerp(XI(fl),XI(fl+1),EZ.io(ci-fl));
+for(let z=Math.ceil(cz)+40;z>cz+.6;z-=2.5){const y=H/2+F*1.6/(z-cz);ln(c,0,y,W,y,'rgba(140,150,255,.12)',1)}
+for(let i=p.n+1;i>=1;i--){const dz=i*Z-cz;if(dz<.4)continue;const s=F/dz,x0=cx+(XI(i)-camX)*s,w=9*s,h=5.06*s,bw=.35*s;c.save();c.globalAlpha=cl(1.4-dz/(Z*3));const col=PAL[i%4];c.fillStyle=col;c.fillRect(x0-w/2,H/2-h/2,w,bw);c.fillRect(x0-w/2,H/2+h/2-bw,w,bw);c.fillRect(x0-w/2,H/2-h/2,bw,h);c.fillRect(x0+w/2-bw,H/2-h/2,bw,h);txt(c,'장면 '+i,x0-w/2+bw*1.5,H/2-h/2+bw*2.2,'#fff',Math.max(9,s*.55),'left',700);c.restore()}}
+if(!p.oner&&k<.06){c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,0,W,H);txt(c,'컷',W-14,18,'#fff',13,'right',700)}
+txt(c,p.oner?'원 테이크: 끊김 없이 이어짐':'장면마다 컷',12,H-16,'#fff',12,'left',600)}},
+
+{id:'ease2',sec:'s1',title:'이징 더 보기: 긴 감속 · 지수 감속 · 오버슈트 · 홀드 · 퇴장',terms:['부드러운 출발 · 긴 감속','지수 감속 (스냅)','오버슈트 (반동)','홀드 (멈춤)','퇴장은 가속'],
+desc:'같은 거리를 같은 시간에 가는 다섯 가지 속도 배분입니다. 긴 감속은 고급스럽고, 지수 감속은 확 붙어서 오래 미끄러지며, 오버슈트는 목표를 살짝 넘었다 돌아옵니다. 홀드는 중간에 멈춰 숨을 주고, 퇴장은 점점 빨라지며 빠져나가야 자연스럽습니다.',
+ctl:[R('dur','길이',.4,4,.1,1.6,'초'),R('k','지수 감속 강도',4,16,.5,10),R('ov','오버슈트 양',0,3,.1,1.7),R('hold','홀드 길이',0,.6,.05,.3),CHK('ghost','프레임 간격 점 표시',true)],
+dur:p=>p.dur,hold:.7,
+draw(c,W,H,t,p){const u=cl(t/p.dur),x0=W*.3,x1=W*.9,rh=H/5,ex=x=>(1-2**(-p.k*x))/(1-2**(-p.k)),bk=x=>{const q=x-1;return 1+(p.ov+1)*q*q*q+p.ov*q*q},h=p.hold,m=(1-h)/2,hl=x=>x<m?.5*EZ.io(x/m):x<m+h?.5:.5+.5*EZ.io((x-m-h)/Math.max(.001,m));
+const L=[['긴 감속',EZ.soft,S.sup],['지수 감속',ex,S.acc],['오버슈트',bk,S.gold],['홀드',hl,S.vio],['퇴장 (가속)',x=>EZ.in(x)*1.3,'#ff6f61']];
+L.forEach(([n,f,col],i)=>{const y=rh*(i+.5);txt(c,n,W*.03,y,S.ink,Math.max(11,W/50));ln(c,x0,y,x1,y,S.dim,2);dia(c,x0,y,6,S.gold);dia(c,x1,y,6,S.gold);
+if(p.ghost){const n2=Math.floor(u*p.dur*12+1e-6);for(let j=0;j<=n2;j++)dot(c,lerp(x0,x1,f(cl(j/(p.dur*12)))),y,2.3,'rgba(242,239,232,.42)')}
+const v=f(u);c.globalAlpha=i===4?cl((1.3-v)/.3):1;ball(c,lerp(x0,x1,v),y,Math.min(12,rh*.25),col);c.globalAlpha=1})}},
+
+{id:'enter',sec:'s9',title:'등장 · 퇴장 모션',terms:['페이드 인 · 아웃','솟아오름 (슬라이드 업)','슬라이드 인','스케일 팝','쾅 (슬램)','블러 인','마스크 리빌','퇴장 (가속하며 나가기)'],
+desc:'글자나 카드가 화면에 들어오고 나가는 방식입니다. 효과를 바꿔 같은 문장이 어떻게 달라 보이는지 비교해 보세요. 단어 시차를 주면 한 단어씩 이어서 들어옵니다.',
+ctl:[SEL('fx','효과',[['fade','페이드 인'],['rise','솟아오름 (슬라이드 업)'],['slide','슬라이드 인 (좌우 번갈아)'],['pop','스케일 팝'],['slam','쾅 (슬램)'],['blur','블러 인'],['mask','마스크 리빌'],['exit','퇴장 (가속하며 나가기)']],'rise'),TX('txt','문장','데이터는 병원의 새로운 언어입니다'),R('dur','단어별 길이',.15,1.5,.05,.6,'초'),R('dist','이동 거리',0,160,5,50,' px'),R('dl','단어 시차',0,250,5,80,' ms'),SEL('ez','이징',[['out','이즈 아웃'],['expo','지수 감속'],['back','오버슈트'],['soft','부드러운 출발 · 긴 감속'],['lin','리니어']],'out')],
+dur:p=>{const n=p.txt.trim().split(/\s+/).length;return(p.fx==='exit'?.9:.2)+(n-1)*p.dl/1000+p.dur+.2},hold:1.2,
+draw(c,W,H,t,p){const words=p.txt.trim().split(/\s+/).filter(Boolean);if(!words.length)return;const fs=cl(W/15,16,48),font=`700 ${fs}px ${FONT}`,L=wordsLayout(c,words,W,fs,font),lh=fs*1.3,y0=H/2-(L.n-1)*lh/2,e=EZ[p.ez];
+const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1e2140');g.addColorStop(1,'#3a2346');c.fillStyle=g;c.fillRect(0,0,W,H);c.font=font;c.textBaseline='middle';c.textAlign='left';
+L.items.forEach((it,i)=>{const y=y0+it.li*lh,st=(p.fx==='exit'?.9:.2)+i*p.dl/1000,q0=cl((t-st)/p.dur);let q=e(q0),dx=0,dy=0,s=1,al=1,bl=0;
+if(p.fx==='exit'){const qi=EZ.in(q0);dy=-qi*p.dist*1.6;al=1-q0}else{if(q0<=0)return;if(p.fx==='fade')al=q;else if(p.fx==='rise'){dy=(1-q)*p.dist;al=cl(q0*2)}else if(p.fx==='slide'){dx=(i%2?1:-1)*(1-q)*p.dist*2;al=cl(q0*2)}else if(p.fx==='pop'){s=Math.max(0,q);al=cl(q0*3)}else if(p.fx==='slam'){const qi=EZ.in(q0);s=lerp(2.8,1,qi);al=cl(q0*2.5);const tau=t-st-p.dur;if(tau>0){const k2=Math.exp(-9*tau);dx=k2*Math.sin(tau*70)*6;dy=k2*Math.cos(tau*55)*4}}else if(p.fx==='blur'){bl=(1-q)*16;al=cl(q0*1.5)}else if(p.fx==='mask'){dy=(1-q)*lh*1.05}}
+c.save();if(p.fx==='mask'){c.beginPath();c.rect(0,y-lh/2,W,lh);c.clip()}c.globalAlpha=cl(al);c.translate(it.x+it.w/2+dx,y+dy);c.scale(s,s);blurred(c,bl,()=>{c.fillStyle='#fff';c.font=font;c.textAlign='center';c.fillText(it.t,0,0)});c.restore()})}},
+
+{id:'emph',sec:'s9',title:'강조 모션: 숫자 굴림 · 선 그리기 · 형광펜 · 빛 지나감',terms:['숫자 굴림 · 카운트업','선 그리기','형광펜 · 색 띠','빛 지나감 (글로스)'],
+desc:'이미 화면에 있는 것에 눈길을 모으는 움직임입니다. 숫자는 0부터 굴러 올라가고, 선은 그려지듯 나타나며, 형광펜은 핵심 구절 뒤로 색 띠가 지나가고, 빛은 카드 위를 한 번 훑고 지나갑니다.',
+ctl:[SEL('fx','강조 효과',[['count','숫자 굴림 (카운트업)'],['line','선 그리기'],['hl','형광펜 · 색 띠'],['gloss','빛 지나감 (글로스)']],'count'),R('dur','길이',.4,4,.1,1.6,'초'),R('num','목표 숫자',10,100000,10,12480),TX('txt','문장 (형광펜)','변화의 핵심은 데이터의 품질입니다'),TX('key','강조할 구절','데이터의 품질'),SEL('col','색',[['yellow','노랑'],['sky','하늘'],['pink','분홍'],['green','연두']],'yellow'),SEL('ez','이징',[['expo','지수 감속'],['out','이즈 아웃'],['io','이즈 인 아웃'],['soft','부드러운 출발 · 긴 감속'],['lin','리니어']],'expo')],
+dur:p=>p.dur+.3,hold:1.2,
+draw(c,W,H,t,p){const k=EZ[p.ez](cl((t-.3)/p.dur)),col=COLS[p.col];const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#202230');g.addColorStop(1,'#14151b');c.fillStyle=g;c.fillRect(0,0,W,H);
+if(p.fx==='count'){const v=Math.round(p.num*k);txt(c,'누적 참여자',W/2,H*.24,S.mut,Math.max(12,W/40),'center',600);txt(c,v.toLocaleString('ko-KR'),W/2,H*.48,'#fff',Math.min(W/6.5,H*.28),'center',800);rr(c,W*.2,H*.72,W*.6,8,4,'rgba(255,255,255,.12)');rr(c,W*.2,H*.72,W*.6*k,8,4,col)}
+else if(p.fx==='line'){const P=[.08,.5,.22,.42,.36,.55,.5,.3,.64,.38,.78,.18,.92,.12].reduce((a,v,i)=>(i%2?a[a.length-1].push(H*(.15+v*1.2)):a.push([W*v]),a),[]);for(let i=0;i<4;i++)ln(c,W*.06,H*(.25+i*.18),W*.94,H*(.25+i*.18),'rgba(255,255,255,.07)',1);
+let tot=0;for(let i=1;i<P.length;i++)tot+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);let rem=tot*k,hx=P[0][0],hy2=P[0][1];c.strokeStyle=col;c.lineWidth=Math.max(3,H*.012);c.lineJoin='round';c.lineCap='round';c.beginPath();c.moveTo(P[0][0],P[0][1]);
+for(let i=1;i<P.length&&rem>0;i++){const sl=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]),f=Math.min(1,rem/sl);hx=lerp(P[i-1][0],P[i][0],f);hy2=lerp(P[i-1][1],P[i][1],f);c.lineTo(hx,hy2);rem-=sl}c.stroke();dot(c,hx,hy2,Math.max(4,H*.016),'#fff')}
+else if(p.fx==='hl'){const s=p.txt||'',key=p.key||'',fs=cl(W/(Math.max(8,[...s].length)*.62),14,44);c.font=`700 ${fs}px ${FONT}`;const tw=c.measureText(s).width,x0=(W-tw)/2,i0=s.indexOf(key),y=H/2;
+if(i0>=0&&key){const kx=x0+c.measureText(s.slice(0,i0)).width,kw=c.measureText(key).width;c.globalAlpha=.6;rr(c,kx-4,y-fs*.05,(kw+8)*k,fs*.5,4,col);c.globalAlpha=1}c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.fillText(s,x0,y)}
+else{const cw=W*.56,ch=H*.5,x0=(W-cw)/2,y0=(H-ch)/2;cardG(c,x0,y0,cw,ch,22,'#2b5fb8');txt(c,'새 기능',x0+cw*.08,y0+ch*.3,'rgba(255,255,255,.8)',Math.max(11,ch*.09),'left',600);txt(c,'데이터 플랫폼',x0+cw*.08,y0+ch*.55,'#fff',Math.max(16,ch*.16),'left',800);
+c.save();c.beginPath();if(c.roundRect)c.roundRect(x0,y0,cw,ch,22);else c.rect(x0,y0,cw,ch);c.clip();const bx=lerp(x0-cw*.4,x0+cw*1.4,k);c.translate(bx,y0+ch/2);c.rotate(-.35);const lg=c.createLinearGradient(-cw*.1,0,cw*.1,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.55)');lg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=lg;c.fillRect(-cw*.1,-ch,cw*.2,ch*2);c.restore()}}},
+
+{id:'kin',sec:'s6',title:'키네틱 타이포',terms:['키네틱 타이포'],
+desc:'글자 자체가 리듬에 맞춰 움직이며 말하듯 보이게 하는 방식입니다. 한 박자에 한 단어씩 나오고, 강조할 단어는 크고 다른 색으로 터집니다. 템포를 바꾸면 말의 빠르기가 바뀝니다.',
+ctl:[TX('txt','문장','작게 시작해서 크게 바꾼다'),SEL('st','스타일',[['pop','한 단어씩 크게'],['emph','문장 속 핵심어 키우기'],['stack','줄 쌓기 (폭 맞춤)'],['tilt','기울여 쌓기']],'stack'),R('bpm','템포',60,180,1,110,' BPM'),R('big','강조 크기',1,3,.1,1.8,'×'),SEL('key','강조할 단어',[['last','마지막 단어'],['first','첫 단어'],['longest','가장 긴 단어']],'last')],
+dur:p=>(p.txt.trim().split(/\s+/).length+.5)*60/p.bpm+.3,hold:1,
+draw(c,W,H,t,p){const ws=p.txt.trim().split(/\s+/).filter(Boolean);if(!ws.length)return;const b=60/p.bpm,n=ws.length,ki=p.key==='first'?0:p.key==='last'?n-1:ws.reduce((m,w,i)=>[...w].length>[...ws[m]].length?i:m,0),idx=Math.min(n-1,Math.floor((t-.3)/b));
+c.fillStyle='#111216';c.fillRect(0,0,W,H);const pq=i=>EZ.back(cl((t-.3-i*b)/(b*.45)));
+if(p.st==='pop'){if(idx<0)return;const w=ws[idx],big=idx===ki?p.big:1,fs=Math.min(W*.8/Math.max(1,[...w].length)/.95,H*.3)*Math.min(1.4,big),s=pq(idx);c.save();c.translate(W/2,H/2);c.scale(s,s);txt(c,w,0,0,idx===ki?S.gold:'#fff',fs,'center',800);c.restore()}
+else if(p.st==='emph'){const base=cl(W/16,14,40);const lines=[ws.slice(0,ki).join(' '),ws[ki],ws.slice(ki+1).join(' ')];let y=H/2-base*1.6;lines.forEach((L,li)=>{if(!L)return;const first=li===0?0:li===1?ki:ki+1,show=idx>=first;if(!show)return;const fs=li===1?base*p.big:base,s=pq(first);c.save();c.translate(W/2,y+(li===1?fs*.5:0));c.scale(s,s);txt(c,L,0,0,li===1?S.gold:'#fff',fs,'center',800);c.restore();y+=li===1?fs*1.05:base*1.3})}
+else{let tot=0;const rows=ws.slice(0,Math.max(0,idx+1)).map((w,i)=>{c.font=`800 100px ${FONT}`;const mw=c.measureText(w).width,fs=Math.min(W*.82/mw*100,H*.3)*(i===ki?1:.8);tot+=fs*.95;return{w,fs,i}});
+let y=H/2-tot/2;const lift=0;rows.forEach(r=>{const s=pq(r.i);c.save();c.translate(W/2,y+r.fs*.47+lift);if(p.st==='tilt')c.rotate((r.i%2?1:-1)*.07);c.scale(s,s);txt(c,r.w,0,0,r.i===ki?S.gold:'#fff',r.fs,'center',800);c.restore();y+=r.fs*.95})}
+for(let i=0;i<4;i++)dot(c,W-60+i*14,H-16,4,i===((Math.floor(t/b)%4)+4)%4?S.gold:S.dim)}},
+
+{id:'behind',sec:'s6',title:'사람 뒤 글자',terms:['사람 뒤 글자'],
+desc:'큰 글자를 배경과 사람 사이에 끼워 넣어, 글자가 사람 뒤에서 솟아오르는 것처럼 보이게 합니다. 실제 작업에서는 사람만 따로 오려 낸 층을 맨 위에 올립니다. 글자를 사람 뒤로 보내기를 끄면 차이가 보입니다.',
+ctl:[TX('txt','글자','SEOUL'),CHK('back','글자를 사람 뒤로',true),SEL('anim','등장',[['rise','아래에서 솟아오름'],['fade','페이드'],['track','자간이 좁혀지며'],['scale','커지며 등장']],'rise'),R('ty','글자 높이',.2,.7,.01,.38),R('sz','글자 크기',.5,1.5,.05,1,'×')],
+dur:()=>1.6,hold:1.4,
+draw(c,W,H,t,p){c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);c.fillStyle='rgba(10,14,30,.25)';c.fillRect(0,0,W,H);const q=EZ.out(cl(t/1.3)),s=p.txt||'',ch=[...s];
+const T=()=>{const fs=Math.min(H*.4*p.sz,W*.9/Math.max(1,ch.length)/.68);c.save();c.font=`900 ${fs}px ${FONT}`;c.textBaseline='middle';c.textAlign='left';let al=1,dy=0,sp=fs*.04,sc=1;if(p.anim==='rise')dy=(1-q)*H*.35;else if(p.anim==='fade')al=q;else if(p.anim==='track'){sp=lerp(fs*.5,fs*.04,q);al=cl(q*1.5)}else{sc=lerp(.6,1,q);al=cl(q*1.5)}
+const widths=ch.map(x=>c.measureText(x).width),tw=widths.reduce((a,b)=>a+b,0)+sp*(ch.length-1);c.globalAlpha=al;c.translate(W/2,H*p.ty+dy);c.scale(sc,sc);let x=-tw/2;c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=12;ch.forEach((x2,i)=>{c.fillText(x2,x,0);x+=widths[i]+sp});c.restore()};
+const Pp=()=>person(c,W/2,H*1.02,H*.78);if(p.back){T();Pp()}else{Pp();T()}}},
+
+{id:'shape',sec:'s2',title:'모프 · 플로팅 · 3D 뒤집기 · 무한 루프',terms:['모프 (변신)','플로팅 (떠 있기)','3D 기울기 · 뒤집기','무한 루프'],
+desc:'한 요소가 계속 살아 있는 듯 보이게 하는 움직임입니다. 모프는 모양이 다른 모양으로 녹아들듯 바뀌고, 플로팅은 제자리에서 천천히 떠 있으며, 3D 뒤집기는 카드의 앞뒤를 돌려 보이고, 무한 루프는 처음과 끝이 같아 이음매 없이 반복됩니다.',
+ctl:[SEL('fx','효과',[['morph','모프 (모양 변신)'],['float','플로팅 (떠 있기)'],['flip','3D 뒤집기'],['tilt','3D 기울기 (따라 기울기)'],['loop','무한 루프']],'morph'),SEL('seq','모프 모양',[['csq','원 → 둥근 사각형 → 별'],['heart','원 → 하트'],['blob','물방울 → 원'],['all','모두 차례로']],'csq'),R('dur','길이',.4,4,.1,1.2,'초'),R('amt','세기',.1,1,.05,.6),SEL('ez','이징',[['io','이즈 인 아웃'],['back','오버슈트'],['expo','지수 감속'],['lin','리니어']],'io')],
+dur:p=>p.fx==='morph'?({csq:3,heart:2,blob:2,all:5}[p.seq])*(p.dur+.5):p.fx==='flip'?2*p.dur+1.2:2*p.dur,hold:0,
+draw(c,W,H,t,p){const g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.7);g.addColorStop(0,'#2c2c34');g.addColorStop(1,'#141418');c.fillStyle=g;c.fillRect(0,0,W,H);const R0=H*.3,e=EZ[p.ez];
+if(p.fx==='morph'){const SQ={csq:['circle','square','star'],heart:['circle','heart'],blob:['blob','circle'],all:['circle','square','star','heart','blob']}[p.seq],seg=p.dur+.5,i=Math.floor(t/seg)%SQ.length,k=e(cl((t-i*seg-.5)/p.dur)),j=(i+1)%SQ.length;drawPts(c,mixPts(shapePts(SQ[i],R0),shapePts(SQ[j],R0),k),W/2,H/2,mixCol(PAL[i%4],PAL[j%4],k))}
+else if(p.fx==='float'){const ph=2*Math.PI*t/(2*p.dur),y=Math.sin(ph)*p.amt*H*.06,r=Math.sin(ph+1)*p.amt*.06,cw=W*.36,chh=H*.42;c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(W/2,H*.86,cw*.42*(1-y/H*2),H*.03,0,0,7);c.fill();c.save();c.translate(W/2,H/2+y);c.rotate(r);cardG(c,-cw/2,-chh/2,cw,chh,20,S.acc);txt(c,'떠 있는 카드',0,0,'#fff',Math.max(13,chh*.12),'center',700);c.restore()}
+else if(p.fx==='flip'||p.fx==='tilt'){const cw=W*.36,chh=H*.5;let ry,rx=0;if(p.fx==='flip'){const k1=e(cl(t/p.dur)),k2=e(cl((t-p.dur-.6)/p.dur));ry=Math.PI*(k1+k2)}else{const ph=2*Math.PI*t/(2*p.dur);ry=Math.cos(ph)*p.amt*.6;rx=Math.sin(ph)*p.amt*.45;dot(c,W/2+Math.cos(ph)*W*.32,H/2-Math.sin(ph)*H*.32,5,'rgba(255,255,255,.7)')}
+const Pz=W*1.1,cor=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>{const x=sx*cw/2*Math.cos(ry),y=sy*chh/2*Math.cos(rx),z=sx*cw/2*Math.sin(ry)+sy*chh/2*Math.sin(rx),f=Pz/(Pz+z*.9);return[W/2+x*f,H/2+y*f]});
+const front=Math.cos(ry)>=0;poly(c,cor,front?S.acc:S.gold);c.save();c.translate(W/2,H/2);c.scale(Math.max(.02,Math.abs(Math.cos(ry))),Math.cos(rx));txt(c,front?'앞면':'뒷면',0,0,front?'#fff':'#1d1d1f',Math.max(14,chh*.13),'center',800);c.restore();
+if(p.fx==='tilt'){const hl=c.createRadialGradient(W/2-Math.sin(ry)*cw*.6,H/2+Math.sin(rx)*chh*.6,0,W/2,H/2,cw*.7);hl.addColorStop(0,'rgba(255,255,255,.35)');hl.addColorStop(1,'rgba(255,255,255,0)');c.save();c.beginPath();cor.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();c.fillStyle=hl;c.fillRect(0,0,W,H);c.restore()}}
+else{const L=2*p.dur,ph=(t%L)/L;for(let i=0;i<10;i++){const a=(i/10+ph)*Math.PI*2;dot(c,W/2+Math.cos(a)*H*.18,H*.42+Math.sin(a)*H*.18,H*.022,`rgba(100,210,255,${.15+.85*(i/9)})`)}
+const s='끝없이 · 이어지는 · 루프 · ',fs=Math.max(14,H*.08);c.font=`700 ${fs}px ${FONT}`;const tw=c.measureText(s).width,ox=-ph*tw;for(let x=ox;x<W;x+=tw)txt(c,s,x,H*.82,'#fff',fs,'left',700);
+c.strokeStyle=S.gold;c.lineWidth=3;c.beginPath();c.arc(W-40,34,16,-Math.PI/2,-Math.PI/2+ph*Math.PI*2);c.stroke();txt(c,'처음 = 끝',W-64,34,S.mut,11,'right')}}},
+
+{id:'rates',sec:'s7',title:'프레임레이트 비교: 60 · 30 · 24 · 12',terms:['프레임과 fps','60 · 30 · 24 · 12 비교'],
+desc:'같은 움직임을 1초에 몇 장으로 보여 주느냐의 차이입니다. 60은 아주 매끈하고, 30은 방송·SNS 기본, 24는 영화 같은 느낌, 12는 손으로 그린 애니메이션 같은 느낌을 줍니다.',
+ctl:[R('sp','왕복 속도',.2,2,.05,.6,' 회/초'),CHK('mb','24 · 12에 모션 블러',false),SEL('obj','물체',[['ball','공'],['bar','막대'],['text','글자']],'ball')],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const R4=[[60,'60fps 매끈'],[30,'30fps 기본'],[24,'24fps 영화'],[12,'12fps 애니메이션']],lh=H/4,X=tt=>W*.58+W*.3*Math.sin(2*Math.PI*p.sp*tt);
+R4.forEach(([fps,lab],i)=>{const y0=i*lh,tq=Math.floor(t*fps)/fps,n=p.mb&&fps<=24?6:1,ex=.5/fps;for(let j=0;j<n;j++){const ts=tq-ex*(n>1?j/(n-1):0);c.globalAlpha=1/(j+1);c.save();c.beginPath();c.rect(0,y0,W,lh);c.clip();c.fillStyle=i%2?'#1a1a1e':'#202026';c.fillRect(0,y0,W,lh);const x=X(ts),y=y0+lh/2;
+if(p.obj==='ball')ball(c,x,y,lh*.26,PAL[i]);else if(p.obj==='bar')rr(c,x-lh*.12,y0+lh*.15,lh*.24,lh*.7,4,PAL[i]);else txt(c,'MOTION',x,y,PAL[i],lh*.42,'center',800);c.restore()}c.globalAlpha=1;txt(c,lab,12,y0+lh/2,'#fff',Math.max(11,W/54),'left',600)})}},
+
+{id:'analog',sec:'s7',title:'아날로그 질감: 그레인 · 질감 · 흔들림 · 1픽셀 계단',terms:['아날로그 느낌','필름 그레인','질감 덧입히기','원스 · 투스 · 멈춤 박자','글자 떨림 (1픽셀 계단)'],
+desc:'너무 매끈한 디지털 화면에 필름 같은 온기를 더하는 방법입니다. 입자(그레인), 종이·먼지 같은 질감, 낮은 프레임, 바랜 색, 화면이 살짝 흔들리는 게이트 위브를 겹칩니다. 화면을 "1픽셀 계단 비교"로 바꾸면 느리게 움직이는 글자가 왜 덜덜 떨려 보이는지 확대해서 보여 줍니다.',
+ctl:[SEL('src','화면',[['photo','풍경 사진'],['title','타이틀 카드'],['jitter','1픽셀 계단 비교']],'photo'),R('grain','필름 그레인',0,1,.05,.4),SEL('tex','질감',[['none','없음'],['paper','종이'],['scan','스캔라인 (브라운관)'],['dust','먼지 · 스크래치'],['leak','빛 샘']],'dust'),SEL('fps','프레임',[['30','30fps'],['24','24fps (원스)'],['12','12fps (투스)'],['8','8fps']],'12'),SEL('col','색감',[['orig','원본'],['warm','따뜻하게'],['faded','바랜 색'],['bw','흑백'],['cool','차갑게']],'warm'),R('vg','비네팅',0,1,.05,.4),R('jit','흔들림 (게이트 위브) · 글자 속도',0,1,.05,.3)],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p,d){const fps=+p.fps,fn=Math.floor(t*fps),tq=fn/fps;
+if(p.src==='jitter'){const v=3+p.jit*20,x=W*.08+(t*v)%(W*.35),dp=d.dp||1;c.fillStyle='#16161a';c.fillRect(0,0,W,H);txt(c,'부드럽게 (소수점 위치)',12,H*.12,S.mut,11);txt(c,'1픽셀 단위로 반올림',12,H*.56,S.mut,11);
+c.font=`600 ${Math.max(14,H*.07)}px ${FONT}`;c.fillStyle='#fff';c.textBaseline='middle';c.textAlign='left';c.fillText('느린 자막',x,H*.3);c.fillText('느린 자막',Math.round(x*dp)/dp,H*.74);
+const zw=W*.14,zh=H*.16;[[H*.3,H*.12],[H*.74,H*.56]].forEach(([yy,ly])=>{c.imageSmoothingEnabled=false;try{c.drawImage(c.canvas,(x+2)*dp,(yy-zh/2)*dp,zw*dp,zh*dp,W*.56,yy-zh*1.2,zw*2.8,zh*2.4)}catch(e){}c.imageSmoothingEnabled=true;c.strokeStyle='rgba(255,255,255,.4)';c.strokeRect(W*.56,yy-zh*1.2,zw*2.8,zh*2.4)});txt(c,'확대',W*.56,H*.06,S.mut,11);return}
+const wx=(rnd(fn*1.7)-.5)*p.jit*W*.008,wy=(rnd(fn*2.9)-.5)*p.jit*H*.014,fl={orig:'none',warm:'sepia(.35) saturate(1.25) contrast(1.05)',faded:'saturate(.55) contrast(.85) brightness(1.08)',bw:'grayscale(1) contrast(1.2)',cool:'saturate(.85) hue-rotate(-14deg) brightness(.98)'}[p.col];
+c.save();c.translate(W/2+wx,H/2+wy);if(HASF&&fl!=='none')c.filter=fl;if(p.src==='photo'){const s=1.05+.02*Math.sin(tq*.6);c.scale(s,s);c.drawImage(off(1600,900,sceneDay,'day'),-W/2,-H/2,W,H)}else{c.scale(1.04,1.04);const g=c.createLinearGradient(-W/2,-H/2,W/2,H/2);g.addColorStop(0,'#3b2a20');g.addColorStop(1,'#16110f');c.fillStyle=g;c.fillRect(-W/2,-H/2,W,H);txt(c,'필름의 온기',0,-H*.04+Math.sin(tq)*2,'#f6e6c8',Math.min(W/8,H*.18),'center',800);txt(c,'아날로그 질감 실험',0,H*.14,'#c9b393',Math.max(12,H*.05),'center',500)}c.restore();
+if(!HASF&&p.col!=='orig'){c.fillStyle={warm:'rgba(255,170,90,.16)',faded:'rgba(230,220,200,.22)',bw:'rgba(128,128,128,.4)',cool:'rgba(90,150,255,.14)'}[p.col];c.fillRect(0,0,W,H)}
+if(p.vg>0){const g=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,Math.hypot(W,H)/2);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${p.vg*.85})`);c.fillStyle=g;c.fillRect(0,0,W,H)}
+if(p.tex==='paper'){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=.55;c.drawImage(paperImg(),0,0,W,H);c.restore()}else if(p.tex==='scan'){c.fillStyle='rgba(0,0,0,.22)';for(let y=(fn%3);y<H;y+=3)c.fillRect(0,y,W,1)}else if(p.tex==='dust'){for(let i=0;i<14;i++)dot(c,rnd(fn*13+i)*W,rnd(fn*7+i+.5)*H,rnd(fn+i)*1.8+.4,`rgba(${rnd(i+fn)<.5?'0,0,0':'255,250,235'},.6)`);if(rnd(fn*.37)<.35){const x=rnd(fn*3.3)*W;ln(c,x,0,x+rnd(fn)*6-3,H,'rgba(255,250,235,.25)',1)}}else if(p.tex==='leak'){c.save();c.globalCompositeOperation='screen';const lx=W*(.2+.6*(.5+.5*Math.sin(tq*.7))),g=c.createRadialGradient(lx,H*.2,0,lx,H*.2,W*.5);g.addColorStop(0,'rgba(255,140,60,.5)');g.addColorStop(1,'rgba(255,60,90,0)');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()}
+if(p.grain>0){c.save();c.globalCompositeOperation='overlay';c.globalAlpha=p.grain*.6;c.drawImage(grainImg(fn%8),0,0,W,H);c.restore()}}},
+
+{id:'trans2',sec:'s5',title:'전환 모음: 푸시 · 휩 · 줌 · 화면 속으로 · 모프 외',terms:['움직임 중 컷','점프 컷','푸시 · 슬라이드','휩 전환','줌 전환','화면 속으로','모프 전환','카메라 이동 전환','오브젝트 와이프','빛 번짐 전환'],
+desc:'두 장면을 잇는 여러 방법입니다. 효과 없는 컷이 기본이며, 아래 방식들은 의도가 분명할 때 씁니다. 움직임 중 컷과 점프 컷은 효과 없이 자르는 위치로 만드는 전환이고, 나머지는 두 장면을 섞거나 밀어내는 효과입니다.',
+ctl:[SEL('tr','전환',[['action','움직임 중 컷'],['jump','점프 컷'],['push','푸시 · 슬라이드'],['whip','휩 전환'],['zoom','줌 전환'],['portal','화면 속으로'],['morph','모프 전환'],['camera','카메라 이동 전환'],['obj','오브젝트 와이프'],['leak','빛 번짐 전환']],'push'),R('td','전환 길이',.15,1.5,.05,.5,'초'),SEL('dir','방향',[['l','왼쪽으로'],['r','오른쪽으로'],['u','위로'],['d','아래로']],'l'),R('hold','장면 길이',.5,3,.1,1.2,'초')],
+dur:p=>2*p.hold+p.td,hold:0,
+draw(c,W,H,t,p){const hd=p.hold,k=cl((t-hd)/p.td),dv={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[p.dir],S0=(i,x=0,y=0,s=1,al=1,bl=0)=>{c.save();c.globalAlpha=al;c.translate(W/2+x,H/2+y);c.scale(s,s);c.translate(-W/2,-H/2);blurred(c,bl,()=>SC[i](c,W,H));c.restore()};
+const tr=p.tr;
+if(tr==='push'||tr==='whip'){const n=tr==='whip'?7:1,eio=x=>x<=0?0:x>=1?1:x<.5?2**(20*x-10)/2:(2-2**(-20*x+10))/2;for(let j=0;j<n;j++){const kk=cl((t-j*.012-hd)/p.td),e=tr==='whip'?eio(kk):EZ.io(kk);c.globalAlpha=1/(j+1);S0(0,dv[0]*e*W,dv[1]*e*H);S0(1,-dv[0]*(1-e)*W,-dv[1]*(1-e)*H)}c.globalAlpha=1}
+else if(tr==='zoom'){if(k<.5){const q=EZ.in(k*2);S0(0,0,0,1+q*2.2,1,q*12)}else{const q=EZ.out((k-.5)*2);S0(1,0,0,1+(1-q)*1.6,1,(1-q)*12)}}
+else if(tr==='portal'){const sw=W*.34,sh=H*.34,e=EZ.in(k)*.9+EZ.io(k)*.1,s=lerp(1,W/sw,e);c.save();c.translate(W/2,H/2);c.scale(s,s);c.translate(-W/2,-H/2);SC[0](c,W,H);rr(c,W/2-sw/2-8,H/2-sh/2-8,sw+16,sh+16,14,'#111');c.save();c.beginPath();c.rect(W/2-sw/2,H/2-sh/2,sw,sh);c.clip();c.translate(W/2-sw/2,H/2-sh/2);c.scale(sw/W,sh/H);SC[1](c,W,H);c.restore();c.restore();if(k>=1)SC[1](c,W,H)}
+else if(tr==='morph'){const e=EZ.io(k);S0(0);c.globalAlpha=e;S0(1);c.globalAlpha=1;drawPts(c,mixPts(shapePts('circle',H*.18),shapePts('square',H*.2),e),lerp(W*.3,W*.65,e),H/2,mixCol(S.gold,S.acc,e))}
+else if(tr==='camera'){const e=EZ.io(k),gap=1.15,ox=-dv[0]*e*W*gap,oy=-dv[1]*e*H*gap;c.save();c.translate(ox,oy);c.save();c.beginPath();c.rect(0,0,W,H);c.clip();SC[0](c,W,H);c.restore();c.translate(-dv[0]*W*gap,-dv[1]*H*gap);c.save();c.beginPath();c.rect(0,0,W,H);c.clip();SC[1](c,W,H);c.restore();c.restore();
+for(let i=0;i<5;i++){const fx=(i*.5)*W+ox*1.6,fy=H*(.9+.05*Math.sin(i))+oy*1.6;c.fillStyle='rgba(12,26,20,.9)';c.beginPath();c.ellipse(((fx%(W*2.5))+W*2.5)%(W*2.5)-W*.25,fy,W*.08,H*.06,i,0,Math.PI*2);c.fill()}}
+else if(tr==='obj'){const e=EZ.io(k),horiz=dv[1]===0,len=horiz?W:H,ow=len*.45,pos=lerp(len,-ow,e),m=dv[0]+dv[1]<0;S0(0);c.save();c.beginPath();if(horiz){const x=m?pos:W-pos-ow;m?c.rect(x+ow,0,W,H):c.rect(0,0,x,H)}else{const y=m?pos:H-pos-ow;m?c.rect(0,y+ow,W,H):c.rect(0,0,W,y)}c.clip();S0(1);c.restore();
+const x=horiz?(m?pos:W-pos-ow):0,y=horiz?0:(m?pos:H-pos-ow);if(k>0&&k<1)cardG(c,horiz?x:-20,horiz?-20:y,horiz?ow:W+40,horiz?H+40:ow,30,'#2a2d3a')}
+else if(tr==='leak'){S0(k<.5?0:1);const I=Math.sin(Math.PI*k);if(I>0){c.save();c.globalCompositeOperation='lighter';[[S.acc,.0],['#ff9f0a',.3],['#ff6fae',.6]].forEach(([col,o])=>{const lx=W*lerp(-.2,1.2,cl(k*1.2-o*.3)),g=c.createRadialGradient(lx,H*(.3+o*.4),0,lx,H*(.3+o*.4),W*.55);g.addColorStop(0,`rgba(255,${col===S.acc?200:160},120,${.7*I})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H)});c.fillStyle=`rgba(255,240,220,${.55*I*I})`;c.fillRect(0,0,W,H);c.restore()}}
+else if(tr==='action'){const tot=2*hd+p.td,ox=t<hd?lerp(.12,.55,t/hd):lerp(.45,.88,(t-hd)/(tot-hd));if(t<hd){c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);ball(c,W*ox,H*.72,H*.04,'#ff8a3d')}else{c.save();c.translate(W/2,H/2);c.scale(3,3);c.translate(-W*.55,-H*.72);c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);c.restore();ball(c,W*ox,H*.6,H*.13,'#ff8a3d')}}
+else{const tot=2*hd+p.td,i=Math.min(3,Math.floor(t/(tot/4))),J=[[.5,1],[.42,1.06],[.57,.96],[.47,1.12]][i];c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);c.fillStyle='rgba(10,14,30,.2)';c.fillRect(0,0,W,H);person(c,W*J[0],H*1.02,H*.7*J[1]);if(t-i*tot/4<.1&&i>0)txt(c,'컷',W-14,18,'#fff',13,'right',700)}
+const tot=2*hd+p.td,L=W*.05,Rr=W*.95;ln(c,L,H-10,Rr,H-10,'rgba(255,255,255,.35)',3);c.fillStyle='rgba(255,90,54,.7)';c.fillRect(lerp(L,Rr,hd/tot),H-14,(Rr-L)*p.td/tot,8);dot(c,lerp(L,Rr,cl(t/tot)),H-10,5,'#fff')}},
+
+{id:'jl',sec:'s5',title:'J컷 · L컷',terms:['J컷 · L컷'],
+desc:'화면과 소리를 서로 다른 시점에 자르는 편집입니다. J컷은 다음 장면의 소리가 화면보다 먼저 들리고, L컷은 화면이 바뀐 뒤에도 앞 장면의 소리가 이어집니다. 아래 타임라인에서 화면 줄과 소리 줄의 자르는 위치가 어긋난 것을 보세요.',
+ctl:[SEL('mode','편집 방식',[['plain','일반 컷 (화면·소리 동시에)'],['j','J컷 (다음 소리가 먼저)'],['l','L컷 (앞 소리가 남음)'],['both','J컷 다음 L컷 (장면 세 개)']],'j'),R('off','어긋나는 시간',.2,2,.1,.8,'초'),R('hold','장면 길이',2,5,.5,3,'초')],
+dur:p=>(p.mode==='both'?3:2)*p.hold,hold:0,
+draw(c,W,H,t,p){const n=p.mode==='both'?3:2,hd=p.hold,tot=n*hd,vc=[],ac=[];for(let i=1;i<n;i++){vc.push(i*hd);const m=p.mode==='both'?(i===1?'j':'l'):p.mode;ac.push(i*hd+(m==='j'?-p.off:m==='l'?p.off:0))}
+const idx=(cuts,tt)=>cuts.filter(x=>tt>=x).length,vi=idx(vc,t),ai=idx(ac,t),vh=H*.62,names=['바람 소리','파도 소리','도시 소음'];c.save();c.beginPath();c.rect(0,0,W,vh);c.clip();c.translate(W/2,vh/2);c.scale(vh/H,vh/H);c.translate(-W/2,-H/2);SC[vi](c,W,H);c.restore();
+rr(c,W*.2,vh-36,W*.6,26,13,'rgba(0,0,0,.55)');txt(c,`들리는 소리: 장면 ${'ABC'[ai]} (${names[ai]})`,W/2,vh-23,ai===vi?'#fff':S.gold,Math.max(11,W/56),'center',600);
+const L=W*.1,Rr=W*.96,X=x=>lerp(L,Rr,x/tot),cols=['#ff9f0a','#39c6c0','#bf5af2'],tracks=[['화면',vc,vh+H*.07],['소리',ac,vh+H*.21]];tracks.forEach(([lab,cuts,y])=>{txt(c,lab,10,y+H*.045,S.mut,11);const ed=[0,...cuts,tot];for(let i=0;i<n;i++){rr(c,X(ed[i])+1,y,X(ed[i+1])-X(ed[i])-2,H*.09,4,cols[i]);if(lab==='소리')for(let x=X(ed[i])+4;x<X(ed[i+1])-4;x+=4){const a=(rnd(x)*.7+.2)*H*.035;ln(c,x,y+H*.045-a,x,y+H*.045+a,'rgba(0,0,0,.35)',2)}txt(c,'ABC'[i],X(ed[i])+6,y+H*.045,'#1d1d1f',11,'left',700)}});
+ln(c,X(t),vh+H*.04,X(t),H-4,'#fff',2)}}
+];
+D.push(...NEWD);
+const ORDER=['princ','stop','mickey','ease4','bez','ease2','ramp','bounce','spring','drift','shape','duck','stagger','enter','emph','type','kin','behind','cam','fast','lens','fly','ken','para','dolly','cut','trans2','match','vig','jl','rates','drop','blur','analog'];
+D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+
+/* ---------- ver5 추가: 코드 내보내기 ---------- */
+Object.assign(CODE,{
+cam:p=>{const a=p.amt,ez=EZCSS[p.ez],D=f2(p.dur,1),dep=p.dep,dc=lerp(1,.55,dep),rel=[.15,.55,1].map(x=>lerp(1,x,dep)/dc),zoom=2666.7,ZL=rel.map((r,i)=>`  ${['먼 배경','카드','앞 나뭇잎'][i]}: Z = ${Math.round(zoom*(1/r-1))}, Scale ${f2(100/r,1)}%`).join('\n'),ezA=EZAE[p.ez];let web,ae;
+const lay=`.far  { --k: ${f2(rel[0])}; }   /* 먼 층: 덜 움직임 */
+.mid  { --k: 1; }
+.near { --k: ${f2(rel[2])}; }   /* 가까운 층: 더 움직임 */`;
+if(p.mv==='pushin'||p.mv==='pullout'){const z0=p.mv==='pushin'?1:1+a*1.6,z1=p.mv==='pushin'?1+a*1.6:1;web=`@property --zoom { syntax: "<number>"; inherits: true; initial-value: 1; }
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam { from { --zoom: ${f2(z0)}; } to { --zoom: ${f2(z1)}; } }
+${lay}
+.layer { transform: scale(calc(1 + (var(--zoom) - 1) * var(--k))); }`;ae=`[After Effects] 3D 레이어 + 카메라 (Zoom ${zoom} px)
+카메라 Position Z: 0초 ${-Math.round(zoom/z0)}  →  ${D}초 ${-Math.round(zoom/z1)}
+${ezA}
+레이어 깊이:
+${ZL}`}
+else if(p.mv==='pan'||p.mv==='tilt'){const ax=p.mv==='pan'?'X':'Y',v=f2(a*95,1),th=f2(Math.atan(a*.95*(p.mv==='pan'?1920:1080)/zoom)*180/Math.PI,1);web=`/* ${p.mv==='pan'?'팬':'틸트'}: 모든 층이 같은 양만큼 움직임 (깊이 차이 없음) */
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam {
+  from { transform: translate${ax}(${v}%); }
+  to   { transform: translate${ax}(-${v}%); }
+}`;ae=`[After Effects] 카메라는 제자리, 방향만 돌리기
+카메라 ${p.mv==='pan'?'Y Rotation':'X Rotation'}: 0초 ${p.mv==='pan'?'-':''}${th}°  →  ${D}초 ${p.mv==='pan'?'':'-'}${th}°
+${ezA}
+(2D로 만들 때는 모든 레이어를 Null에 묶고 Null의 Position ${ax}를 ±${Math.round(a*.95*(p.mv==='pan'?1920:1080))} px 이동)`}
+else if(p.mv==='truck'){const v=f2(a*95,1);web=`@property --camx { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam { from { --camx: -${v}vw; } to { --camx: ${v}vw; } }
+${lay}
+.layer { transform: translateX(calc(var(--camx) * var(--k) * -1)); }`;ae=`[After Effects] 1-Node Camera
+카메라 Position X: 0초 ${Math.round(960-a*.95*1920)}  →  ${D}초 ${Math.round(960+a*.95*1920)}
+${ezA}
+레이어 깊이:
+${ZL}`}
+else if(p.mv==='roll'){const r=f2(a*.35*180/Math.PI,1);web=`.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam {
+  from { transform: scale(1.25) rotate(-${r}deg); }
+  to   { transform: scale(1.25) rotate(${r}deg); }
+}   /* 모서리가 비지 않게 1.25배로 키움 */`;ae=`[After Effects] 카메라 Z Rotation (또는 Null의 Rotation)
+0초 -${r}°  →  ${D}초 ${r}°   · Scale 125%로 모서리 빈틈 가리기
+${ezA}`}
+else if(p.mv==='orbit'){const deg=f2(a*.8*180/Math.PI,1);web=`@property --orb { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam { from { --orb: -${deg}deg; } to { --orb: ${deg}deg; } }
+/* 층마다 --o: 중심(카드)보다 앞이면 +, 뒤면 - */
+.far  { --o: ${f2(-(.55-.15)*160*dep,1)}vw; } .mid { --o: 0vw; } .near { --o: ${f2((1-.55)*160*dep,1)}vw; }
+.layer { transform: translateX(calc(sin(var(--orb)) * var(--o) * -1)); }
+.mid .hero { transform: rotateY(var(--orb)); }`;ae=`[After Effects] 2-Node Camera, Point of Interest를 대상에 두고
+Position에 익스프레션 (대상 주위를 ±${deg}° 돌기):
+var poi = transform.pointOfInterest, R = ${zoom};
+var th = linear(time, 0, ${D}, -${deg}, ${deg}) * Math.PI / 180;
+[poi[0] + Math.sin(th) * R, poi[1], poi[2] - Math.cos(th) * R];`}
+else{web=`// 팔로우: 카메라가 대상을 조금 늦게 따라감 (따라가는 강도 ${f2(a)})
+let camX = 0;
+const FOLLOW = ${f2(.04+.2*a,3)};   // 0~1, 클수록 바짝 따라감
+function frame() {
+  camX += (subject.x - camX) * FOLLOW;
+  world.style.transform = "translateX(" + (-camX) + "px)";
+  requestAnimationFrame(frame);
+}
+frame();`;ae=`[After Effects] 1-Node Camera의 Position에 익스프레션
+var target = thisComp.layer("Subject").transform.position;
+var lag = ${f2(.05+.45*(1-a))};   // 초, 작을수록 바짝 따라감
+var p = target.valueAtTime(time - lag);
+[p[0], value[1], value[2]];`}
+return{web,ae}},
+
+fast:p=>{const a=p.amt,mv=f2(p.mv),tp=p.tp,web=[],ae=[];
+if(tp==='whip'){web.push(`// 휩 팬: 아주 짧게, 양 끝은 부드럽게
+gsap.to(".world", { x: "-100vw", duration: ${mv}, ease: "expo.inOut",
+  onStart: () => world.style.filter = "blur(${Math.round(a*12)}px)",
+  onComplete: () => world.style.filter = "none" });`);ae.push(`[After Effects] Position 키프레임 두 개를 ${mv}초 간격으로
+두 키프레임 F9 → Influence 90% (Easy Ease를 아주 강하게)
+Motion Blur 켜기, 또는 Effect → Blur → Directional Blur (Direction 90°, Length ${Math.round(a*120)})`)}
+if(tp==='crash'||tp==='cs'){web.push(`// 크래시 줌: 한 점으로 확 당김
+gsap.to(".world", { scale: ${f2(1+a*2.2)}, duration: ${mv}, ease: "expo.out", transformOrigin: "50% 50%" });`);ae.push(`[After Effects] Scale 100% → ${f2((1+a*2.2)*100,0)}% (${mv}초)
+끝 키프레임 Incoming Influence 90%, 첫 키프레임 Outgoing Influence 5%`)}
+if(tp==='shake'||tp==='cs'){web.push(`// 흔들림: 부딪힌 순간부터 점점 작아지게
+function shake(el, amp = ${Math.round(a*40)}, freq = ${p.freq}, decay = ${p.decay}) {
+  const start = performance.now();
+  (function loop(now) {
+    const t = (now - start) / 1000, e = Math.exp(-decay * t) * amp;
+    el.style.transform = "translate(" + e * Math.sin(2 * Math.PI * freq * t) + "px," + e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1) + "px)";
+    if (e > 0.3) requestAnimationFrame(loop); else el.style.transform = "";
+  })(start);
+}`);ae.push(`[After Effects] 흔들림: 카메라(또는 Null) Position에 익스프레션
+var hit = ${tp==='cs'?'0.8 + '+mv:'0.8'};   // 부딪히는 시간(초)
+var amp = ${Math.round(a*40)}, freq = ${p.freq}, decay = ${p.decay};
+var t = time - hit;
+if (t < 0) { value; } else {
+  var e = amp * Math.exp(-decay * t);
+  value + [e * Math.sin(2 * Math.PI * freq * t), e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1)];
+}`)}
+return{web:web.join('\n\n'),ae:ae.join('\n\n')}},
+
+lens:p=>{const f=+p.lens,N=+p.ap,D=5*f/50,Z={near:Math.max(.6,D-2.5),mid:D,far:D+400},vf=f2(2*Math.atan(12/f)*180/Math.PI,1),inv=1/Z[p.fp],bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z));return{
+web:`/* ${f}mm · f/${N} · 초점: ${({near:'앞',mid:'사람',far:'뒤'})[p.fp]} — 층마다 흐림 정도 */
+.near   { filter: blur(${f2(bl(Z.near),1)}px); }
+.person { filter: blur(${f2(bl(Z.mid),1)}px); }
+.trees  { filter: blur(${f2(bl(D+15),1)}px); }
+.mount  { filter: blur(${f2(bl(Z.far),1)}px); }
+${p.rack?`/* 랙 포커스: 클래스 .focus-${p.to}를 붙이면 ${f2(p.dur,1)}초 동안 초점 이동 */
+.layer { transition: filter ${f2(p.dur,1)}s cubic-bezier(.645, .045, .355, 1); }
+.focus-${p.to} .${{near:'near',mid:'person',far:'mount'}[p.to]} { filter: blur(0); }`:''}
+// three.js 카메라: camera.fov = ${vf}  (세로 화각, 풀프레임 ${f}mm 기준)`,
+ae:`[After Effects] Camera Settings
+  Preset: ${f}mm   (세로 화각 약 ${vf}°)
+  Depth of Field: On
+  F-Stop: ${N}   Blur Level: 100%
+  Focus Distance: ${Math.round(Z[p.fp]*100)} px  (1 m = 100 px 기준)${p.rack?`
+랙 포커스: Focus Distance 키프레임
+  0.8초 ${Math.round(Z[p.fp]*100)} px  →  ${f2(.8+p.dur,1)}초 ${Math.round(Z[p.to]*100)} px, 두 키프레임 F9`:''}
+피사체를 같은 크기로 유지하려면 카메라와의 거리 ${Math.round(D*100)} px`}},
+
+fly:p=>{const segT=2/p.sp,n=p.n;return{
+web:`/* 장면 ${n}개를 깊이(Z)로 늘어놓고 카메라가 통과 */
+.stage { perspective: 900px; overflow: hidden; }
+.world { transform-style: preserve-3d; animation: fly ${f2(n*segT,1)}s ${p.oner?EZCSS[p.ez==='lin'?'lin':'io']:'steps('+n+', end)'} infinite; }
+${Array.from({length:n},(_,i)=>`.scene-${i+1} { transform: translateZ(${-(i+1)*1000}px)${p.path==='curve'?` translateX(${Math.round(Math.sin((i+1)*1.7)*300)}px)`:''}; }`).join('\n')}
+@keyframes fly {
+  from { transform: translateZ(0); }
+  to   { transform: translateZ(${n*1000}px); }
+}${p.path==='over'?`
+/* 플라이오버: 바닥을 눕혀서 위에서 내려다보기 */
+.ground { transform: rotateX(70deg); transform-origin: 50% 100%; }`:''}`,
+ae:`[After Effects] ${p.oner?'원 테이크: 한 컴포지션 안에 모든 장면을 3D 레이어로 두고 카메라 하나로 촬영':'장면마다 컷: 장면별 컴포지션을 이어 붙이기'}
+장면 레이어 Z 위치: ${Array.from({length:n},(_,i)=>(i+1)*1000).join(', ')}${p.path==='curve'?`
+X 위치: ${Array.from({length:n},(_,i)=>Math.round(960+Math.sin((i+1)*1.7)*300)).join(', ')}`:''}
+카메라 Position Z: 장면마다 ${f2(segT,1)}초 간격으로 키프레임 (각 장면 600 px 앞에서 멈칫)
+${p.ez==='lin'?'키프레임 선형 (일정한 속도)':'키프레임 모두 F9 → 장면마다 감속'}${p.path==='over'?`
+플라이오버: 카메라를 높이 올리고 X Rotation -60°로 내려다보며 Z 방향으로 이동`:''}`}},
+
+ease2:p=>({web:`/* 길이 ${f2(p.dur)}초 */
+.soft  { transition: transform ${f2(p.dur)}s cubic-bezier(.2, 0, 0, 1); }        /* 부드러운 출발 · 긴 감속 */
+.expo  { transition: transform ${f2(p.dur)}s cubic-bezier(.16, 1, .3, 1); }       /* 지수 감속 (강도 10 기준 근사) */
+.over  { transition: transform ${f2(p.dur)}s cubic-bezier(.34, ${f2(1+p.ov*.33)}, .64, 1); }  /* 오버슈트 */
+.exit  { transition: transform ${f2(p.dur)}s cubic-bezier(.55, .055, .675, .19), opacity ${f2(p.dur)}s; }  /* 퇴장: 가속 */
+
+/* 홀드: 중간에 ${f2(p.hold*100,0)}% 동안 멈춤 */
+.hold { animation: hold ${f2(p.dur)}s both; }
+@keyframes hold {
+  0%    { transform: translateX(0);   animation-timing-function: ease-in-out; }
+  ${f2((1-p.hold)/2*100,1)}% { transform: translateX(50%); }
+  ${f2((1+p.hold)/2*100,1)}% { transform: translateX(50%); animation-timing-function: ease-in-out; }
+  100%  { transform: translateX(100%); }
+}
+
+// GSAP
+gsap.to(".expo", { x: 400, duration: ${f2(p.dur)}, ease: "expo.out" });
+gsap.to(".over", { x: 400, duration: ${f2(p.dur)}, ease: "back.out(${f2(p.ov,1)})" });
+gsap.to(".exit", { x: 600, opacity: 0, duration: ${f2(p.dur)}, ease: "power2.in" });
+
+// 강도를 그대로 쓰는 함수
+const expoOut = t => (1 - 2 ** (-${f2(p.k,1)} * t)) / (1 - 2 ** -${f2(p.k,1)});
+const backOut = t => 1 + ${f2(p.ov+1)} * (t - 1) ** 3 + ${f2(p.ov)} * (t - 1) ** 2;`,
+ae:`[After Effects] 위치 키프레임 0초 → ${f2(p.dur)}초
+긴 감속: 첫 키프레임 Outgoing Influence 60%, 끝 키프레임 Incoming Influence 100%
+지수 감속: 첫 키프레임 Outgoing Speed를 크게(평균 속도의 ${f2(p.k/2.2,1)}배), Influence 10% / 끝 키프레임 Incoming Influence 90%
+오버슈트: 끝 키프레임 바로 앞에 목표보다 ${f2(p.ov*4,0)}% 넘친 키프레임 추가 → 모두 F9
+홀드: 중간 지점 키프레임을 복사해 ${f2(p.dur*p.hold,2)}초 뒤에 붙여 넣기 (또는 Toggle Hold Keyframe)
+퇴장: 첫 키프레임만 Easy Ease Out (Ctrl/Cmd+Shift+F9) → 천천히 출발해 빠르게 나감`}),
+
+enter:p=>{const ez=EZCSS[p.ez],gs=EZGS[p.ez],dl=f2(p.dl/1000,3),D=f2(p.dur),d=p.dist,fx={fade:['opacity: 0','from { opacity: 0; }','Opacity 0% → 100%'],rise:[`y: ${d}, opacity: 0`,`from { transform: translateY(${d}px); opacity: 0; }`,`Position Y +${d} px → 0, Opacity 0% → 100%`],slide:[`x: i => i % 2 ? ${d*2} : -${d*2}, opacity: 0`,`from { transform: translateX(var(--from)); opacity: 0; }  /* 짝수 단어 --from: -${d*2}px, 홀수 ${d*2}px */`,`Position X ±${d*2} px → 0 (짝·홀수 단어 번갈아)`],pop:['scale: 0, opacity: 0','from { transform: scale(0); opacity: 0; }','Scale 0% → 100% (오버슈트 이징 권장)'],slam:['scale: 2.8, opacity: 0, ease: "power3.in"','from { transform: scale(2.8); opacity: 0; }  /* 이징은 가속(ease-in), 착지 후 짧은 흔들림 */','Scale 280% → 100%, 첫 키프레임 Easy Ease Out, 착지 순간 wiggle 흔들림'],blur:['filter: "blur(16px)", opacity: 0','from { filter: blur(16px); opacity: 0; }','Animate → Blur 16 → 0, Opacity 0 → 100%'],mask:['yPercent: 105','from { transform: translateY(105%); }  /* 줄마다 overflow: hidden 상자로 감싸기 */','글자 아래에 마스크(사각형)를 두고 Position Y를 줄 높이만큼 올리기'],exit:[`y: -${Math.round(d*1.6)}, opacity: 0, ease: "power2.in"`,`to { transform: translateY(-${Math.round(d*1.6)}px); opacity: 0; }  /* 퇴장은 가속 */`,`Position Y 0 → -${Math.round(d*1.6)} px, Opacity 100% → 0%, 첫 키프레임 Easy Ease Out`]}[p.fx];return{
+web:`// 문장을 단어별 <span class="w">로 나눈 뒤 (GSAP)
+gsap.${p.fx==='exit'?'to':'from'}(".w", {
+  ${fx[0]},
+  duration: ${D},${p.fx==='slam'||p.fx==='exit'?'':`
+  ease: "${gs}",`}
+  stagger: ${dl}           // 단어 시차 ${p.dl} ms
+});
+
+/* CSS만으로 (단어마다 style="--i:0", "--i:1" …) */
+.w {
+  display: inline-block;
+  animation: fx ${D}s ${p.fx==='slam'||p.fx==='exit'?EZCSS.in:ez} both;
+  animation-delay: calc(var(--i) * ${p.dl}ms);
+}
+@keyframes fx { ${fx[1]} }`,
+ae:`[After Effects] 텍스트 레이어 → Animate → 아래 속성 추가
+  ${fx[2]}
+Range Selector → Advanced → Based On: Words, Shape: Ramp Up
+Range Selector Offset 키프레임으로 단어가 차례로 (단어 시차 ${p.dl} ms ≈ ${f2(p.dl/1000*30,1)}프레임 @30fps)
+단어 하나 길이 ${D}초 → Ease High/Low로 이징 조절`}},
+
+emph:p=>{const col=COLS[p.col],D=f2(p.dur,1),gs=EZGS[p.ez]||'expo.out',ez=EZCSS[p.ez]||EZCSS.expo;const W={
+count:[`// 숫자 굴림: 0 → ${p.num.toLocaleString('ko-KR')}
+const obj = { v: 0 };
+gsap.to(obj, { v: ${p.num}, duration: ${D}, ease: "${gs}",
+  onUpdate: () => el.textContent = Math.round(obj.v).toLocaleString("ko-KR") });`,`[After Effects] 텍스트 레이어에 Effect → Expression Controls → Slider Control
+  Slider 키프레임: 0초 0  →  ${D}초 ${p.num}  (${EZAE[p.ez]||''})
+Source Text에 익스프레션:
+var n = Math.round(effect("Slider Control")("Slider"));
+String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",");`],
+line:[`<!-- SVG 선이 그려지듯 나타나기 -->
+<path class="draw" d="…" pathLength="1" />
+.draw {
+  stroke: ${col}; stroke-width: 4; fill: none;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: draw ${D}s ${ez} forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }`,`[After Effects] 모양 레이어(선) → Add → Trim Paths
+  End: 0초 0%  →  ${D}초 100%
+  ${EZAE[p.ez]||''}
+선 색 ${col}, Stroke Width 4~6, Line Cap: Round`],
+hl:[`/* 형광펜: 글자 뒤 색 띠가 왼쪽부터 칠해짐 */
+.mark {
+  background: linear-gradient(${col}99, ${col}99) no-repeat 0 85% / 0% 45%;
+  animation: hl ${D}s ${ez} forwards;
+}
+@keyframes hl { to { background-size: 100% 45%; } }
+<!-- 사용: 변화의 핵심은 <span class="mark">${p.key}</span>입니다 -->`,`[After Effects] 글자 아래에 사각형 모양 레이어 (색 ${col}, Blending Mode: Multiply)
+앵커 포인트를 왼쪽 끝으로 옮긴 뒤 Scale X: 0%  →  100% (${D}초)
+${EZAE[p.ez]||''}`],
+gloss:[`/* 빛 지나감 */
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: ""; position: absolute; inset: -50% auto -50% -40%; width: 25%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: rotate(20deg) translateX(-150%);
+  animation: gloss ${D}s ${ez} forwards;
+}
+@keyframes gloss { to { transform: rotate(20deg) translateX(700%); } }`,`[After Effects] 카드 레이어에 Effect → Generate → CC Light Sweep
+  Direction: -20°, Shape: Smooth, Width: 60, Sweep Intensity: 60
+  Center 키프레임: 카드 왼쪽 밖 → 오른쪽 밖 (${D}초)`]}[p.fx];return{web:W[0],ae:W[1]}},
+
+kin:p=>{const b=60/p.bpm,ws=p.txt.trim().split(/\s+/);return{
+web:`// 한 박자(${f2(b,3)}초)에 한 단어씩 — GSAP 타임라인
+const words = ${JSON.stringify(ws)};
+const tl = gsap.timeline();
+words.forEach((w, i) => {
+  tl.from(".w" + i, { scale: 0, opacity: 0, duration: ${f2(b*.45,3)}, ease: "back.out(2)" }, i * ${f2(b,3)});
+});
+// 강조 단어: font-size를 ${f2(p.big,1)}배, 색을 바꿈${p.st==='stack'||p.st==='tilt'?`
+/* 줄 쌓기: 단어마다 한 줄, 줄 폭에 맞게 글자 크기를 키움 (fitText 방식)${p.st==='tilt'?', 줄마다 rotate(±4deg)':''} */`:''}`,
+ae:`[After Effects] BPM ${p.bpm} → 한 박자 ${f2(b,3)}초 = ${f2(b*30,1)}프레임 @30fps
+단어마다 텍스트 레이어를 따로 만들고 시작점을 박자 마커에 맞춤
+  (음악 레이어 재생 중 * 키로 박자마다 마커)
+각 단어: Scale 0% → 100% (${f2(b*.45,2)}초), 끝 키프레임에 오버슈트
+강조 단어: Scale ${f2(p.big*100,0)}%, 다른 색${p.st==='stack'||p.st==='tilt'?`
+줄 쌓기: 새 줄이 생길 때마다 위의 줄들을 Null로 묶어 함께 위로 밀기`:''}`}},
+
+behind:p=>({web:`<!-- 세 층을 겹치기: 배경 사진 → 글자 → 사람만 오려 낸 PNG -->
+<div class="stage">
+  <img class="bg" src="photo.jpg">
+  <h1 class="big">${p.txt}</h1>
+  <img class="cutout" src="person-cutout.png">  <!-- 배경을 지운 같은 사진 -->
+</div>
+.stage { position: relative; } .stage > * { position: absolute; inset: 0; }
+.big    { z-index: ${p.back?1:3}; top: ${f2(p.ty*100,0)}%; font-size: ${f2(p.sz*30,1)}vh; }
+.cutout { z-index: ${p.back?2:1}; }
+.big { animation: rise 1.3s cubic-bezier(.215, .61, .355, 1) both; }
+@keyframes rise { from { ${{rise:'transform: translateY(35vh);',fade:'opacity: 0;',track:'letter-spacing: .5em; opacity: 0;',scale:'transform: scale(.6); opacity: 0;'}[p.anim]} } }`,
+ae:`[After Effects]
+1) 영상 레이어를 복제 (Ctrl/Cmd+D)
+2) 위쪽 복제본에 Roto Brush로 사람만 남기기 (또는 Premiere의 Object Mask)
+3) 레이어 순서: ${p.back?'사람(로토) → 글자 → 원본 영상 (위에서부터)':'글자 → 사람(로토) → 원본 영상'}
+4) 글자 등장: ${{rise:'Position Y를 아래에서 위로 1.3초, 끝 키프레임 Easy Ease In',fade:'Opacity 0 → 100%',track:'Animate → Tracking Amount 50 → 0',scale:'Scale 60% → 100%'}[p.anim]}`}),
+
+shape:p=>{const D=f2(p.dur,1),ez=EZCSS[p.ez],gs=EZGS[p.ez];const M={
+morph:[`// 모프: 점 개수가 같은 두 SVG 경로 사이를 보간 (GSAP MorphSVG 플러그인)
+gsap.to("#shape", { morphSVG: "#target", duration: ${D}, ease: "${gs}", repeat: -1, yoyo: true, repeatDelay: 0.5 });
+/* 플러그인 없이: CSS d 속성 전환 (Chrome 계열) */
+#shape { transition: d ${D}s ${ez}; }`,`[After Effects] 모양 레이어 Path에 키프레임
+  다른 모양의 Path를 복사해 ${D}초 뒤 키프레임에 붙여 넣기
+  모양이 꼬이면: 정점을 선택 → Layer → Mask and Shape Path → Set First Vertex로 시작점 맞추기
+${EZAE[p.ez]}`],
+float:[`.card { animation: float ${f2(p.dur*2,1)}s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(${-Math.round(p.amt*12)}px) rotate(${f2(p.amt*3,1)}deg); }
+}`,`[After Effects] Position에 익스프레션
+var period = ${f2(p.dur*2,1)}, amp = ${Math.round(p.amt*12)};
+value + [0, Math.sin(time * 2 * Math.PI / period) * amp];
+Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)} + 1) * ${f2(p.amt*3,1)};`],
+flip:[`.flip { perspective: 900px; }
+.flip .inner { transition: transform ${D}s ${ez}; transform-style: preserve-3d; }
+.flip.on .inner { transform: rotateY(180deg); }
+.front, .back { backface-visibility: hidden; }
+.back { transform: rotateY(180deg); }`,`[After Effects] 카드 레이어를 3D로 켜기
+Y Rotation: 0°  →  180° (${D}초), ${EZAE[p.ez]}
+앞면·뒷면은 두 레이어로 만들고 Material Options → Casts Shadows 끄기,
+뒷면 레이어는 Y Rotation 180°를 더해 두기`],
+tilt:[`// 마우스 위치를 따라 카드 기울이기
+card.addEventListener("pointermove", e => {
+  const r = card.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+  card.style.transform = "perspective(900px) rotateY(" + (x * ${Math.round(p.amt*40)}) + "deg) rotateX(" + (-y * ${Math.round(p.amt*30)}) + "deg)";
+});`,`[After Effects] 3D 레이어 X/Y Rotation에 익스프레션
+Y Rotation: Math.cos(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*34)}
+X Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*26)}`],
+loop:[`/* 무한 루프: 처음(0%)과 끝(100%)의 상태를 똑같이 */
+.spinner { animation: spin ${f2(p.dur*2,1)}s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.marquee { animation: slide ${f2(p.dur*2,1)}s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }  /* 같은 문장을 두 번 이어 붙여 둠 */`,`[After Effects] 마지막 키프레임 값 = 첫 키프레임 값으로 맞추고, 속성에 익스프레션
+loopOut("cycle");
+회전처럼 계속 도는 것: Rotation에 time * ${f2(360/(p.dur*2),1)}  (${f2(p.dur*2,1)}초에 한 바퀴)`]}[p.fx];return{web:M[0],ae:M[1]}},
+
+rates:p=>({web:`/* 같은 움직임을 정한 프레임 수로만 보여 주기: steps() */
+.fps-30 { animation: move 1s steps(30) infinite alternate; }
+.fps-24 { animation: move 1s steps(24) infinite alternate; }
+.fps-12 { animation: move 1s steps(12) infinite alternate; }
+/* 60fps는 그냥 linear/ease (브라우저 기본 갱신) */
+
+// GSAP 전체를 24fps로
+gsap.ticker.fps(24);`,ae:`[After Effects] Composition Settings → Frame Rate: 60 / 30(29.97) / 24(23.976) / 12
+한 컴포지션 안에서 레이어만 다르게: Effect → Time → Posterize Time (Frame Rate 24 또는 12)
+참고 영상의 질감을 따라가려면 프레임레이트를 먼저 일치시키기${p.mb?`
+24·12에 모션 블러: Composition Settings → Advanced → Shutter Angle 180`:''}`}),
+
+analog:p=>{const fl={orig:'none',warm:'sepia(.35) saturate(1.25) contrast(1.05)',faded:'saturate(.55) contrast(.85) brightness(1.08)',bw:'grayscale(1) contrast(1.2)',cool:'saturate(.85) hue-rotate(-14deg) brightness(.98)'}[p.col];
+if(p.src==='jitter')return{web:`/* 천천히 흐르는 자막이 계단처럼 끊겨 보일 때 */
+.caption {
+  will-change: transform;             /* 소수점 위치로 부드럽게 그리기 */
+  transform: translate3d(var(--x), 0, 0);
+}
+/* 피할 것: left/top으로 움직이기, 위치를 Math.round()로 반올림하기 */`,ae:`[After Effects] 레이어의 Quality를 Best로 (Draft는 1픽셀 단위로 끊김)
+Position 값이 정수로만 바뀌는 익스프레션(Math.round)을 쓰지 않기
+아주 느린 이동은 속도를 조금 올리거나, 아예 멈추는 편이 깔끔함
+최종 출력은 Render Settings → Quality: Best, Resolution: Full`};
+return{web:`.film {
+  filter: ${fl};
+  animation: weave ${f2(1/+p.fps*6,2)}s steps(6) infinite;   /* 게이트 위브 */
+}
+@keyframes weave {
+  ${[0,1,2,3,4,5].map(i=>`${f2(i/6*100,1)}% { transform: translate(${f2((rnd(i*1.7)-.5)*p.jit*6,1)}px, ${f2((rnd(i*2.9)-.5)*p.jit*6,1)}px); }`).join('\n  ')}
+}
+/* 그레인: 노이즈 이미지를 겹치고 프레임마다 위치를 바꿈 */
+.film::after {
+  content: ""; position: absolute; inset: -50%;
+  background: url(noise.png); opacity: ${f2(p.grain*.6)}; mix-blend-mode: overlay;
+  animation: grain ${f2(8/+p.fps,2)}s steps(8) infinite;
+}
+@keyframes grain { to { transform: translate(10%, -10%); } }
+.film { box-shadow: inset 0 0 ${Math.round(80+p.vg*120)}px rgba(0,0,0,${f2(p.vg*.85)}); }  /* 비네팅 */`,
+ae:`[After Effects]
+프레임: Effect → Time → Posterize Time, ${p.fps}
+그레인: Effect → Noise & Grain → Add Grain (Intensity ${f2(p.grain*1.5,2)}, Size 1.2)
+색감: Lumetri Color → ${{orig:'그대로',warm:'Temperature +20, Saturation 115',faded:'Faded Film 40, Saturation 60',bw:'Saturation 0, Contrast +20',cool:'Temperature -20'}[p.col]}
+비네팅: Lumetri → Vignette Amount ${f2(-p.vg*3,1)}
+질감: ${{none:'없음',paper:'종이 이미지 레이어를 맨 위에, Blending Mode: Multiply, Opacity 55%',scan:'Effect → Generate → Venetian Blinds (가로 줄) 또는 스캔라인 이미지 Overlay',dust:'먼지·스크래치 영상 소스를 Screen 모드로 겹치기',leak:'빛 샘(Light Leak) 소스를 Screen 모드로 겹치기'}[p.tex]}
+게이트 위브: Position에 익스프레션  posterizeTime(${p.fps}); wiggle(${p.fps}, ${f2(p.jit*4,1)});`}},
+
+trans2:p=>{const td=f2(p.td,2),dir={l:'왼쪽',r:'오른쪽',u:'위',d:'아래'}[p.dir],tx={l:'-100%',r:'100%',u:'0',d:'0'}[p.dir],ty={l:'0',r:'0',u:'-100%',d:'100%'}[p.dir],inv=v=>v==='0'?'0':v[0]==='-'?v.slice(1):'-'+v;const T={
+action:[`// 움직임 중 컷: 동작이 한창일 때 다른 크기의 화면으로 자르기 (효과 없음)
+setTimeout(() => { wide.hidden = true; close.hidden = false; }, ${Math.round(p.hold*1000)});`,`[Premiere Pro] 넓은 화면 클립에서 동작이 반쯤 진행된 프레임에 컷
+가까운 화면 클립은 같은 동작의 바로 다음 순간부터 시작
+두 클립의 움직이는 방향을 같게 맞추면 컷이 거의 보이지 않음`],
+jump:[`// 점프 컷: 카메라 위치는 그대로 두고 시간만 건너뛰기
+const cuts = [0, ${f2(p.hold*.5,1)}, ${f2(p.hold,1)}, ${f2(p.hold*1.5,1)}];   // 남길 구간 시작(초)
+// 영상 편집에서 지운 구간만큼 화면 속 인물이 살짝 '점프'`,`[Premiere Pro] 같은 카메라 각도의 긴 클립에서 군더더기 구간을 잘라 내기 (Ripple Delete)
+남은 조각 사이에 전환 효과를 넣지 않음
+너무 튀면 다음 조각을 Scale 105~110%로 살짝 키워 '펀치 인'`],
+push:[`/* 푸시: 새 장면이 앞 장면을 밀어내며 들어옴 (${dir}으로) */
+.scene-a.out { animation: a ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+.scene-b.in  { animation: b ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+@keyframes a { to   { transform: translate(${tx}, ${ty}); } }
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); } }`,`[Premiere Pro] Video Transitions → Slide → Push (방향: ${dir}), 길이 ${td}초
+[After Effects] 두 장면의 Position을 함께 한 화면 크기만큼 이동, 키프레임 F9`],
+whip:[`/* 휩 전환: 아주 빠른 푸시 + 방향 블러 */
+.scene-a.out { animation: a ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
+.scene-b.in  { animation: b ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
+@keyframes a { 50% { filter: blur(12px); } to { transform: translate(${tx}, ${ty}); filter: blur(0); } }
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); filter: blur(12px); } }`,`[After Effects] 앞 장면 끝과 다음 장면 시작에 Position 키프레임 (${td}초)
+Influence 90%의 아주 강한 Easy Ease + Motion Blur 켜기 (또는 Directional Blur 키프레임)`],
+zoom:[`/* 줌 전환: 앞 장면으로 확 들어갔다가 다음 장면이 확대된 상태에서 풀림 */
+.scene-a.out { animation: za ${f2(p.td/2,2)}s cubic-bezier(.55, .055, .675, .19) forwards; }
+.scene-b.in  { animation: zb ${f2(p.td/2,2)}s cubic-bezier(.215, .61, .355, 1) both ${f2(p.td/2,2)}s; }
+@keyframes za { to { transform: scale(3.2); filter: blur(12px); } }
+@keyframes zb { from { transform: scale(2.6); filter: blur(12px); } }`,`[After Effects] 앞 장면 Scale 100 → 320% (앞 절반, Ease In), 다음 장면 260 → 100% (뒤 절반, Ease Out)
+Effect → Blur → Radial Blur(Zoom) 또는 Camera Lens Blur를 전환 순간에만 키프레임`],
+portal:[`/* 화면 속으로: 앞 장면 안의 '화면'에 다음 장면을 넣고 그 화면으로 확대 */
+.scene-a { transform-origin: 50% 50%; }   /* 화면의 중심 */
+.scene-a.go { animation: in ${td}s cubic-bezier(.55, .055, .675, .19) forwards; }
+@keyframes in { to { transform: scale(2.94); } }   /* 화면 폭이 전체의 34%일 때 1/0.34 */
+.screen { overflow: hidden; } /* 안에 다음 장면을 축소해 넣어 둠 */`,`[After Effects] 다음 장면 컴포지션을 앞 장면의 모니터 화면 안에 넣기 (Corner Pin 또는 크기만 맞춤)
+두 레이어를 Null에 묶고 Null의 Scale을 100 → 294%로 (${td}초), 앵커 포인트는 화면 중심
+화면이 꽉 찬 순간 다음 장면 원본으로 컷`],
+morph:[`// 모프 전환: 앞 장면의 모양이 다음 장면의 모양으로 바뀌며 이어짐
+gsap.to("#circle", { morphSVG: "#square", x: 280, duration: ${td}, ease: "power2.inOut" });
+gsap.to(".scene-b", { opacity: 1, duration: ${td} });`,`[After Effects] 앞 장면의 원 모양 레이어 Path → 다음 장면의 사각형 Path를 복사해 ${td}초 뒤 키프레임
+Position·색도 같은 시간에 바꾸고, 배경은 Cross Dissolve`],
+camera:[`/* 카메라 이동 전환: 두 장면을 한 판 위에 나란히 두고 판 전체를 이동 */
+.board { display: flex; gap: 15vw; animation: move ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+@keyframes move { to { transform: translate(${p.dir==='l'||p.dir==='r'?(p.dir==='l'?'-':'')+'115vw':'0'}, ${p.dir==='u'||p.dir==='d'?(p.dir==='u'?'-':'')+'115vh':'0'}); } }`,`[After Effects] 두 장면을 한 컴포지션에 나란히 배치 (사이 간격 15%)
+카메라(또는 전체를 묶은 Null)를 ${td}초 동안 옆 장면으로 이동, F9
+앞쪽에 잎사귀 같은 레이어를 두고 더 빨리 지나가게 하면 입체감`],
+obj:[`/* 오브젝트 와이프: 화면을 가로지르는 물체 뒤로 다음 장면이 드러남 */
+.wiper { animation: wipe ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+.scene-b { clip-path: inset(0 0 0 100%); animation: reveal ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+@keyframes wipe   { from { transform: translateX(100vw); } to { transform: translateX(-50vw); } }
+@keyframes reveal { to { clip-path: inset(0 0 0 0); } }`,`[After Effects] 화면을 지나가는 물체 레이어를 Tracking 또는 키프레임으로 이동 (${td}초)
+물체의 뒤쪽 가장자리를 따라가는 마스크를 다음 장면에 걸기 (Track Matte: Alpha)`],
+leak:[`/* 빛 번짐 전환: 밝게 타오르는 순간에 장면 교체 */
+.leak {
+  background: radial-gradient(circle at 30% 30%, rgba(255,180,110,.9), transparent 60%),
+              radial-gradient(circle at 70% 60%, rgba(255,110,160,.7), transparent 60%);
+  mix-blend-mode: screen; animation: leak ${td}s ease-in-out;
+}
+@keyframes leak { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }`,`[Premiere Pro / After Effects] 빛 샘(Light Leak) 소스를 두 클립 사이에 ${td}초 겹치기
+Blending Mode: Screen 또는 Add, 가장 밝은 순간에 아래 클립을 컷`]}[p.tr];return{web:T[0],ae:T[1]}},
+
+jl:p=>{const o=f2(p.off,1),m=p.mode;return{
+web:`// 화면과 소리를 다른 시점에 바꾸기 (장면 길이 ${f2(p.hold,1)}초)
+const CUT = ${f2(p.hold,1)};   // 화면이 바뀌는 시간
+${m==='plain'?'const AUDIO_CUT = CUT;                 // 일반 컷':m==='j'?`const AUDIO_CUT = CUT - ${o};   // J컷: 소리가 ${o}초 먼저`:m==='l'?`const AUDIO_CUT = CUT + ${o};   // L컷: 소리가 ${o}초 늦게`:`// 첫 컷은 J컷 (소리 ${o}초 먼저), 둘째 컷은 L컷 (소리 ${o}초 늦게)`}
+setTimeout(() => { videoA.hidden = true; videoB.hidden = false; }, CUT * 1000);
+setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT * 1000);`,
+ae:`[Premiere Pro]
+1) 화면과 소리 클립의 연결 풀기: 클립 선택 → 우클릭 Unlink (또는 Alt/Option 누른 채 선택)
+2) Rolling Edit 도구(N)로 소리 줄의 편집점만 옮기기
+${m==='plain'?'일반 컷: 화면과 소리 편집점을 같은 위치에':m==='j'?`J컷: 소리 편집점을 화면보다 ${o}초 앞으로 (다음 장면 소리가 먼저)`:m==='l'?`L컷: 소리 편집점을 화면보다 ${o}초 뒤로 (앞 장면 소리가 이어짐)`:`첫 컷: 소리를 ${o}초 앞으로(J), 둘째 컷: 소리를 ${o}초 뒤로(L)`}
+3) 겹치는 부분이 거칠면 소리 편집점에 Constant Power 크로스페이드 (0.2~0.5초)`}}
+});
+/* 기존 데모의 늘어난 옵션에 맞춘 코드 */
+Object.assign(CODE,{
+cut:p=>{const td=Math.min(p.td,p.hold*.9),nm={cut:'하드 컷',dis:'크로스 디졸브',fade:'페이드 투 블랙',white:'딥 투 화이트',wipe:'와이프'}[p.tr],dip=c=>`.stage { background: ${c}; }
+.scene { opacity: 0; transition: opacity ${f2(td/2)}s linear; }
+.scene.active { opacity: 1; transition-delay: ${f2(td/2)}s; }`;const css={cut:`.scene { visibility: hidden; }
+.scene.active { visibility: visible; }   /* 하드 컷: 전환 효과 없음 */`,dis:`.scene { opacity: 0; transition: opacity ${f2(td)}s linear; }
+.scene.prev { opacity: 1; transition: none; }
+.scene.active { opacity: 1; z-index: 1; }`,fade:dip('#000'),white:dip('#fff'),wipe:`.scene { clip-path: inset(0 100% 0 0); }
+.scene.prev { clip-path: inset(0); }
+.scene.active { clip-path: inset(0); z-index: 1; transition: clip-path ${f2(td)}s ease-in-out; }`}[p.tr];return{
+web:`/* 장면 ${f2(p.hold,1)}초씩 · 전환: ${nm} */
+.scene { position: absolute; inset: 0; }
+${css}
+
+const scenes = document.querySelectorAll(".scene");
+let i = 0;
+scenes[0].classList.add("active");
+setInterval(() => {
+  scenes.forEach(s => s.classList.remove("prev"));
+  scenes[i].classList.replace("active", "prev");
+  i = (i + 1) % scenes.length;
+  scenes[i].classList.add("active");
+}, ${Math.round(p.hold*1000)});`,
+ae:`[Premiere Pro / After Effects] 클립을 ${f2(p.hold,1)}초씩 (30fps면 ${Math.round(p.hold*30)}프레임) 이어 붙이기
+${p.tr==='cut'?'전환 효과 없이 붙이면 하드 컷입니다.':`전환: Effects → Video Transitions → ${{dis:'Dissolve → Cross Dissolve',fade:'Dissolve → Dip to Black',white:'Dissolve → Dip to White',wipe:'Wipe → Wipe (또는 After Effects의 Linear Wipe, 각도 90°)'}[p.tr]}
+길이: ${f2(td)}초 (${Math.round(td*30)}프레임 @30fps)`}`}},
+
+match:p=>({web:`/* 장면 A의 공과 장면 B의 달을 같은 자리·같은 크기에 둡니다 */
+.ball-end, .moon {
+  position: absolute; left: 64%; top: 30%;
+  width: 17vh; height: 17vh; border-radius: 50%;
+  transform: translate(-50%, -50%);
+}${p.match?'':`
+/* 맞추기를 끄면 달을 다른 자리(예: left: 22%; top: 60%; 크기 9vh)에 두어 비교 */`}${p.tr==='white'||p.tr==='black'?`
+.flash { position: absolute; inset: 0; background: ${p.tr==='white'?'#fff':'#000'}; opacity: 0; pointer-events: none; }
+.flash.go { animation: flash 0.44s ease-in-out; }
+@keyframes flash { 50% { opacity: 1; } }`:''}
+
+setTimeout(() => {
+${p.tr==='dis'?`  sceneB.style.transition = "opacity 0.4s";
+  sceneB.style.opacity = 1;`:p.tr==='cut'?`  sceneA.hidden = true;
+  sceneB.hidden = false;`:`  flash.classList.add("go");                 // 가장 ${p.tr==='white'?'밝은':'어두운'} 순간에 장면 교체
+  setTimeout(() => { sceneA.hidden = true; sceneB.hidden = false; }, 220);`}
+}, ${Math.round(p.at*1000)});`,
+ae:`[After Effects / Premiere Pro]
+1) 장면 A의 마지막 프레임(${f2(p.at,1)}초)에서 공의 Position·Scale 값을 확인
+2) 장면 B의 달을 같은 Position·Scale에 놓기
+   1920×1080이면 중심 ${Math.round(.64*1920)}, ${Math.round(.3*1080)} · 지름 ${Math.round(.17*1080)} px
+3) ${f2(p.at,1)}초에서 ${{cut:'효과 없이 컷으로',dis:'Cross Dissolve 0.4초(12프레임 @30fps)로',white:'Dip to White 0.44초(약 13프레임)로',black:'Dip to Black 0.44초(약 13프레임)로'}[p.tr]} 잇기
+팁: 두 레이어를 겹친 상태에서 위 레이어 Opacity를 50%로 낮추고 위치를 맞춘 뒤 되돌리면 정확합니다.`}),
+
+ken:p=>{const P=KBP[p.dir],cc=(c,z)=>Math.min(1-1/(2*z),Math.max(1/(2*z),c)),s0=[cc(P[0][0],p.z0),cc(P[0][1],p.z0)],s1=[cc(P[1][0],p.z1),cc(P[1][1],p.z1)],tr=c=>f2((.5-c)*100,1),pos=(s,z)=>`${Math.round(960-z*(s[0]-.5)*1920)}, ${Math.round(540-z*(s[1]-.5)*1080)}`;return{
+web:`.photo-frame { overflow: hidden; aspect-ratio: 16 / 9; }
+.photo-frame img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: kenburns ${f2(p.dur,1)}s ${EZCSS[p.ez]} forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(${f2(p.z0)}) translate(${tr(s0[0])}%, ${tr(s0[1])}%); }
+  to   { transform: scale(${f2(p.z1)}) translate(${tr(s1[0])}%, ${tr(s1[1])}%); }
+}`,
+ae:`[After Effects] 1920×1080 컴포지션, 사진을 화면 크기에 맞춤 (앵커 포인트는 가운데)
+0초        Scale ${f2(p.z0*100,1)}%    Position ${pos(s0,p.z0)}
+${f2(p.dur,1)}초    Scale ${f2(p.z1*100,1)}%    Position ${pos(s1,p.z1)}
+${EZAE[p.ez]}
+[Premiere Pro] Effect Controls → Motion의 Scale·Position에 같은 값으로 키프레임`}},
+
+vig:p=>{const sh=p.shape,inner=f2(p.rad*(1-p.soft)*100,1),outer=f2(p.rad*100,1),g={ell:'ellipse farthest-corner',cir:'circle farthest-corner',wide:'ellipse 100% 62%',tall:'ellipse 52% 100%'}[sh],clipF={ell:'ellipse(71% 71% at 50% 50%)',cir:'circle(71% at 50% 50%)',wide:'ellipse(80% 60% at 50% 50%)',tall:'ellipse(45% 80% at 50% 50%)',rect:'inset(0 round 4%)'}[sh],clipZ={ell:'ellipse(0% 0% at 50% 50%)',cir:'circle(0% at 50% 50%)',wide:'ellipse(0% 0% at 50% 50%)',tall:'ellipse(0% 0% at 50% 50%)',rect:'inset(50% round 4%)'}[sh];return{
+web:sh==='rect'?`.frame { position: relative; }
+.frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 ${Math.round(40+p.soft*160)}px ${Math.round((1-Math.min(1,p.rad))*200)}px rgba(0, 0, 0, ${f2(p.s)});
+  border-radius: 4%;
+}`:`.frame { position: relative; }
+.frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(${g} at center,
+    transparent ${inner}%, rgba(0, 0, 0, ${f2(p.s)}) ${outer}%);
+}${p.iris?`
+
+/* 아이리스 인·아웃 (4초 주기) */
+.stage { background: #000; }
+.frame { animation: iris 4s ease-in-out infinite; }
+@keyframes iris {
+  0%, 30%   { clip-path: ${clipF}; }
+  50%, 60%  { clip-path: ${clipZ}; }
+  85%, 100% { clip-path: ${clipF}; }
+}`:''}`,
+ae:`[After Effects / Premiere Pro] Lumetri Color → Vignette (근사값)
+  Amount: ${f2(-p.s*3,1)}   (음수 = 어둡게)
+  Midpoint: ${f2(Math.min(100,p.rad*60),0)}
+  Roundness: ${{ell:'0 (화면 비율 타원)',cir:'100 (원)',wide:'-40 (가로로 넓게)',tall:'60 (세로 쪽으로)',rect:'-100 (사각형에 가깝게)'}[sh]}
+  Feather: ${f2(p.soft*100,0)}${p.iris?`
+아이리스: 검은 단색 레이어에 ${sh==='rect'?'둥근 사각형':'타원'} 마스크(Inverted) → Mask Expansion 키프레임
+  0초·1.2초 크게 열림 → 2초·2.4초 0까지 닫힘 → 3.4초 다시 열림, Mask Feather 0
+  Premiere: Video Transitions → Iris → ${sh==='rect'?'Iris Box':'Iris Round'}`:''}`}},
+
+stagger:p=>{const from={seq:'"start"',center:'"center"',diag:'"start", grid: "auto"',rand:'"random"'}[p.ord],fx={up:'y: 40, opacity: 0',scale:'scale: 0, opacity: 0',rot:'rotation: -144, scale: 0.3, opacity: 0',drop:'y: -300, opacity: 0'}[p.fx],ez={out:'power2.out',back:'back.out(1.7)',lin:'none'}[p.ez],cez={out:EZCSS.out,back:EZCSS.back,lin:'linear'}[p.ez],ckf={up:'from { transform: translateY(40px); opacity: 0; }',scale:'from { transform: scale(0); opacity: 0; }',rot:'from { transform: rotate(-144deg) scale(.3); opacity: 0; }',drop:'from { transform: translateY(-300px); opacity: 0; }'}[p.fx],ord={seq:'순서대로',center:'가운데부터',diag:'대각선',rand:'무작위'}[p.ord],lay={grid:'격자: display: grid',list:'목록: 세로로 쌓기',ring:'원형: 요소마다 rotate(각도) translateY(-반지름) rotate(-각도)',row:'가로 한 줄: display: flex'}[p.lay];return{
+web:`// 배치 — ${lay}
+// GSAP
+gsap.from(".item", {
+  ${fx},
+  duration: ${f2(p.dur)},
+  ease: "${ez}",
+  stagger: { each: ${f2(p.dl/1000,3)}, from: ${from} }   // 시차 ${p.dl} ms · ${ord}
+});
+
+/* CSS만으로 (요소마다 style="--i:0", "--i:1" … 순번 지정) */
+.item {
+  animation: enter ${f2(p.dur)}s ${cez} both;
+  animation-delay: calc(var(--i) * ${p.dl}ms);
+}
+@keyframes enter { ${ckf} }`,
+ae:`[After Effects] 레이어 ${p.n}개 · 시차 ${p.dl} ms (${f2(p.dl/1000*30,1)}프레임 @30fps)
+방법 1) 레이어 모두 선택 → Animation → Keyframe Assistant → Sequence Layers
+방법 2) 1번 레이어에 등장 애니메이션을 만들고, 나머지 레이어 Position에 익스프레션:
+  var L = thisComp.layer(1).transform.position, lag = ${f2(p.dl/1000,3)} * (index - 1);
+  add(value, sub(L.valueAtTime(time - lag), L.valueAtTime(0)));
+순서 '${ord}': 레이어 순서(index)를 그 순서대로 정렬
+배치 '${{grid:'격자',list:'목록',ring:'원형',row:'가로 한 줄'}[p.lay]}'${p.lay==='ring'?': 레이어를 Null의 자식으로 두고 Null을 축으로 각도마다 복제 (Repeater를 쓰면 한 레이어로도 가능)':''}`}}
+});
+
+/* ---------- 화면 구성 ---------- */
+function ctrl(d,c){const id=`${d.id}-${c.k}`;if(c.t==='s')return `<label for="${id}">${c.l}<select id="${id}">${c.o.map(([v,n])=>`<option value="${v}"${v==c.v?' selected':''}>${n}</option>`).join('')}</select></label>`;if(c.t==='c')return `<label class="ck" for="${id}"><input type="checkbox" id="${id}"${c.v?' checked':''}>${c.l}</label>`;if(c.t==='x')return `<label for="${id}">${c.l}<input type="text" id="${id}" value="${esc(c.v)}"></label>`;return `<label for="${id}"><span class="lr">${c.l}<output id="${id}-o"></output></span><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.s}" value="${c.v}"></label>`}
+function card(d){return `<article class="card" id="d-${d.id}"><div class="stage"><canvas role="img" aria-label="${d.title} 애니메이션"></canvas><div class="bar"><button class="pl" type="button">일시정지</button><button class="rs" type="button">처음부터</button><button class="df" type="button">기본값</button><span class="tm"></span></div></div><div class="side"><h3>${d.title}</h3><p class="chips">${d.terms.map(x=>`<span>${x}</span>`).join('')}</p><p class="ds">${d.desc}</p><div class="ctl">${d.ctl.map(c=>ctrl(d,c)).join('')}</div>${d.extra||''}<div class="exp"><p class="exh">지금 설정을 코드로 가져가기</p><div class="tabs" role="tablist" aria-label="코드 종류"><button type="button" role="tab" class="tab" data-k="web" aria-selected="true">웹 (CSS / JS)</button><button type="button" role="tab" class="tab" data-k="ae" aria-selected="false">영상 툴</button></div><pre class="code" tabindex="0"><code></code></pre><div class="cprow"><button type="button" class="cp">코드 복사</button><span class="cpmsg" aria-live="polite"></span></div></div></div></article>`}
+document.getElementById('demos').innerHTML=SEC.map(([id,tt,ds])=>`<section id="${id}"><h2>${tt}</h2><p class="lede">${ds}</p>${D.filter(d=>d.sec===id).map(card).join('')}</section>`).join('');
+
+const fmt=(v,c)=>{const dec=(String(c.s).split('.')[1]||'').length;return v.toFixed(dec)+c.u};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const resizeObs=new ResizeObserver(es=>es.forEach(e=>{const d=D.find(x=>x.cv===e.target);if(!d)return;const r=e.contentRect,dp=Math.min(2,devicePixelRatio||1);d.W=r.width;d.H=r.height;d.dp=dp;d.cv.width=Math.round(r.width*dp);d.cv.height=Math.round(r.height*dp);d.dirty=true}));
+const visObs=new IntersectionObserver(es=>es.forEach(e=>{const d=D.find(x=>x.el===e.target);if(!d)return;d.vis=e.isIntersecting;if(!d.vis)d.stop?.();d.dirty=true}),{rootMargin:'120px'});
+D.forEach(d=>{const el=document.getElementById('d-'+d.id);Object.assign(d,{el,cv:el.querySelector('canvas'),tm:el.querySelector('.tm'),t:0,playing:!RM,vis:false,L:{},p:{}});d.cx=d.cv.getContext('2d');
+const rd=c=>{const e=document.getElementById(d.id+'-'+c.k);d.p[c.k]=c.t==='c'?e.checked:c.t==='r'?+e.value:e.value;if(c.t==='r')document.getElementById(d.id+'-'+c.k+'-o').textContent=fmt(d.p[c.k],c);d.dirty=true;if(d.ready)d.upd()};
+d.set=(k,v)=>{const c=d.ctl.find(x=>x.k===k),e=document.getElementById(d.id+'-'+k);if(c.t==='c')e.checked=v;else e.value=v;rd(c)};
+d.on=(k,f)=>{(d.L[k]=d.L[k]||[]).push(f)};
+d.ctl.forEach(c=>{const e=document.getElementById(d.id+'-'+c.k),h=ev=>{rd(c);if(ev.isTrusted||ev.type==='input')(d.L[c.k]||[]).forEach(f=>f(d.p[c.k]))};e.addEventListener(c.t==='r'||c.t==='x'?'input':'change',h)});
+const pl=el.querySelector('.pl'),sync=()=>{pl.textContent=d.playing?'일시정지':'재생';pl.setAttribute('aria-pressed',String(!d.playing))};d.sync=sync;
+pl.addEventListener('click',()=>{d.playing=!d.playing;sync();if(!d.playing)d.stop?.();d.dirty=true});
+el.querySelector('.rs').addEventListener('click',()=>{d.t=0;d.lb=undefined;if(!d.playing){d.playing=true;sync()}d.dirty=true});
+el.querySelector('.df').addEventListener('click',()=>{d.ctl.forEach(c=>d.set(c.k,c.v));if(d.stop&&!d.p.snd)d.stop();d.t=0});
+d.tab='web';const codeEl=el.querySelector('pre.code code'),msg=el.querySelector('.cpmsg');
+d.upd=()=>{const g=CODE[d.id];if(!g)return;try{codeEl.textContent=g(d.p)[d.tab]}catch(e){codeEl.textContent='코드를 만들지 못했습니다';console.error(e)}};
+el.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{d.tab=b.dataset.k;el.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));d.upd()}));
+el.querySelector('.cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(codeEl.textContent);msg.textContent='복사했습니다'}catch(e){const r=document.createRange();r.selectNodeContents(codeEl);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);msg.textContent='코드를 선택했습니다. Ctrl+C (⌘C)로 복사하세요'}clearTimeout(d.mt);d.mt=setTimeout(()=>msg.textContent='',3000)});
+d.ctl.forEach(c=>rd(c));d.setup?.(d);sync();d.ready=true;d.upd();resizeObs.observe(d.cv);visObs.observe(el)});
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+for(const d of D){if(!d.vis||!d.W)continue;const du=d.dur(d.p),hold=d.hold??.6;if(d.playing){d.t+=dt;if(d.t>du+hold){d.t=hold===0?d.t-du:0;if(d.t<0||d.t>du)d.t=0}}else if(!d.dirty)continue;
+const c=d.cx;c.setTransform(d.dp,0,0,d.dp,0,0);c.globalAlpha=1;c.fillStyle=S.bg;c.fillRect(0,0,d.W,d.H);
+try{d.draw(c,d.W,d.H,Math.min(d.t,du),d.p,d)}catch(e){console.error(d.id,e)}
+c.globalAlpha=1;d.tm.textContent=du>100?`${d.t.toFixed(1)}초`:`${Math.min(d.t,du).toFixed(1)} / ${du.toFixed(1)}초`;d.dirty=false}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
