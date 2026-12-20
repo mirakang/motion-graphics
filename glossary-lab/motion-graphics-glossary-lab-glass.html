@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Graphics Glossary Lab ver3</title>
+<meta name="claude:search" content="An interactive lab for learning 23 motion graphics terms by moving them yourself. Adjust demos of easing, bounce, spring, stagger, Ken Burns, parallax, dolly zoom, match cut, vignetting, typewriter, frame drops, motion blur, Mickey Mousing and stop motion with sliders. An Apple-style animation-principles playground and easing-curve editor, with demos on translucent glass cards over a light background.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--glass:light-dark(rgba(255,255,255,.58),rgba(44,44,48,.5));--edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--acc:light-dark(#0071e3,#2997ff);--chip:light-dark(rgba(0,113,227,.09),rgba(41,151,255,.16));--field:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 20%,light-dark(rgba(0,113,227,.22),rgba(0,113,227,.35)),transparent 70%),radial-gradient(35% 30% at 85% 35%,light-dark(rgba(191,90,242,.2),rgba(191,90,242,.3)),transparent 70%),radial-gradient(40% 35% at 50% 90%,light-dark(rgba(255,159,10,.16),rgba(255,159,10,.22)),transparent 70%);filter:blur(20px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{padding:clamp(56px,9vw,110px) 0 clamp(36px,5vw,56px);text-align:center}
+header h1{font:700 clamp(40px,7vw,76px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:-.035em;margin:0 0 16px}
+header h1 b{font-weight:700;background:linear-gradient(90deg,#0071e3,#bf5af2 55%,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 auto;max-width:40em;color:var(--mut);font-size:clamp(17px,2vw,21px);line-height:1.45}
+nav{position:sticky;top:0;z-index:5;background:light-dark(rgba(245,245,247,.7),rgba(22,22,23,.7));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px 0;justify-content:safe center}
+nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:980px;font-size:13px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;opacity:.85}
+nav a:hover{background:var(--line);opacity:1}
+</style>
+<header><div class="wrap">
+<h1>Motion Graphics Glossary <b>Lab</b></h1>
+<p>Hands-on demos of 23 terms, grouped into 8 sections. Changes to sliders and options take effect immediately, and the buttons under each screen let you play, restart, or reset to defaults.</p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap scroll" id="nav"></div></nav>
+
+<style>
+section{padding:56px 0 8px}
+section h2{font:700 clamp(28px,4vw,44px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:-.025em;margin:0 0 8px;text-align:center}
+.lede{margin:0 auto 10px;color:var(--mut);text-align:center;font-size:19px;max-width:36em}
+.card{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:6px;padding:12px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border:1px solid var(--edge);border-radius:30px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 60px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.45));margin:24px 0}
+@media(max-width:880px){.card{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#1c1c1e;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.stage canvas{width:100%;aspect-ratio:16/9;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center;margin-top:auto}
+.bar button{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f5f5f7;cursor:pointer;font-size:15px}
+.bar button:hover{background:rgba(255,255,255,.18)}
+.bar button.pl{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600}
+.bar button.pl:hover{background:#0077ed}
+.bar .tm{margin-left:auto;color:#98989d;font-size:13px;font-variant-numeric:tabular-nums}
+.side{padding:14px 16px 10px}
+.side h3{margin:0 0 10px;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{background:var(--chip);color:var(--acc);font-size:13px;font-weight:600;padding:4px 12px;border-radius:980px}
+.ds{margin:0 0 6px;font-size:15px;color:var(--mut);line-height:1.55}
+.ctl label{display:block;font-size:14px;margin:14px 0 0;color:var(--ink)}
+.ctl .lr{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:2px 0 0}
+.ctl select,.ctl input[type=text]{display:block;width:100%;margin-top:6px;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+.ctl label.ck{display:flex;align-items:center;gap:10px;min-height:40px}
+.ctl .ck input{width:20px;height:20px;accent-color:var(--acc)}
+.ex{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.side .copy{margin-top:12px;min-height:44px;padding:0 18px;border-radius:980px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.side ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mut);columns:2;column-gap:20px}
+.side ol .on{color:var(--acc);font-weight:600}
+</style>
+<main class="wrap" id="demos"></main>
+
+<style>
+footer{margin-top:64px;padding:40px 0 56px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+footer h2{color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+footer table{border-collapse:collapse;width:100%;margin-top:12px}
+footer td,footer th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+footer th{color:var(--ink);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<footer><div class="wrap"><p>All animations and scene illustrations on this page are drawn directly in code.</p></div></footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const S={bg:'#1c1c1e',ink:'#f5f5f7',mut:'#98989d',dim:'#3a3a3c',acc:'#0a84ff',sup:'#64d2ff',gold:'#ffd60a',vio:'#bf5af2'};
+const PAL=[S.acc,S.sup,S.gold,S.vio];
+const FONT='-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,fr=x=>x-Math.floor(x);
+const rnd=i=>fr(Math.sin(i*127.1+311.7)*43758.5453);
+const EZ={lin:t=>t,in:t=>t*t*t,out:t=>1-(1-t)**3,io:t=>t<.5?4*t*t*t:1-((2-2*t)**3)/2,back:t=>{const c=1.70158,u=t-1;return 1+(c+1)*u*u*u+c*u*u}};
+function dot(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2);c.fill()}
+function txt(c,s,x,y,f=S.mut,z=12,a='left',w=500){c.fillStyle=f;c.font=`${w} ${z}px ${FONT}`;c.textAlign=a;c.textBaseline='middle';c.fillText(s,x,y)}
+function ln(c,x1,y1,x2,y2,s,w=1,d){c.strokeStyle=s;c.lineWidth=w;c.setLineDash(d||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+function dia(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();c.fill()}
+function rr(c,x,y,w,h,r,f){c.fillStyle=f;c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));else c.rect(x,y,w,h);c.fill()}
+function poly(c,pts,f){c.fillStyle=f;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by,sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t;return x=>{if(x<=0)return 0;if(x>=1)return 1;let a=0,b=1,t=x;for(let i=0;i<24;i++){t=(a+b)/2;if(sx(t)<x)a=t;else b=t}return sy(t)}}
+const cache=new Map();function memo(k,fn){if(!cache.has(k)){if(cache.size>300)cache.clear();cache.set(k,fn())}return cache.get(k)}
+function off(w,h,draw,key){return memo('img'+key+w+'x'+h,()=>{const o=document.createElement('canvas');o.width=w;o.height=h;draw(o.getContext('2d'),w,h);return o})}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){AC=null}return AC}
+function blip(f=1000,d=.06,v=.25){const a=AC;if(!a||a.state!=='running')return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d+.02)}
+
+/* Scene drawings */
+function sceneDay(c,w,h){const g=c.createLinearGradient(0,0,0,h*.62);g.addColorStop(0,'#7fc3e8');g.addColorStop(1,'#f6d9a8');c.fillStyle=g;c.fillRect(0,0,w,h);
+dot(c,w*.75,h*.28,h*.15,'rgba(255,241,196,.3)');dot(c,w*.75,h*.28,h*.08,'#fff1c4');
+const ridge=(base,a1,f1,col,s)=>{const p=[[0,h]];for(let i=0;i<=60;i++){const x=i/60*w;p.push([x,h*base-h*(Math.sin(x/w*f1+s)*a1+Math.sin(x/w*f1*2.3+s*2)*a1*.4+a1)])}p.push([w,h]);poly(c,p,col)};
+ridge(.56,.07,7,'#9db0cf',1);ridge(.64,.05,11,'#6f8f9c',3);
+c.fillStyle='#6fb2cf';c.fillRect(0,h*.66,w,h*.1);c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<14;i++)c.fillRect(rnd(i)*w,h*(.68+rnd(i+.5)*.06),w*.05,2);
+c.fillStyle='#6f9a52';c.fillRect(0,h*.75,w,h*.25);
+const hx=w*.25,hy=h*.74;c.fillStyle='#e9e2d0';c.fillRect(hx-w*.045,hy-h*.11,w*.09,h*.11);poly(c,[[hx-w*.058,hy-h*.11],[hx,hy-h*.19],[hx+w*.058,hy-h*.11]],'#c2452d');c.fillStyle='#3b4a5e';c.fillRect(hx-w*.014,hy-h*.075,w*.028,h*.04);
+[[.08,.78,1],[.14,.8,.8],[.42,.79,1.1],[.5,.82,.8],[.88,.8,1.2],[.94,.83,.9]].forEach(([x,y,s])=>{poly(c,[[w*x-w*.025*s,h*y],[w*x,h*y-h*.14*s],[w*x+w*.025*s,h*y]],'#2f5e3e');c.fillStyle='#5a3d2a';c.fillRect(w*x-2*s,h*y,4*s,h*.02)})}
+function sceneNight(c,w,h){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#33386a');c.fillStyle=g;c.fillRect(0,0,w,h);
+for(let i=0;i<160;i++)dot(c,rnd(i)*w,rnd(i+.37)*h*.7,rnd(i+.71)*1.6+.4,`rgba(255,250,230,${.3+rnd(i+.9)*.7})`);
+dot(c,w*.72,h*.26,h*.16,'rgba(244,236,208,.12)');dot(c,w*.72,h*.26,h*.085,'#f4ecd0');
+const ridge=(base,a1,f1,col,s)=>{const p=[[0,h]];for(let i=0;i<=60;i++){const x=i/60*w;p.push([x,h*base-h*(Math.sin(x/w*f1+s)*a1+a1)])}p.push([w,h]);poly(c,p,col)};
+ridge(.72,.05,6,'#1c2450',2);ridge(.84,.04,9,'#0f1430',5);
+for(let i=0;i<9;i++){c.fillStyle='#f5c443';c.fillRect(w*(.1+rnd(i+3)*.8),h*(.8+rnd(i+4)*.1),4,5)}}
+
+const R=(k,l,min,max,s,v,u='')=>({t:'r',k,l,min,max,s,v,u}),SEL=(k,l,o,v)=>({t:'s',k,l,o,v}),CHK=(k,l,v)=>({t:'c',k,l,v}),TX=(k,l,v)=>({t:'x',k,l,v});
+
+const SEC=[['s8','1. Animation Principles and History','The fundamentals that began in classic animation.'],['s1','2. Timing and Easing','How the speed of a movement changes over time.'],['s2','3. Physics and Liveliness','Make things bounce, wobble and breathe like real objects.'],['s3','4. Animating Elements in Sequence','Chain the same motion with a time offset.'],['s6','5. Text Motion','How letters appear on screen.'],['s4','6. Camera and Space','Create depth and a moving viewpoint inside a flat screen.'],['s5','7. Editing, Transitions and Screen Treatment','Ways to join one shot to the next, and treatments that draw the eye.'],['s7','8. Technology and Image Quality','Frame counts and the shutter change how motion feels.']];
+
+/* ---------- Demo definitions ---------- */
+const PRE={ease:[.25,.1,.25,1],in:[.42,0,1,1],out:[0,0,.58,1],io:[.42,0,.58,1],back:[.34,1.56,.64,1],snap:[.1,.9,.2,1]};
+function rampTab(p){return memo('ramp'+[p.slow,p.pos,p.wid,p.soft],()=>{const N=400,A=[0],h=p.wid/2,e=h*p.soft;const r=x=>{const d=Math.abs(x-p.pos);let b=0;if(d<=h-e)b=1;else if(d<h){const q=(h-d)/e;b=q*q*(3-2*q)}return 1-(1-p.slow)*b};for(let i=0;i<N;i++)A.push(A[i]+1/N/r((i+.5)/N));return{T:A[N],A,r,N}})}
+function bnc(p){return memo('b'+[p.e,p.n,p.T],()=>{const s=[{t0:0,d:p.T,pk:1,fall:1}];let t0=p.T;for(let i=1;i<=p.n;i++){const d=2*p.T*p.e**i;s.push({t0,d,pk:p.e**(2*i)});t0+=d}return{s,end:t0}})}
+function bh(p,t){const {s,end}=bnc(p);if(t<0)return 1;if(t>=end)return 0;for(const g of s)if(t<g.t0+g.d){const q=(t-g.t0)/g.d;return g.fall?1-q*q:g.pk*4*q*(1-q)}return 0}
+function spr(p){return memo('s'+[p.k,p.z,p.m],()=>{let x=0,v=0,mx=0;const a=[0],dt=1/240;for(let i=0;i<240*6;i++){const f=-p.k*(x-1)-p.z*v;v+=f/p.m*dt;x+=v*dt;a.push(x);mx=Math.max(mx,x);if(i>30&&Math.abs(x-1)<.001&&Math.abs(v)<.002)break}return{a,mx,dt}})}
+const VO=[[1.2,2.8],[4,4.8],[5.4,7]],inV=t=>VO.some(([a,b])=>t>=a&&t<b);
+function duckCurve(p){return memo('d'+[p.depth,p.att,p.rel],()=>{const dt=1/120,a=[];let g=0;for(let i=0;i<=960;i++){const t=i*dt,tg=inV(t)?p.depth:0;if(g>tg)g=Math.max(tg,g+p.depth/p.att*dt);else g=Math.min(tg,g-p.depth/p.rel*dt);a.push(g)}return a})}
+function tyT(p){return memo('ty'+p.txt+[p.cps,p.jit,p.pun],()=>{const ch=Array.from(p.txt||' '),T=[];let t=.4;const b=1/p.cps;for(let i=0;i<ch.length;i++){T.push(t);t+=b*(1+p.jit*(rnd(i+1)*2-1)*.9);if(p.pun&&/[.,!?…:;]/.test(ch[i]))t+=b*5}return{ch,T,end:t}})}
+const SC=[(c,W,H)=>{c.fillStyle='#ff9f0a';c.fillRect(0,0,W,H);dot(c,W*.62,H*.42,H*.26,'#f6e7c8');c.fillStyle='#2b1a14';c.fillRect(0,H*.78,W,H*.22);txt(c,'Scene A',W*.05,H*.1,'#2b1a14',Math.max(13,W/36),'left',700)},
+(c,W,H)=>{c.fillStyle='#39c6c0';c.fillRect(0,0,W,H);for(let i=0;i<6;i++){c.fillStyle='#2aa39e';c.fillRect(0,i*H/6,W,H/14)}poly(c,[[W*.3,H*.86],[W*.5,H*.24],[W*.7,H*.86]],'#14151a');txt(c,'Scene B',W*.05,H*.1,'#14151a',Math.max(13,W/36),'left',700)},
+(c,W,H)=>{c.fillStyle='#1d2147';c.fillRect(0,0,W,H);for(let i=0;i<50;i++)dot(c,rnd(i+9)*W,rnd(i+19)*H,1.4,'#f2efe8');dot(c,W*.3,H*.5,H*.2,'#f5c443');c.fillStyle='#0f1226';c.fillRect(W*.55,H*.3,W*.3,H*.5);txt(c,'Scene C',W*.05,H*.1,'#f2efe8',Math.max(13,W/36),'left',700)}];
+function blob(c,x,y,R,ang,seed,boil){c.fillStyle='#e08a5a';c.beginPath();for(let v=0;v<=24;v++){const a=v/24*Math.PI*2,rr2=R*(1+(boil?(rnd(seed*31+v%24)-.5)*boil:0));const px=x+Math.cos(a)*rr2,py=y+Math.sin(a)*rr2*.92;v?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill();
+const ex=Math.cos(ang)*R*.35;dot(c,x+ex-R*.22,y-R*.15,R*.13,'#14151a');dot(c,x+ex+R*.22,y-R*.15,R*.13,'#14151a');dot(c,x+Math.cos(ang+1.2)*R*.6,y+Math.sin(ang+1.2)*R*.5,R*.1,'#b8643c')}
+
+const D=[
+/* 1. Timing */
+{id:'ease4',sec:'s1',title:'Keyframes and Ease In / Out Compared',terms:['Keyframe','Linear','Ease in','Ease out','Ease in-out'],
+desc:'The yellow diamonds are the keyframes (start and end). All four balls cover the same distance in the same time, but each divides its speed differently. The faint dots mark the position 12 times per second; the wider the gap between dots, the faster that stretch.',
+ctl:[R('dur','Duration',.3,4,.1,1.6,' s'),R('k','Acceleration / deceleration strength',1.2,5,.1,3),CHK('ghost','Show frame-spacing dots',true),CHK('key','Show keyframes',true)],
+dur:p=>p.dur,
+draw(c,W,H,t,p){const u=cl(t/p.dur),x0=W*.26,x1=W*.93,rh=H/4,k=p.k,cols=['#c9c6bd',S.sup,S.acc,S.gold],
+L=[['Linear',x=>x],['Ease in',x=>x**k],['Ease out',x=>1-(1-x)**k],['Ease in-out',x=>x<.5?((2*x)**k)/2:1-((2-2*x)**k)/2]];
+L.forEach(([n,f],i)=>{const y=rh*(i+.5);txt(c,n,W*.03,y,S.ink,Math.max(11,W/46));ln(c,x0,y,x1,y,S.dim,2);
+if(p.key){dia(c,x0,y,7,S.gold);dia(c,x1,y,7,S.gold)}
+if(p.ghost){const n2=Math.floor(u*p.dur*12+1e-6);for(let j=0;j<=n2;j++)dot(c,lerp(x0,x1,f(cl(j/(p.dur*12)))),y,2.5,'rgba(242,239,232,.45)')}
+dot(c,lerp(x0,x1,f(u)),y,Math.min(13,rh*.26),cols[i])})}},
+
+{id:'bez',sec:'s1',title:'Build Your Own Easing Curve',terms:['Easing','Ease in-out','cubic-bezier'],
+desc:'In the graph on the left, the horizontal axis is time and the vertical axis is progress. Move the two yellow handles with the sliders to reshape the curve. Push a vertical value above 1 and you get overshoot: the motion passes the target and comes back.',
+ctl:[SEL('pre','Preset',[['io','ease-in-out'],['ease','ease (CSS default)'],['in','ease-in'],['out','ease-out'],['back','Overshoot (back)'],['snap','Fast start, long settle'],['custom','Custom']],'io'),R('x1','Handle 1 horizontal (x1)',0,1,.01,.42),R('y1','Handle 1 vertical (y1)',-.6,1.6,.01,0),R('x2','Handle 2 horizontal (x2)',0,1,.01,.58),R('y2','Handle 2 vertical (y2)',-.6,1.6,.01,1),R('dur','Duration',.3,4,.1,1.4,' s')],
+extra:'<button class="copy" type="button">Copy CSS value</button>',
+dur:p=>p.dur,
+setup(d){d.on('pre',v=>{if(PRE[v])['x1','y1','x2','y2'].forEach((k,i)=>d.set(k,PRE[v][i]))});['x1','y1','x2','y2'].forEach(k=>d.on(k,()=>d.set('pre','custom')));
+const b=d.el.querySelector('.copy');b.onclick=async()=>{const s=`cubic-bezier(${[d.p.x1,d.p.y1,d.p.x2,d.p.y2].join(', ')})`;try{await navigator.clipboard.writeText(s);b.textContent='Copied'}catch(e){b.textContent=s}setTimeout(()=>b.textContent='Copy CSS value',1800)}},
+draw(c,W,H,t,p){const u=cl(t/p.dur),f=bez(p.x1,p.y1,p.x2,p.y2),top=H*.06,bot=H*.94,gh=bot-top,gw=gh/1.6,gx=W*.07,X=v=>gx+v*gw,Y=v=>bot-(v+.3)/1.6*gh;
+c.strokeStyle=S.dim;c.lineWidth=1;c.strokeRect(X(0),Y(1),gw,Y(0)-Y(1));
+ln(c,X(0),Y(0),X(p.x1),Y(p.y1),S.mut,1.5);ln(c,X(1),Y(1),X(p.x2),Y(p.y2),S.mut,1.5);
+c.strokeStyle=S.sup;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=80;i++){const x=i/80;i?c.lineTo(X(x),Y(f(x))):c.moveTo(X(x),Y(f(x)))}c.stroke();
+dot(c,X(p.x1),Y(p.y1),6,S.gold);dot(c,X(p.x2),Y(p.y2),6,S.gold);ln(c,X(u),Y(0),X(u),Y(f(u)),'rgba(255,90,54,.4)',1);dot(c,X(u),Y(f(u)),6,S.acc);
+txt(c,'time →',X(1),Y(0)+12,S.mut,11,'right');
+const a=X(1)+W*.08,b=W*.93,y=H*.36;ln(c,a,y,b,y,S.dim,2);dia(c,a,y,6,S.gold);dia(c,b,y,6,S.gold);dot(c,lerp(a,b,f(u)),y,Math.min(15,H*.05),S.acc);
+c.save();c.translate((a+b)/2,H*.64);c.rotate(f(u)*Math.PI);rr(c,-H*.07,-H*.07,H*.14,H*.14,6,S.sup);c.restore();
+txt(c,`cubic-bezier(${[p.x1,p.y1,p.x2,p.y2].map(v=>+v.toFixed(2)).join(', ')})`,a,H*.88,S.ink,Math.max(11,W/54))}},
+
+{id:'ramp',sec:'s1',title:'Speed Ramp',terms:['Speed ramp'],
+desc:'Changes playback speed within a single shot. Slow motion kicks in over the grey band, and the graph below shows the playback speed at each position. Set transition smoothness to 0 and the speed changes abruptly.',
+ctl:[R('base','Original duration',1,5,.1,2.4,' s'),R('slow','Slowed speed',.05,1,.05,.2,'×'),R('pos','Ramp position',.2,.8,.01,.5),R('wid','Ramp width',.1,.6,.01,.3),R('soft','Transition smoothness',0,1,.05,.6)],
+dur:p=>rampTab(p).T*p.base,
+draw(c,W,H,t,p){const R2=rampTab(p),tt=t/p.base;let x=1;if(tt<R2.T){let a=0,b=R2.N;while(b-a>1){const m=(a+b)>>1;if(R2.A[m]<=tt)a=m;else b=m}x=(a+(tt-R2.A[a])/(R2.A[a+1]-R2.A[a]))/R2.N}
+const L=W*.08,Rr=W*.92,y=H*.3,X=v=>lerp(L,Rr,v);c.fillStyle='rgba(255,255,255,.07)';c.fillRect(X(p.pos-p.wid/2),y-H*.1,X(p.pos+p.wid/2)-X(p.pos-p.wid/2),H*.2);
+ln(c,L,y,Rr,y,S.dim,2);for(let i=1;i<6;i++)dot(c,X(cl(x-i*.012*R2.r(x))),y,9-i,`rgba(255,90,54,${.35-i*.05})`);dot(c,X(x),y,Math.min(14,H*.045),S.acc);
+const g0=H*.56,g1=H*.88;c.fillStyle='rgba(57,198,192,.22)';c.beginPath();c.moveTo(L,g1);for(let i=0;i<=100;i++){const v=i/100;c.lineTo(X(v),lerp(g1,g0,R2.r(v)))}c.lineTo(Rr,g1);c.fill();
+c.strokeStyle=S.sup;c.lineWidth=2;c.beginPath();for(let i=0;i<=100;i++){const v=i/100;i?c.lineTo(X(v),lerp(g1,g0,R2.r(v))):c.moveTo(X(v),lerp(g1,g0,R2.r(v)))}c.stroke();
+ln(c,X(x),g0,X(x),g1,S.acc,2);txt(c,'Playback speed',L,g0-12,S.mut,11);txt(c,`Now ${R2.r(x).toFixed(2)}×`,Rr,g0-12,S.ink,Math.max(12,W/50),'right',700)}},
+
+/* 2. Physics */
+{id:'bounce',sec:'s2',title:'Bounce',terms:['Bounce','Squash and stretch'],
+desc:'Each time the dropped ball bounces, its height and airtime shrink. Higher elasticity means longer bouncing. Turn on squash and stretch and the ball flattens on impact and stretches when it moves fast.',
+ctl:[R('e','Elasticity (coefficient of restitution)',.2,.9,.05,.6),R('n','Number of bounces',1,8,1,4),R('T','First drop time',.3,1.5,.05,.6,' s'),CHK('sq','Squash and stretch',true)],
+dur:p=>bnc(p).end+.3,
+draw(c,W,H,t,p){const end=bnc(p).end,gr=H*.86,top=H*.1,R0=H*.06,vmax=2/p.T,X=tt=>lerp(W*.12,W*.88,cl(tt/(end+.3))),Yh=h=>gr-R0-h*(gr-top-2*R0);
+ln(c,0,gr,W,gr,S.mut,2);
+for(let j=8;j>=1;j--){const tj=t-j/15;if(tj<0)continue;dot(c,X(tj),Yh(bh(p,tj)),R0*.35,`rgba(242,239,232,${.25-j*.025})`)}
+const h=bh(p,t),v=(bh(p,t+.008)-bh(p,t-.008))/.016,sp=cl(Math.abs(v)/vmax),imp=t<end?cl(1-h/.035)*cl(sp*1.6):0;
+let sy=1,sx=1;if(p.sq){sy=(1+.3*sp*(1-imp))*(1-.42*imp);sx=1/sy}
+c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(X(t),gr+2,R0*(1.3-h*.6),R0*.22,0,0,Math.PI*2);c.fill();
+const cy=Math.min(Yh(h),gr-R0*sy);c.fillStyle=S.acc;c.beginPath();c.ellipse(X(t),cy,R0*sx,R0*sy,0,0,Math.PI*2);c.fill()}},
+
+{id:'spring',sec:'s2',title:'Spring',terms:['Spring','Overshoot'],
+desc:'The block shoots past the target (dashed line), swings back, wobbles and settles. Raise stiffness to make it faster, lower damping for more wobble, and raise mass to make it feel heavier.',
+ctl:[R('k','Stiffness',20,400,5,170),R('z','Damping',1,40,.5,10),R('m','Mass',.5,5,.1,1)],
+dur:p=>spr(p).a.length*spr(p).dt+.3,
+draw(c,W,H,t,p){const {a,mx,dt}=spr(p),i=Math.min(a.length-1,Math.floor(t/dt)),x=a[i],x0=W*.14,x1=W*.72,y=H*.25,bw=H*.14,bx=lerp(x0,x1,x);
+ln(c,x1+bw/2,H*.08,x1+bw/2,H*.42,S.gold,1.5,[5,5]);c.fillStyle=S.dim;c.fillRect(W*.03,H*.1,6,H*.3);
+c.strokeStyle=S.mut;c.lineWidth=2;c.beginPath();c.moveTo(W*.03+6,y);const zz=12;for(let k=1;k<=zz;k++)c.lineTo(lerp(W*.03+6,bx,k/zz),y+(k%2?-1:1)*H*.04*(k<zz?1:0));c.stroke();
+rr(c,bx,y-bw/2,bw,bw,8,S.acc);
+const L=W*.08,Rr=W*.94,g0=H*.52,g1=H*.9,ym=Math.max(1.2,mx*1.05),X=k=>lerp(L,Rr,k/(a.length-1)),Y=v=>lerp(g1,g0,v/ym);
+ln(c,L,Y(1),Rr,Y(1),S.gold,1,[5,5]);ln(c,L,g1,Rr,g1,S.dim,1);
+c.strokeStyle=S.sup;c.lineWidth=2;c.beginPath();for(let k=0;k<a.length;k+=2)k?c.lineTo(X(k),Y(a[k])):c.moveTo(X(k),Y(a[k]));c.stroke();dot(c,X(i),Y(x),5,S.acc);
+txt(c,`Overshoot ${Math.max(0,(mx-1)*100).toFixed(0)}% · ${(a.length*dt).toFixed(2)} s to settle`,L,g0-12,S.ink,Math.max(11,W/54),'left',600)}},
+
+{id:'drift',sec:'s2',title:'Slow Drift',terms:['Slow drift'],
+desc:'Moving so slowly that you barely notice it brings a still image to life. Compare the still frame on the left with the right side. The larger the amount, the more visible the motion.',
+ctl:[R('amt','Amount of motion',0,20,.5,6,'%'),R('per','Cycle length',4,30,1,12,' s'),SEL('mode','Type of motion',[['zoom','Slow zoom in'],['pan','Side-to-side pan'],['float','Gentle float']],'zoom'),CHK('cmp','Compare side by side with a still frame',true)],
+dur:p=>p.per,hold:0,
+draw(c,W,H,t,p){const img=off(Math.round(W*1.5),Math.round(H*1.5),sceneNight,'night'),ph=(1-Math.cos(2*Math.PI*t/p.per))/2,a=p.amt/100;
+const view=(x0,w0)=>{let s=1,dx=0,dy=0;if(p.mode==='zoom')s=1+a*ph;else{s=1+a;if(p.mode==='pan')dx=(ph-.5)*a*W*.95;else{dx=Math.sin(2*Math.PI*t/p.per)*a*W*.45;dy=Math.sin(4*Math.PI*t/p.per)*a*H*.3}}
+c.save();c.beginPath();c.rect(x0,0,w0,H);c.clip();c.translate(W/2+dx,H/2+dy);c.scale(s,s);c.drawImage(img,-W/2,-H/2,W,H);c.restore()};
+if(p.cmp){c.save();c.beginPath();c.rect(0,0,W/2,H);c.clip();c.drawImage(img,0,0,W,H);c.restore();view(W/2,W/2);ln(c,W/2,0,W/2,H,S.bg,3);txt(c,'Still',12,18,S.ink,13,'left',700);txt(c,'Slow drift',W/2+12,18,S.ink,13,'left',700)}else view(0,W)}},
+
+{id:'duck',sec:'s2',title:'Ducking',terms:['Ducking'],
+desc:'While dialogue plays (the blocks at the top), the background music volume is lowered automatically and restored when it ends. Attack is how long it takes to go down; release is how long it takes to come back. Turn on Listen to hear it as a simple chord and a buzzing voice tone.',
+ctl:[R('depth','Reduction',-24,-3,1,-12,' dB'),R('att','Attack',.02,1,.02,.16,' s'),R('rel','Release',.1,2,.05,.6,' s'),CHK('snd','Listen',false)],
+dur:()=>8,hold:0,
+setup(d){d.on('snd',v=>{if(v)ac();else d.stop()});d.stop=()=>{if(d.au){d.au.mg.gain.value=0;d.au.vg.gain.value=0}}},
+draw(c,W,H,t,p,d){const tt=t%8,cur=duckCurve(p),i=Math.min(960,Math.floor(tt*120)),a=W*.06,b=W*.95,X=s=>lerp(a,b,s/8);
+txt(c,'Dialogue',a,H*.08,S.ink,12,'left',600);VO.forEach(([s,e])=>rr(c,X(s),H*.13,X(e)-X(s),H*.1,4,S.sup));
+const gt=H*.4,gb=H*.84,Y=db=>gt+(-db/24)*(gb-gt);txt(c,'Background music volume',a,H*.32,S.ink,12,'left',600);
+ln(c,a,Y(0),b,Y(0),S.dim,1,[4,4]);ln(c,a,Y(-24),b,Y(-24),S.dim,1);txt(c,'0 dB',b,Y(0)-9,S.mut,10,'right');txt(c,'−24 dB',b,Y(-24)+10,S.mut,10,'right');
+c.fillStyle='rgba(255,90,54,.25)';c.beginPath();c.moveTo(a,gb);for(let k=0;k<=960;k+=4)c.lineTo(X(k/120),Y(cur[k]));c.lineTo(b,gb);c.fill();
+c.strokeStyle=S.acc;c.lineWidth=2;c.beginPath();for(let k=0;k<=960;k+=4)k?c.lineTo(X(k/120),Y(cur[k])):c.moveTo(X(k/120),Y(cur[k]));c.stroke();
+ln(c,X(tt),H*.1,X(tt),gb,S.ink,1.5);txt(c,`Music now ${cur[i].toFixed(1)} dB`,b,H*.94,S.ink,Math.max(11,W/54),'right',700);
+if(p.snd&&d.playing&&AC&&AC.state==='running'){if(!d.au){const A=AC,mg=A.createGain(),vg=A.createGain();mg.gain.value=0;vg.gain.value=0;mg.connect(A.destination);vg.connect(A.destination);[220,277.18,329.63].forEach(f=>{const o=A.createOscillator();o.frequency.value=f;o.connect(mg);o.start()});const o=A.createOscillator(),bp=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=140;bp.type='bandpass';bp.frequency.value=900;bp.Q.value=2;o.connect(bp).connect(vg);o.start();d.au={mg,vg}}
+d.au.mg.gain.setTargetAtTime(.07*10**(cur[i]/20),AC.currentTime,.01);d.au.vg.gain.setTargetAtTime(inV(tt)?.05*(.6+.4*Math.sin(tt*28)):0,AC.currentTime,.01)}else d.stop()}},
+
+/* 3. Stagger */
+{id:'stagger',sec:'s3',title:'Stagger and Cascade',terms:['Stagger','Cascade'],
+desc:'Each element starts the same entrance a little later than the one before (stagger). When a list flows down from the top in order, it is called a cascade. Set the delay to 0 and everything moves at once.',
+ctl:[R('n','Number of elements',3,48,1,20),R('dl','Delay',0,300,5,60,' ms'),R('dur','Duration per element',.15,1.5,.05,.5,' s'),SEL('lay','Layout',[['grid','Grid'],['list','List']],'grid'),SEL('ord','Order',[['seq','In sequence'],['center','Spread from center'],['diag','Diagonal'],['rand','Random']],'seq'),SEL('fx','Entrance',[['up','Rise from below'],['scale','Scale up'],['rot','Spin in'],['drop','Drop from above']],'up'),SEL('ez','Easing',[['out','Ease out'],['back','Overshoot'],['lin','Linear']],'out')],
+dur:p=>{const n=p.n;return(p.ord==='diag'&&p.lay==='grid'?Math.ceil(Math.sqrt(n*1.78))*2:n)*p.dl/1000+p.dur+.6},
+draw(c,W,H,t,p){const n=p.n,grid=p.lay==='grid',cols=grid?Math.ceil(Math.sqrt(n*W/H)):1,rows=Math.ceil(n/cols),cw=W*.9/cols,ch=H*.86/rows,ox=W*.05,oy=H*.07,e=EZ[p.ez];
+const rk=Array.from({length:n},(_,i)=>i).sort((a,b)=>rnd(a+.5)-rnd(b+.5)),rank=[];rk.forEach((v,i)=>rank[v]=i);
+for(let i=0;i<n;i++){const col=i%cols,row=Math.floor(i/cols);let key=i;
+if(p.ord==='center')key=grid?Math.round(Math.hypot(col-(cols-1)/2,row-(rows-1)/2)*1.4):Math.abs(i-(n-1)/2);else if(p.ord==='diag')key=grid?col+row:i;else if(p.ord==='rand')key=rank[i];
+const q0=cl((t-key*p.dl/1000)/p.dur),q=e(q0);if(q0<=0)continue;
+const w=grid?cw*.82:W*.6*(.55+rnd(i)*.45),h=grid?ch*.82:ch*.62,x=ox+col*cw+(grid?cw*.09:0),y=oy+row*ch+ch*.09;
+c.save();c.globalAlpha=cl(q0*1.8);c.translate(x+w/2,y+h/2);
+if(p.fx==='up')c.translate(0,(1-q)*ch*.9);else if(p.fx==='scale')c.scale(Math.max(0,q),Math.max(0,q));else if(p.fx==='rot'){c.rotate((1-q)*Math.PI*.8);const s=lerp(.3,1,q);c.scale(s,s)}else c.translate(0,-(1-q)*H*.55);
+rr(c,-w/2,-h/2,w,h,Math.min(10,h*.25),PAL[i%4]);c.restore()}}},
+
+/* 4. Camera */
+{id:'ken',sec:'s4',title:'Ken Burns',terms:['Ken Burns'],
+desc:'Slowly zooming into or panning across a still photo makes it look like video. The small map at the bottom right shows the area currently in view (white rectangle).',
+ctl:[R('z0','Start zoom',1,2.5,.05,1.05,'×'),R('z1','End zoom',1,2.5,.05,1.6,'×'),SEL('dir','Direction',[['lr','Left → right'],['rl','Right → left'],['tb','Top → bottom'],['sun','Toward the sun'],['house','Toward the house'],['cen','Hold center']],'house'),R('dur','Duration',3,15,.5,7,' s'),SEL('ez','Speed',[['lin','Constant speed'],['io','Ease in-out']],'io')],
+dur:p=>p.dur,hold:.8,
+draw(c,W,H,t,p){const IW=1600,IH=900,img=off(IW,IH,sceneDay,'day'),u=EZ[p.ez](cl(t/p.dur)),z=lerp(p.z0,p.z1,u),vw=IW/z,vh=IH/z;
+const P={lr:[[.3,.5],[.7,.5]],rl:[[.7,.5],[.3,.5]],tb:[[.5,.3],[.5,.7]],sun:[[.5,.5],[.75,.28]],house:[[.5,.5],[.25,.66]],cen:[[.5,.5],[.5,.5]]}[p.dir];
+const cx=cl(lerp(P[0][0],P[1][0],u)*IW,vw/2,IW-vw/2),cy=cl(lerp(P[0][1],P[1][1],u)*IH,vh/2,IH-vh/2);
+c.drawImage(img,cx-vw/2,cy-vh/2,vw,vh,0,0,W,H);
+const mw=W*.22,mh=mw*9/16,mx=W-mw-10,my=H-mh-10;c.fillStyle='#14151a';c.fillRect(mx-3,my-3,mw+6,mh+6);c.drawImage(img,mx,my,mw,mh);c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(mx+(cx-vw/2)/IW*mw,my+(cy-vh/2)/IH*mh,vw/IW*mw,vh/IH*mh);
+txt(c,`Zoom ${z.toFixed(2)}×`,12,18,'#14151a',13,'left',700)}},
+
+{id:'para',sec:'s4',title:'Parallax',terms:['Parallax'],
+desc:'Near layers move fast and far layers move slowly, which creates depth. Lower the depth difference to 0 and every layer moves at the same speed, so the scene looks like a flat picture.',
+ctl:[R('n','Number of layers',2,5,1,4),R('dep','Depth difference',0,1,.05,.8),R('sp','Scroll speed',10,240,5,80,' px/s'),CHK('lab','Show layer speeds',true)],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f6c9a0');g.addColorStop(1,'#f7e6cf');c.fillStyle=g;c.fillRect(0,0,W,H);dot(c,W*.7,H*.3,H*.1,'#fff4dc');
+const C=['#c7b3c9','#9a85a8','#6b5a82','#3f3657','#1d1a2c'],n=p.n;
+for(let i=0;i<n;i++){const f=n>1?i/(n-1):1,sp=p.sp*(1-p.dep*(1-(i+1)/n)),o=t*sp,yb=lerp(H*.5,H*.86,f),A=lerp(H*.1,H*.05,f),fq=lerp(.006,.014,f)*640/W,col=C[Math.round(f*4)];
+const pts=[[0,H]];for(let x=0;x<=W+8;x+=8){const X=x+o;pts.push([x,yb-A*(1+Math.sin(X*fq+i*2)+.4*Math.sin(X*fq*2.7+i))])}pts.push([W,H]);poly(c,pts,col);
+if(i===n-1){const sp2=W*.22;for(let k=-1;k<W/sp2+2;k++){const tx=k*sp2-(o%sp2)+sp2*.3*rnd(Math.floor((o)/sp2)+k);const ty=yb-A*.6;poly(c,[[tx-H*.04,ty+H*.02],[tx,ty-H*.16],[tx+H*.04,ty+H*.02]],'#0f0d18')}}
+if(p.lab)txt(c,`×${(sp/p.sp).toFixed(2)}`,W-10,yb-A*2.2,i>=n-2?'#f2efe8':'#3f3657',12,'right',700)}}},
+
+{id:'dolly',sec:'s4',title:'Dolly Zoom',terms:['Dolly zoom','Contra-zoom'],
+desc:'The camera pulls back while the lens zooms in (or the reverse). The person stays the same size, but the pillars behind rush closer or fall away, giving a dizzying feeling. Use Compare to see zoom only or dolly only.',
+ctl:[R('amt','Effect strength',.2,1,.05,.7),R('dur','Duration each way',1.5,8,.5,3.5,' s'),SEL('dir','Direction',[['back','Pull back while zooming in (background approaches)'],['fwd','Push in while zooming out (background recedes)']],'back'),SEL('mode','Compare',[['dolly','Dolly zoom'],['zoom','Zoom only'],['dollyonly','Dolly (move) only']],'dolly')],
+dur:p=>2*p.dur+1.2,hold:0,
+draw(c,W,H,t,p){const T=p.dur,ph=t<T?EZ.io(t/T):t<T+.6?1:t<2*T+.6?1-EZ.io((t-T-.6)/T):0;
+const dA=3,dB=3+p.amt*12,ds=p.dir==='back'?dA:dB,de=p.dir==='back'?dB:dA,d=lerp(ds,de,ph),K=H*.42/1.8;let cd,f;
+if(p.mode==='dolly'){cd=d;f=K*d}else if(p.mode==='zoom'){cd=ds;f=K*d}else{cd=d;f=K*ds}
+const cx=W/2,hy=H*.5,ch=1.6,P=(X,Y,Z)=>{const z=Z+cd;return[cx+f*X/z,hy+f*Y/z]};
+const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#2b1d3d');g.addColorStop(1,'#c96b4a');c.fillStyle=g;c.fillRect(0,0,W,hy);c.fillStyle='#3a2a2a';c.fillRect(0,hy,W,H-hy);
+for(let X=-6;X<=6;X+=2){const a=P(X,ch,Math.max(-cd+.4,-1)),b=P(X,ch,80);ln(c,a[0],a[1],b[0],b[1],'rgba(255,220,190,.18)',1)}
+for(let Z=0;Z<=80;Z+=4){const a=P(-8,ch,Z),b=P(8,ch,Z);ln(c,a[0],a[1],b[0],b[1],'rgba(255,220,190,.12)',1)}
+for(let Z=78;Z>=2;Z-=4)for(const X of[-3.2,3.2]){const a=P(X-.3,ch-6,Z),b=P(X+.3,ch,Z),fog=cl(Z/90);c.fillStyle=`rgb(${lerp(245,150,fog)|0},${lerp(196,110,fog)|0},${lerp(83,100,fog)|0})`;c.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}
+const s1=P(-.3,ch-1.45,0),s2=P(.3,ch,0),hd=P(0,ch-1.65,0);rr(c,s1[0],s1[1],s2[0]-s1[0],s2[1]-s1[1],(s2[0]-s1[0])*.3,S.sup);dot(c,hd[0],hd[1],f*.17/cd,S.sup);
+const fov=2*Math.atan(W/2/f)*180/Math.PI;txt(c,`Camera distance ${cd.toFixed(1)} m · Field of view ${fov.toFixed(0)}°`,12,H-16,S.ink,Math.max(11,W/54),'left',600)}},
+
+/* 5. Editing */
+{id:'cut',sec:'s5',title:'Hard Cut and Other Transitions',terms:['Hard cut'],
+desc:'A hard cut jumps straight to the next shot with no transition effect. Switch to a cross dissolve, fade or wipe and you will feel how decisive a hard cut is.',
+ctl:[R('hold','Shot length',.3,3,.1,1.2,' s'),SEL('tr','Transition',[['cut','Hard cut'],['dis','Cross dissolve'],['fade','Fade to black'],['wipe','Wipe']],'cut'),R('td','Transition length',.1,1.5,.05,.5,' s')],
+dur:p=>3*p.hold,hold:0,
+draw(c,W,H,t,p){const tt=t%(3*p.hold),i=Math.min(2,Math.floor(tt/p.hold)),lt=tt-i*p.hold,nx=(i+1)%3,td=Math.min(p.td,p.hold*.9),k=p.tr==='cut'?0:cl((lt-(p.hold-td))/td);
+SC[i](c,W,H);if(k>0){if(p.tr==='dis'){c.globalAlpha=k;SC[nx](c,W,H);c.globalAlpha=1}else if(p.tr==='fade'){if(k>.5)SC[nx](c,W,H);c.fillStyle=`rgba(0,0,0,${1-Math.abs(1-2*k)})`;c.fillRect(0,0,W,H)}else{c.save();c.beginPath();c.rect(0,0,W*EZ.io(k),H);c.clip();SC[nx](c,W,H);c.restore()}}
+const bw=W*.3;for(let j=0;j<3;j++)rr(c,W*.05+j*bw,H-14,bw-3,6,3,j===i?'#f2efe8':'rgba(242,239,232,.3)');dot(c,W*.05+(tt/p.hold)*bw,H-11,5,'#f2efe8')}},
+
+{id:'match',sec:'s5',title:'Match Cut',terms:['Match cut'],
+desc:'A ball thrown in daylight becomes the moon in the night sky after the cut. When shape, position and size match across the cut, it no longer feels like a break and the two shots are linked in meaning. Turn matching off and the same cut reads as an ordinary scene change.',
+ctl:[CHK('match','Match shape, position and size',true),R('at','Cut point',1,3,.1,1.6,' s'),SEL('tr','Join',[['cut','Cut'],['dis','Short dissolve']],'cut')],
+dur:p=>p.at+2.4,hold:.3,
+draw(c,W,H,t,p){const at=p.at,P=[W*.64,H*.3],r=H*.085;
+const A=()=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8fd0ec');g.addColorStop(1,'#e8f4f8');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#7cb66b';c.fillRect(0,H*.82,W,H*.18);
+const u=cl(t/at),x=lerp(W*.16,P[0],u),y=lerp(H*.78,P[1],EZ.out(u));c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x,H*.84,r*(1-u*.6),r*.2,0,0,7);c.fill();dot(c,x,y,r,'#ff8a3d')};
+const B=()=>{c.drawImage(off(Math.round(W),Math.round(H),(o,w,h)=>{const g=o.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#2b3060');o.fillStyle=g;o.fillRect(0,0,w,h);for(let i=0;i<120;i++)dot(o,rnd(i)*w,rnd(i+.4)*h*.75,rnd(i+.8)*1.5+.3,'rgba(255,250,230,.8)');const p2=[[0,h]];for(let i=0;i<=40;i++)p2.push([i/40*w,h*.8-Math.sin(i/40*7)*h*.04]);p2.push([w,h]);poly(o,p2,'#0f1430')},'mB'),0,0,W,H);
+const q=t-at,mp=p.match?P:[W*.22,H*.6],mr=p.match?r:r*.55;dot(c,mp[0]+q*W*.008,mp[1]-q*H*.006,mr*1.9,'rgba(244,236,208,.12)');dot(c,mp[0]+q*W*.008,mp[1]-q*H*.006,mr,'#f4ecd0')};
+if(p.tr==='dis'){const k=cl((t-at+.2)/.4);if(k<=0)A();else if(k>=1)B();else{A();c.globalAlpha=k;B();c.globalAlpha=1}}else(t<at?A:B)();
+const L=W*.05,Rr=W*.95,tot=at+2.4;ln(c,L,H-12,Rr,H-12,'rgba(242,239,232,.35)',3);ln(c,lerp(L,Rr,at/tot),H-22,lerp(L,Rr,at/tot),H-4,S.acc,2);dot(c,lerp(L,Rr,cl(t/tot)),H-12,5,'#f2efe8')}},
+
+{id:'vig',sec:'s5',title:'Vignetting and Iris',terms:['Vignetting','Iris in / out'],
+desc:'Darkening the edges of the frame draws the eye to the center. Turn on the iris and, as in silent films, a circle closes and opens to end and begin the scene.',
+ctl:[R('s','Strength',0,1,.05,.65),R('rad','Radius',.2,1.2,.05,.75),R('soft','Softness',.05,1,.05,.55),SEL('shape','Shape',[['ell','Ellipse (frame ratio)'],['cir','Circle']],'ell'),CHK('iris','Animate iris in / out',false)],
+dur:p=>p.iris?4:1,hold:0,
+draw(c,W,H,t,p){c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);const cx=W/2,cy=H/2,ell=p.shape==='ell',R0=ell?H*.5*Math.SQRT2:Math.hypot(W/2,H/2);
+c.save();c.translate(cx,cy);if(ell)c.scale(W/H,1);const R1=R0*p.rad,g=c.createRadialGradient(0,0,R1*(1-p.soft),0,0,R1);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${p.s})`);c.fillStyle=g;c.fillRect(-W*2,-H*2,W*4,H*4);c.restore();
+if(p.iris){const q=t/4,f=q<.3?1:q<.5?1-EZ.io((q-.3)/.2):q<.6?0:q<.85?EZ.io((q-.6)/.25):1,ri=f*R0*1.02;
+c.save();c.fillStyle='#000';c.beginPath();c.rect(0,0,W,H);c.ellipse(cx,cy,Math.max(.1,ri*(ell?W/H:1)),Math.max(.1,ri),0,0,Math.PI*2);c.fill('evenodd');c.restore()}}},
+
+/* 6. Text */
+{id:'type',sec:'s6',title:'Typewriter',terms:['Typewriter'],
+desc:'Letters appear one at a time, as if typed. Try your own sentence, and raise the rhythm irregularity to make it feel like a person is typing.',
+ctl:[TX('txt','Sentence','Motion graphics is the design of time. Speed, rhythm, even the pauses.'),R('cps','Typing speed',2,40,1,12,' chars/s'),R('jit','Rhythm irregularity',0,1,.05,.35),CHK('pun','Pause briefly at punctuation',true),SEL('cur','Cursor style',[['bar','Bar'],['under','Underline'],['block','Block'],['none','None']],'bar'),CHK('bl','Blink cursor when idle',true)],
+dur:p=>tyT(p).end+2,hold:0,
+draw(c,W,H,t,p){const {ch,T}=tyT(p),fs=cl(W/19,14,40),lh=fs*1.5,x0=W*.07,mw=W*.86;c.font=`600 ${fs}px ${FONT}`;c.textBaseline='middle';c.textAlign='left';
+const pos=[];let x=x0,row=0;for(let i=0;i<ch.length;i++){const k=ch[i],w=c.measureText(k).width;if(k!==' '&&(i===0||ch[i-1]===' ')){let ww=0;for(let j=i;j<ch.length&&ch[j]!==' ';j++)ww+=c.measureText(ch[j]).width;if(x+ww>x0+mw&&x>x0){x=x0;row++}}else if(x+w>x0+mw&&k!==' '){x=x0;row++}pos.push([x,row,w]);x+=w}const endPos=[x,row];
+const y0=(H-(row+1)*lh)/2+lh/2;let n=0;while(n<ch.length&&T[n]<=t)n++;
+c.fillStyle='#f2efe8';for(let i=0;i<n;i++)c.fillText(ch[i],pos[i][0],y0+pos[i][1]*lh);
+const cp=n<ch.length?pos[n]:endPos,idle=t-(n?T[n-1]:0)>.5,on=!p.bl||!idle||Math.floor(t*2.2)%2===0,cxp=cp[0],cyp=y0+cp[1]*lh,cw=n<ch.length?pos[n][2]||fs*.5:fs*.5;
+if(on&&p.cur!=='none'){c.fillStyle=S.acc;if(p.cur==='bar')c.fillRect(cxp+1,cyp-fs*.55,3,fs*1.1);else if(p.cur==='under')c.fillRect(cxp,cyp+fs*.5,cw,3);else{c.globalAlpha=.75;c.fillRect(cxp,cyp-fs*.55,cw,fs*1.1);c.globalAlpha=1}}
+txt(c,`${n} / ${ch.length} chars`,W-12,H-14,S.mut,11,'right')}},
+
+/* 7. Technology */
+{id:'drop',sec:'s7',title:'Frame Drops',terms:['Frame drop','Frame rate'],
+desc:'The top ball is the reference, drawn on every screen refresh. The bottom ball is drawn at the chosen frame rate and skips some frames. On a dropped frame (a red cell in the strip below), the previous image is shown again, so the motion stutters.',
+ctl:[SEL('fps','Frame rate',[['60','60 fps'],['30','30 fps'],['24','24 fps'],['15','15 fps'],['12','12 fps'],['8','8 fps']],'24'),R('dp','Frame drop probability',0,.5,.01,.12),R('sp','Back-and-forth speed',.2,2,.05,.6,' cycles/s')],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const fps=+p.fps,X=tt=>W*.5+W*.36*Math.sin(2*Math.PI*p.sp*tt),y1=H*.22,y2=H*.52,dr=k=>k>0&&rnd(k*1.37+fps)<p.dp;
+txt(c,'Reference (every refresh)',W*.03,y1-H*.1,S.mut,12);txt(c,`${fps} fps + drops`,W*.03,y2-H*.1,S.mut,12);ln(c,W*.1,y1,W*.9,y1,S.dim,2);ln(c,W*.1,y2,W*.9,y2,S.dim,2);
+dot(c,X(t),y1,Math.min(14,H*.045),S.sup);const k=Math.floor(t*fps);let kk=k,g=0;while(dr(kk)&&g<20){kk--;g++}dot(c,X(kk/fps),y2,Math.min(14,H*.045),S.acc);
+const sx=W*.06,ex=W*.94,yy=H*.78,n=Math.ceil(1.5*fps),w=(ex-sx)/n;for(let j=0;j<n;j++){const fk=k-n+1+j;if(fk<0)continue;c.fillStyle=dr(fk)?S.acc:j===n-1?'#f2efe8':'#4a4d5a';c.fillRect(sx+j*w,yy,Math.max(1,w-1.5),H*.06)}
+txt(c,'Frames in the last 1.5 s',sx,yy-12,S.mut,11);txt(c,`Frames actually shown ≈ ${(fps*(1-p.dp)).toFixed(0)} fps`,ex,H*.93,S.ink,Math.max(11,W/54),'right',700)}},
+
+{id:'blur',sec:'s7',title:'Motion Blur',terms:['Motion blur','Shutter angle'],
+desc:'While the camera shutter is open, anything that moves smears into a trail. The film standard is a 180° shutter; at 0° there is no blur, and 24 fps looks choppy. The faster the motion, the longer the blur.',
+ctl:[R('sh','Shutter angle',0,360,15,180,'°'),R('smp','Samples (quality)',1,32,1,14),R('sp','Speed',.2,3,.05,1.2),SEL('obj','Object',[['ball','Ball'],['wheel','Wheel']],'ball'),CHK('cmp','Compare with no blur (top / bottom)',true)],
+dur:p=>4/p.sp,hold:0,
+draw(c,W,H,t,p){const fps=24,tq=Math.floor(t*fps)/fps,ex=(p.sh/360)/fps,pos=tt=>{const q=fr(tt*p.sp*.5),tri=q<.5?q*2:2-q*2;return W*.12+W*.76*EZ.io(tri)};
+const lane=(y0,h,n,lab)=>{for(let j=0;j<n;j++){const ts=tq-ex*(n>1?j/(n-1):0)+ex/2;c.globalAlpha=1/(j+1);c.save();c.beginPath();c.rect(0,y0,W,h);c.clip();c.fillStyle=S.bg;c.fillRect(0,y0,W,h);ln(c,0,y0+h*.82,W,y0+h*.82,S.dim,2);
+if(p.obj==='ball')dot(c,pos(ts),y0+h*.5,h*.22,S.acc);else{const x=W*.5,yc=y0+h*.48,R2=h*.34,a=ts*p.sp*Math.PI*2.4;c.strokeStyle=S.gold;c.lineWidth=Math.max(2,h*.04);c.beginPath();c.arc(x,yc,R2,0,7);c.stroke();for(let s=0;s<6;s++){const b=a+s*Math.PI/3;ln(c,x,yc,x+Math.cos(b)*R2,yc+Math.sin(b)*R2,S.gold,Math.max(2,h*.03))}dot(c,x+Math.cos(a)*R2*.7,yc+Math.sin(a)*R2*.7,h*.06,S.acc)}c.restore()}c.globalAlpha=1;txt(c,lab,12,y0+14,S.ink,12,'left',600)};
+if(p.cmp){lane(0,H/2,1,'No blur (0° shutter)');lane(H/2,H/2,p.sh>0?p.smp:1,`Motion blur (${p.sh}° shutter)`);ln(c,0,H/2,W,H/2,'#000',2)}else lane(0,H,p.sh>0?p.smp:1,`Motion blur (${p.sh}° shutter)`)}},
+
+/* 8. History and principles */
+{id:'mickey',sec:'s8',title:'Mickey Mousing',terms:['Mickey Mousing'],
+desc:'Character motion is synced exactly to the musical beat. The lights at the top are the beats, and the white dots on the strip below are the landings. Turn syncing off or add an offset and you can see the two drift apart. Listening to the beat makes the difference even clearer.',
+ctl:[R('bpm','Tempo',60,180,1,110,' BPM'),CHK('sync','Sync motion to the beat',true),R('off','Beat offset',-.5,.5,.05,0,' beat'),CHK('snd','Play beat sound',false)],
+dur:()=>3600,hold:0,
+setup(d){d.on('snd',v=>{if(v)ac()})},
+draw(c,W,H,t,p,d){const b=60/p.bpm,ph=t/b,beat=Math.floor(ph);if(p.snd&&d.playing&&beat!==d.lb)blip(beat%4===0?1500:1000);d.lb=beat;
+const per=p.sync?1:1.37,hp=p.sync?ph-p.off:ph/per,q=fr(hp),gy=H*.68,R0=H*.09,x=W*.5;
+for(let i=0;i<4;i++){const on=i===beat%4,fl=on?1-fr(ph):0;dot(c,W*.5+(i-1.5)*W*.07,H*.1,Math.min(10,H*.03)+fl*4,on?`rgba(245,196,67,${.4+.6*fl})`:S.dim)}
+const land=Math.min(q,1-q),sq=land<.08?1-.35*(1-land/.08):1+.15*Math.sin(q*Math.PI),y=gy-4*q*(1-q)*H*.28;
+ln(c,W*.2,gy,W*.8,gy,S.dim,2);c.fillStyle=S.acc;c.beginPath();c.ellipse(x,y-R0*sq,R0/sq,R0*sq,0,0,7);c.fill();dot(c,x-R0*.3,y-R0*sq*1.2,R0*.12,'#14151a');dot(c,x+R0*.3,y-R0*sq*1.2,R0*.12,'#14151a');
+const ty=H*.86,sx=W*.12;ln(c,0,ty,W,ty,S.dim,1);for(let k=beat-6;k<=beat+6;k++){const bx=W*.5+(k-ph)*sx;ln(c,bx,ty-8,bx,ty+8,k%4===0?S.gold:S.mut,k%4===0?2:1)}
+for(let m=Math.floor((ph-6)/per)-1;m<=Math.ceil((ph+6)/per)+1;m++){const bpos=p.sync?m+p.off:m*per,bx=W*.5+(bpos-ph)*sx;if(bx>-10&&bx<W+10)dot(c,bx,ty,4,'#f2efe8')}
+ln(c,W*.5,ty-14,W*.5,ty+14,S.acc,2);txt(c,p.sync&&Math.abs(p.off)<.03?'Landing = beat (Mickey Mousing)':'Landing and beat are out of sync',W*.03,H*.94,S.ink,Math.max(11,W/54),'left',600)}},
+
+{id:'princ',sec:'s8',title:'Some of the 12 Principles of Animation',terms:['Squash and stretch','Anticipation','Arcs','Slow in / slow out','Follow-through'],
+desc:'A single jump by the character contains five principles. Turn them off one at a time and see what starts to look wrong. The bold items in the list below are the principles you can see in this demo.',
+extra:'<ol><li class="on">Squash and stretch</li><li class="on">Anticipation</li><li>Staging</li><li>Straight ahead and pose to pose</li><li class="on">Follow-through and overlapping action</li><li class="on">Slow in and slow out</li><li class="on">Arcs</li><li>Secondary action</li><li>Timing</li><li>Exaggeration</li><li>Solid drawing</li><li>Appeal</li></ol>',
+ctl:[R('sq','Amount of squash and stretch',0,.6,.05,.3),CHK('ant','Anticipation (crouch before the jump)',true),CHK('arc','Arcs (parabolic path)',true),CHK('sio','Slow in / slow out',true),CHK('ft','Follow-through (antenna wobble)',true)],
+dur:()=>2.6,hold:.2,
+draw(c,W,H,t,p){const A=p.ant?.5:.08,J=.8,L=.35,x0=W*.2,x1=W*.8,g=H*.8,jh=H*.45,R0=H*.09;
+const st=tt=>{if(tt<A){const k=tt/A;return{x:x0,y:g,sy:p.ant?1-(.5*p.sq+.12)*EZ.out(cl(k/.8)):1}}if(tt<A+J){const k=(tt-A)/J,hx=p.sio?EZ.io(k):k;return{x:lerp(x0,x1,hx),y:p.arc?g-jh*4*k*(1-k):g-jh*(k<.5?k*2:2-2*k),sy:1+p.sq*.7*Math.abs(1-2*k)*(p.arc?1:.6)}}if(tt<A+J+L){const k=(tt-A-J)/L;return{x:x1,y:g,sy:1-p.sq*.8*Math.sin(Math.PI*k)}}return{x:x1,y:g,sy:1}};
+c.setLineDash([3,6]);c.strokeStyle='rgba(242,239,232,.25)';c.lineWidth=1.5;c.beginPath();for(let i=0;i<=40;i++){const s=st(A+J*i/40);i?c.lineTo(s.x,s.y-R0):c.moveTo(s.x,s.y-R0)}c.stroke();c.setLineDash([]);ln(c,0,g,W,g,S.dim,2);
+const s=st(t),s0=st(Math.max(0,t-.03)),vx=(s.x-s0.x)/.03/W,vy=(s.y-s0.y)/.03/H,sy=Math.max(.3,s.sy),sx=1/Math.sqrt(sy);
+let th=0;if(p.ft){th=cl(-vx*1.4,-1,1)+cl(vy*.6,-.8,.8);const tl=A+J;if(t>tl)th+=.6*Math.exp(-4*(t-tl))*Math.sin(18*(t-tl))}
+const top=s.y-2*R0*sy,ax=s.x,ay=top+R0*.15,len=R0*1.1,tx=ax+Math.sin(th)*len,tyy=ay-Math.cos(th)*len;
+ln(c,ax,ay,tx,tyy,S.gold,3);dot(c,tx,tyy,R0*.16,S.gold);
+c.fillStyle=S.sup;c.beginPath();c.ellipse(s.x,s.y-R0*sy,R0*sx,R0*sy,0,0,7);c.fill();dot(c,s.x-R0*.3*sx+R0*.15,s.y-R0*sy*1.25,R0*.13,'#14151a');dot(c,s.x+R0*.3*sx+R0*.15,s.y-R0*sy*1.25,R0*.13,'#14151a')}},
+
+{id:'stop',sec:'s8',title:'Stop Motion',terms:['Stop motion','Ones and twos'],
+desc:'Makes it look as if a real object was moved a little and photographed one frame at a time. Fewer frames make it jerky; turn up the jitter and outline flicker (boiling) to reveal the marks of the hand.',
+ctl:[SEL('fps','Frames per second',[['24','24 (on ones)'],['12','12 (on twos)'],['8','8'],['6','6']],'12'),R('jit','Per-frame jitter',0,1,.05,.35),CHK('boil','Outline flicker (boiling)',true),CHK('cmp','Compare with a smooth version',true)],
+dur:()=>6,hold:0,
+draw(c,W,H,t,p){const fps=+p.fps,fn=Math.floor(t*fps),tq=fn/fps;
+const lane=(y0,h,stop,lab)=>{c.fillStyle='#3a2a22';c.fillRect(0,y0,W,h);c.strokeStyle='rgba(255,220,180,.08)';c.lineWidth=1;for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,y0+h*(i+.5)/6);c.lineTo(W,y0+h*(i+.5)/6+4);c.stroke()}
+const tt=stop?tq:t,u=fr(tt/6),R0=h*.2;let x=lerp(W*.08,W*.92,u),y=y0+h*.62-Math.abs(Math.sin(u*Math.PI*8))*h*.12,r=R0;
+if(stop){x+=(rnd(fn*3.1)-.5)*p.jit*W*.014;y+=(rnd(fn*5.3)-.5)*p.jit*h*.05;r*=1+(rnd(fn*7.7)-.5)*p.jit*.12}
+c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y0+h*.84,r,r*.2,0,0,7);c.fill();blob(c,x,y,r,u*Math.PI*16,stop?fn:0,stop&&p.boil?.06+p.jit*.1:0);txt(c,lab,12,y0+14,'#f2efe8',12,'left',600)};
+if(p.cmp){lane(0,H/2,false,'Smooth motion');lane(H/2,H/2,true,`Stop motion ${fps} fps`);ln(c,0,H/2,W,H/2,'#000',2)}else lane(0,H,true,`Stop motion ${fps} fps`)}}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('nav').innerHTML=SEC.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('');
+
+const RK={princ:0,stop:1,mickey:2};D.sort((a,b)=>(RK[a.id]??0)-(RK[b.id]??0));
+/* ---------- Page layout ---------- */
+function ctrl(d,c){const id=`${d.id}-${c.k}`;if(c.t==='s')return `<label for="${id}">${c.l}<select id="${id}">${c.o.map(([v,n])=>`<option value="${v}"${v==c.v?' selected':''}>${n}</option>`).join('')}</select></label>`;if(c.t==='c')return `<label class="ck" for="${id}"><input type="checkbox" id="${id}"${c.v?' checked':''}>${c.l}</label>`;if(c.t==='x')return `<label for="${id}">${c.l}<input type="text" id="${id}" value="${esc(c.v)}"></label>`;return `<label for="${id}"><span class="lr">${c.l}<output id="${id}-o"></output></span><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.s}" value="${c.v}"></label>`}
+function card(d){return `<article class="card" id="d-${d.id}"><div class="stage"><canvas role="img" aria-label="${d.title} animation"></canvas><div class="bar"><button class="pl" type="button">Pause</button><button class="rs" type="button">Restart</button><button class="df" type="button">Defaults</button><span class="tm"></span></div></div><div class="side"><h3>${d.title}</h3><p class="chips">${d.terms.map(x=>`<span>${x}</span>`).join('')}</p><p class="ds">${d.desc}</p><div class="ctl">${d.ctl.map(c=>ctrl(d,c)).join('')}</div>${d.extra||''}</div></article>`}
+document.getElementById('demos').innerHTML=SEC.map(([id,tt,ds])=>`<section id="${id}"><h2>${tt}</h2><p class="lede">${ds}</p>${D.filter(d=>d.sec===id).map(card).join('')}</section>`).join('');
+
+const fmt=(v,c)=>{const dec=(String(c.s).split('.')[1]||'').length;return v.toFixed(dec)+c.u};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const resizeObs=new ResizeObserver(es=>es.forEach(e=>{const d=D.find(x=>x.cv===e.target);if(!d)return;const r=e.contentRect,dp=Math.min(2,devicePixelRatio||1);d.W=r.width;d.H=r.height;d.dp=dp;d.cv.width=Math.round(r.width*dp);d.cv.height=Math.round(r.height*dp);d.dirty=true}));
+const visObs=new IntersectionObserver(es=>es.forEach(e=>{const d=D.find(x=>x.el===e.target);if(!d)return;d.vis=e.isIntersecting;if(!d.vis)d.stop?.();d.dirty=true}),{rootMargin:'120px'});
+D.forEach(d=>{const el=document.getElementById('d-'+d.id);Object.assign(d,{el,cv:el.querySelector('canvas'),tm:el.querySelector('.tm'),t:0,playing:!RM,vis:false,L:{},p:{}});d.cx=d.cv.getContext('2d');
+const rd=c=>{const e=document.getElementById(d.id+'-'+c.k);d.p[c.k]=c.t==='c'?e.checked:c.t==='r'?+e.value:e.value;if(c.t==='r')document.getElementById(d.id+'-'+c.k+'-o').textContent=fmt(d.p[c.k],c);d.dirty=true};
+d.set=(k,v)=>{const c=d.ctl.find(x=>x.k===k),e=document.getElementById(d.id+'-'+k);if(c.t==='c')e.checked=v;else e.value=v;rd(c)};
+d.on=(k,f)=>{(d.L[k]=d.L[k]||[]).push(f)};
+d.ctl.forEach(c=>{const e=document.getElementById(d.id+'-'+c.k),h=ev=>{rd(c);if(ev.isTrusted||ev.type==='input')(d.L[c.k]||[]).forEach(f=>f(d.p[c.k]))};e.addEventListener(c.t==='r'||c.t==='x'?'input':'change',h)});
+const pl=el.querySelector('.pl'),sync=()=>{pl.textContent=d.playing?'Pause':'Play';pl.setAttribute('aria-pressed',String(!d.playing))};d.sync=sync;
+pl.addEventListener('click',()=>{d.playing=!d.playing;sync();if(!d.playing)d.stop?.();d.dirty=true});
+el.querySelector('.rs').addEventListener('click',()=>{d.t=0;d.lb=undefined;if(!d.playing){d.playing=true;sync()}d.dirty=true});
+el.querySelector('.df').addEventListener('click',()=>{d.ctl.forEach(c=>d.set(c.k,c.v));if(d.stop&&!d.p.snd)d.stop();d.t=0});
+d.ctl.forEach(c=>rd(c));d.setup?.(d);sync();resizeObs.observe(d.cv);visObs.observe(el)});
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+for(const d of D){if(!d.vis||!d.W)continue;const du=d.dur(d.p),hold=d.hold??.6;if(d.playing){d.t+=dt;if(d.t>du+hold){d.t=hold===0?d.t-du:0;if(d.t<0||d.t>du)d.t=0}}else if(!d.dirty)continue;
+const c=d.cx;c.setTransform(d.dp,0,0,d.dp,0,0);c.globalAlpha=1;c.fillStyle=S.bg;c.fillRect(0,0,d.W,d.H);
+try{d.draw(c,d.W,d.H,Math.min(d.t,du),d.p,d)}catch(e){console.error(d.id,e)}
+c.globalAlpha=1;d.tm.textContent=du>100?`${d.t.toFixed(1)} s`:`${Math.min(d.t,du).toFixed(1)} / ${du.toFixed(1)} s`;d.dirty=false}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
