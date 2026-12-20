@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Graphics Glossary Lab ver5 (English)</title>
+<meta name="claude:search" content="An interactive lab for learning 80+ motion graphics terms by moving them yourself, then copying the chosen values as CSS/JS and After Effects code. Adjust demos of easing, bounce, spring, stagger, Ken Burns, parallax, dolly zoom, match cut, vignetting, typewriter, frame drops, motion blur, Mickey Mousing and stop motion with sliders. An Apple-style animation-principles playground and easing-curve editor with demos on translucent glass cards over a light background.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--glass:light-dark(rgba(255,255,255,.58),rgba(44,44,48,.5));--edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--acc:light-dark(#0071e3,#2997ff);--chip:light-dark(rgba(0,113,227,.09),rgba(41,151,255,.16));--field:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 20%,light-dark(rgba(0,113,227,.22),rgba(0,113,227,.35)),transparent 70%),radial-gradient(35% 30% at 85% 35%,light-dark(rgba(191,90,242,.2),rgba(191,90,242,.3)),transparent 70%),radial-gradient(40% 35% at 50% 90%,light-dark(rgba(255,159,10,.16),rgba(255,159,10,.22)),transparent 70%);filter:blur(20px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{padding:clamp(56px,9vw,110px) 0 clamp(36px,5vw,56px);text-align:center}
+header h1{font:700 clamp(40px,7vw,76px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:-.035em;margin:0 0 16px}
+header h1 b{font-weight:700;background:linear-gradient(90deg,#0071e3,#bf5af2 55%,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 auto;max-width:40em;color:var(--mut);font-size:clamp(17px,2vw,21px);line-height:1.45}
+nav{position:sticky;top:0;z-index:5;background:light-dark(rgba(245,245,247,.7),rgba(22,22,23,.7));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px 0;justify-content:safe center}
+nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:980px;font-size:13px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;opacity:.85}
+nav a:hover{background:var(--line);opacity:1}
+</style>
+<header><div class="wrap">
+<h1>Motion Graphics Glossary <b>Lab</b></h1>
+<p>Demos of 80+ terms in 9 groups that you can move yourself. Changes to sliders and options apply instantly, and each card lets you copy the chosen values as code for the web (CSS/JS) or video tools.</p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap scroll" id="nav"></div></nav>
+
+<style>
+section{padding:56px 0 8px}
+section h2{font:700 clamp(28px,4vw,44px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:-.025em;margin:0 0 8px;text-align:center}
+.lede{margin:0 auto 10px;color:var(--mut);text-align:center;font-size:19px;max-width:36em}
+.card{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:6px;padding:12px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border:1px solid var(--edge);border-radius:30px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 60px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.45));margin:24px 0}
+@media(max-width:880px){.card{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:881px){.stage{position:sticky;top:72px;align-self:start}}
+.stage{background:#1c1c1e;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.stage canvas{width:100%;aspect-ratio:16/9;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center;margin-top:auto}
+.bar button{min-height:44px;padding:0 18px;border-radius:980px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f5f5f7;cursor:pointer;font-size:15px}
+.bar button:hover{background:rgba(255,255,255,.18)}
+.bar button.pl{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600}
+.bar button.pl:hover{background:#0077ed}
+.bar .tm{margin-left:auto;color:#98989d;font-size:13px;font-variant-numeric:tabular-nums}
+.side{padding:14px 16px 10px}
+.side h3{margin:0 0 10px;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{background:var(--chip);color:var(--acc);font-size:13px;font-weight:600;padding:4px 12px;border-radius:980px}
+.ds{margin:0 0 6px;font-size:15px;color:var(--mut);line-height:1.55}
+.ctl label{display:block;font-size:14px;margin:14px 0 0;color:var(--ink)}
+.ctl .lr{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:2px 0 0}
+.ctl select,.ctl input[type=text]{display:block;width:100%;margin-top:6px;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+.ctl select option{background:light-dark(#fff,#2c2c2e);color:light-dark(#1d1d1f,#f5f5f7)}
+.ctl label.ck{display:flex;align-items:center;gap:10px;min-height:40px}
+.ctl .ck input{width:20px;height:20px;accent-color:var(--acc)}
+.ex{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.side .copy{margin-top:12px;min-height:44px;padding:0 18px;border-radius:980px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.side ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mut);columns:2;column-gap:20px}
+.side ol .on{color:var(--acc);font-weight:600}
+.exp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.exh{margin:0 0 8px;font-size:14px;font-weight:600}
+.tabs{display:inline-flex;padding:3px;border-radius:980px;background:var(--line);gap:2px}
+.tab{border:0;background:transparent;color:var(--ink);padding:0 14px;min-height:40px;border-radius:980px;font-size:13px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--field);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:600}
+pre.code{margin:10px 0 0;max-height:300px;overflow:auto;background:#1c1c1e;color:#e5e5ea;border-radius:14px;padding:14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.cprow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cp{min-height:44px;padding:0 20px;border-radius:980px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.cpmsg{font-size:13px;color:var(--mut)}
+</style>
+<main class="wrap" id="demos"></main>
+
+<style>
+footer{margin-top:64px;padding:40px 0 56px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+footer h2{color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+footer table{border-collapse:collapse;width:100%;margin-top:12px}
+footer td,footer th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+footer th{color:var(--ink);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<footer><div class="wrap"><p>Every animation and scene illustration on this page is drawn directly in code.</p></div></footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const S={bg:'#1c1c1e',ink:'#f5f5f7',mut:'#98989d',dim:'#3a3a3c',acc:'#0a84ff',sup:'#64d2ff',gold:'#ffd60a',vio:'#bf5af2'};
+const PAL=[S.acc,S.sup,S.gold,S.vio];
+const FONT='-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,fr=x=>x-Math.floor(x);
+const rnd=i=>fr(Math.sin(i*127.1+311.7)*43758.5453);
+const EZ={lin:t=>t,in:t=>t*t*t,out:t=>1-(1-t)**3,io:t=>t<.5?4*t*t*t:1-((2-2*t)**3)/2,back:t=>{const c=1.70158,u=t-1;return 1+(c+1)*u*u*u+c*u*u}};
+function dot(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2);c.fill()}
+function txt(c,s,x,y,f=S.mut,z=12,a='left',w=500){c.fillStyle=f;c.font=`${w} ${z}px ${FONT}`;c.textAlign=a;c.textBaseline='middle';c.fillText(s,x,y)}
+function ln(c,x1,y1,x2,y2,s,w=1,d){c.strokeStyle=s;c.lineWidth=w;c.setLineDash(d||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+function dia(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();c.fill()}
+function rr(c,x,y,w,h,r,f){c.fillStyle=f;c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));else c.rect(x,y,w,h);c.fill()}
+function poly(c,pts,f){c.fillStyle=f;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by,sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t;return x=>{if(x<=0)return 0;if(x>=1)return 1;let a=0,b=1,t=x;for(let i=0;i<24;i++){t=(a+b)/2;if(sx(t)<x)a=t;else b=t}return sy(t)}}
+const cache=new Map();function memo(k,fn){if(!cache.has(k)){if(cache.size>300)cache.clear();cache.set(k,fn())}return cache.get(k)}
+function off(w,h,draw,key){return memo('img'+key+w+'x'+h,()=>{const o=document.createElement('canvas');o.width=w;o.height=h;draw(o.getContext('2d'),w,h);return o})}
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){AC=null}return AC}
+function blip(f=1000,d=.06,v=.25){const a=AC;if(!a||a.state!=='running')return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d+.02)}
+
+/* Scene drawings */
+function sceneDay(c,w,h){const g=c.createLinearGradient(0,0,0,h*.62);g.addColorStop(0,'#7fc3e8');g.addColorStop(1,'#f6d9a8');c.fillStyle=g;c.fillRect(0,0,w,h);
+dot(c,w*.75,h*.28,h*.15,'rgba(255,241,196,.3)');dot(c,w*.75,h*.28,h*.08,'#fff1c4');
+const ridge=(base,a1,f1,col,s)=>{const p=[[0,h]];for(let i=0;i<=60;i++){const x=i/60*w;p.push([x,h*base-h*(Math.sin(x/w*f1+s)*a1+Math.sin(x/w*f1*2.3+s*2)*a1*.4+a1)])}p.push([w,h]);poly(c,p,col)};
+ridge(.56,.07,7,'#9db0cf',1);ridge(.64,.05,11,'#6f8f9c',3);
+c.fillStyle='#6fb2cf';c.fillRect(0,h*.66,w,h*.1);c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<14;i++)c.fillRect(rnd(i)*w,h*(.68+rnd(i+.5)*.06),w*.05,2);
+c.fillStyle='#6f9a52';c.fillRect(0,h*.75,w,h*.25);
+const hx=w*.25,hy=h*.74;c.fillStyle='#e9e2d0';c.fillRect(hx-w*.045,hy-h*.11,w*.09,h*.11);poly(c,[[hx-w*.058,hy-h*.11],[hx,hy-h*.19],[hx+w*.058,hy-h*.11]],'#c2452d');c.fillStyle='#3b4a5e';c.fillRect(hx-w*.014,hy-h*.075,w*.028,h*.04);
+[[.08,.78,1],[.14,.8,.8],[.42,.79,1.1],[.5,.82,.8],[.88,.8,1.2],[.94,.83,.9]].forEach(([x,y,s])=>{poly(c,[[w*x-w*.025*s,h*y],[w*x,h*y-h*.14*s],[w*x+w*.025*s,h*y]],'#2f5e3e');c.fillStyle='#5a3d2a';c.fillRect(w*x-2*s,h*y,4*s,h*.02)})}
+function sceneNight(c,w,h){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#33386a');c.fillStyle=g;c.fillRect(0,0,w,h);
+for(let i=0;i<160;i++)dot(c,rnd(i)*w,rnd(i+.37)*h*.7,rnd(i+.71)*1.6+.4,`rgba(255,250,230,${.3+rnd(i+.9)*.7})`);
+dot(c,w*.72,h*.26,h*.16,'rgba(244,236,208,.12)');dot(c,w*.72,h*.26,h*.085,'#f4ecd0');
+const ridge=(base,a1,f1,col,s)=>{const p=[[0,h]];for(let i=0;i<=60;i++){const x=i/60*w;p.push([x,h*base-h*(Math.sin(x/w*f1+s)*a1+a1)])}p.push([w,h]);poly(c,p,col)};
+ridge(.72,.05,6,'#1c2450',2);ridge(.84,.04,9,'#0f1430',5);
+for(let i=0;i<9;i++){c.fillStyle='#f5c443';c.fillRect(w*(.1+rnd(i+3)*.8),h*(.8+rnd(i+4)*.1),4,5)}}
+
+const R=(k,l,min,max,s,v,u='')=>({t:'r',k,l,min,max,s,v,u}),SEL=(k,l,o,v)=>({t:'s',k,l,o,v}),CHK=(k,l,v)=>({t:'c',k,l,v}),TX=(k,l,v)=>({t:'x',k,l,v});
+
+const SEC=[['s8','1. Principles and history of animation','The fundamentals that began with classic animation.'],['s1','2. Timing and easing','How the speed of a movement changes over time.'],['s2','3. Physicality and liveliness','Making things bounce, wobble, breathe and change shape like real objects.'],['s3','4. Moving elements in sequence','Chaining the same action with time offsets.'],['s9','5. Entrance, emphasis, exit','Designing how screen elements begin, draw attention and end.'],['s6','6. Text motion','How letters appear and move as if speaking.'],['s4','7. Camera moves and space','Moving and zooming the visible window to guide the eye and create depth.'],['s5','8. Editing, transitions and framing','Ways to join one scene to the next, and treatments that focus attention.'],['s7','9. Frames and texture','Frames per second, smear, grain and texture decide how the picture feels.']];
+
+/* ---------- Demo definitions ---------- */
+const PRE={ease:[.25,.1,.25,1],in:[.42,0,1,1],out:[0,0,.58,1],io:[.42,0,.58,1],back:[.34,1.56,.64,1],snap:[.1,.9,.2,1]};
+function rampTab(p){return memo('ramp'+[p.slow,p.pos,p.wid,p.soft],()=>{const N=400,A=[0],h=p.wid/2,e=h*p.soft;const r=x=>{const d=Math.abs(x-p.pos);let b=0;if(d<=h-e)b=1;else if(d<h){const q=(h-d)/e;b=q*q*(3-2*q)}return 1-(1-p.slow)*b};for(let i=0;i<N;i++)A.push(A[i]+1/N/r((i+.5)/N));return{T:A[N],A,r,N}})}
+function bnc(p){return memo('b'+[p.e,p.n,p.T],()=>{const s=[{t0:0,d:p.T,pk:1,fall:1}];let t0=p.T;for(let i=1;i<=p.n;i++){const d=2*p.T*p.e**i;s.push({t0,d,pk:p.e**(2*i)});t0+=d}return{s,end:t0}})}
+function bh(p,t){const {s,end}=bnc(p);if(t<0)return 1;if(t>=end)return 0;for(const g of s)if(t<g.t0+g.d){const q=(t-g.t0)/g.d;return g.fall?1-q*q:g.pk*4*q*(1-q)}return 0}
+function spr(p){return memo('s'+[p.k,p.z,p.m],()=>{let x=0,v=0,mx=0;const a=[0],dt=1/240;for(let i=0;i<240*6;i++){const f=-p.k*(x-1)-p.z*v;v+=f/p.m*dt;x+=v*dt;a.push(x);mx=Math.max(mx,x);if(i>30&&Math.abs(x-1)<.001&&Math.abs(v)<.002)break}return{a,mx,dt}})}
+const VO=[[1.2,2.8],[4,4.8],[5.4,7]],inV=t=>VO.some(([a,b])=>t>=a&&t<b);
+function duckCurve(p){return memo('d'+[p.depth,p.att,p.rel],()=>{const dt=1/120,a=[];let g=0;for(let i=0;i<=960;i++){const t=i*dt,tg=inV(t)?p.depth:0;if(g>tg)g=Math.max(tg,g+p.depth/p.att*dt);else g=Math.min(tg,g-p.depth/p.rel*dt);a.push(g)}return a})}
+function tyT(p){return memo('ty'+p.txt+[p.cps,p.jit,p.pun],()=>{const ch=Array.from(p.txt||' '),T=[];let t=.4;const b=1/p.cps;for(let i=0;i<ch.length;i++){T.push(t);t+=b*(1+p.jit*(rnd(i+1)*2-1)*.9);if(p.pun&&/[.,!?…:;]/.test(ch[i]))t+=b*5}return{ch,T,end:t}})}
+const SC=[(c,W,H)=>{c.fillStyle='#ff9f0a';c.fillRect(0,0,W,H);dot(c,W*.62,H*.42,H*.26,'#f6e7c8');c.fillStyle='#2b1a14';c.fillRect(0,H*.78,W,H*.22);txt(c,'Scene A',W*.05,H*.1,'#2b1a14',Math.max(13,W/36),'left',700)},
+(c,W,H)=>{c.fillStyle='#39c6c0';c.fillRect(0,0,W,H);for(let i=0;i<6;i++){c.fillStyle='#2aa39e';c.fillRect(0,i*H/6,W,H/14)}poly(c,[[W*.3,H*.86],[W*.5,H*.24],[W*.7,H*.86]],'#14151a');txt(c,'Scene B',W*.05,H*.1,'#14151a',Math.max(13,W/36),'left',700)},
+(c,W,H)=>{c.fillStyle='#1d2147';c.fillRect(0,0,W,H);for(let i=0;i<50;i++)dot(c,rnd(i+9)*W,rnd(i+19)*H,1.4,'#f2efe8');dot(c,W*.3,H*.5,H*.2,'#f5c443');c.fillStyle='#0f1226';c.fillRect(W*.55,H*.3,W*.3,H*.5);txt(c,'Scene C',W*.05,H*.1,'#f2efe8',Math.max(13,W/36),'left',700)}];
+function blob(c,x,y,R,ang,seed,boil){c.fillStyle='#e08a5a';c.beginPath();for(let v=0;v<=24;v++){const a=v/24*Math.PI*2,rr2=R*(1+(boil?(rnd(seed*31+v%24)-.5)*boil:0));const px=x+Math.cos(a)*rr2,py=y+Math.sin(a)*rr2*.92;v?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill();
+const ex=Math.cos(ang)*R*.35;dot(c,x+ex-R*.22,y-R*.15,R*.13,'#14151a');dot(c,x+ex+R*.22,y-R*.15,R*.13,'#14151a');dot(c,x+Math.cos(ang+1.2)*R*.6,y+Math.sin(ang+1.2)*R*.5,R*.1,'#b8643c')}
+
+const D=[
+/* 1. Timing */
+{id:'ease4',sec:'s1',title:'Keyframes and ease in/out compared',terms:['Keyframe','Interpolation','Linear','Ease in','Ease out','Ease in-out'],
+desc:'The yellow diamonds are keyframes (start and end). All four balls cover the same distance in the same time but divide their speed differently. The faint dots are positions sampled 12 times per second; wider gaps mean faster sections.',
+ctl:[R('dur','Duration',.3,4,.1,1.6,'s'),R('k','Acceleration / deceleration strength',1.2,5,.1,3),CHK('ghost','Show frame-spacing dots',true),CHK('key','Show keyframes',true)],
+dur:p=>p.dur,
+draw(c,W,H,t,p){const u=cl(t/p.dur),x0=W*.26,x1=W*.93,rh=H/4,k=p.k,cols=['#c9c6bd',S.sup,S.acc,S.gold],
+L=[['Linear',x=>x],['Ease in',x=>x**k],['Ease out',x=>1-(1-x)**k],['Ease in-out',x=>x<.5?((2*x)**k)/2:1-((2-2*x)**k)/2]];
+L.forEach(([n,f],i)=>{const y=rh*(i+.5);txt(c,n,W*.03,y,S.ink,Math.max(11,W/46));ln(c,x0,y,x1,y,S.dim,2);
+if(p.key){dia(c,x0,y,7,S.gold);dia(c,x1,y,7,S.gold)}
+if(p.ghost){const n2=Math.floor(u*p.dur*12+1e-6);for(let j=0;j<=n2;j++)dot(c,lerp(x0,x1,f(cl(j/(p.dur*12)))),y,2.5,'rgba(242,239,232,.45)')}
+dot(c,lerp(x0,x1,f(u)),y,Math.min(13,rh*.26),cols[i])})}},
+
+{id:'bez',sec:'s1',title:'Build your own easing curve',terms:['Easing','Ease in-out','cubic-bezier','Graph editor (speed graph)'],
+desc:'In the graph on the left, horizontal is time and vertical is progress. Move the two yellow handles with the sliders to reshape the curve. Push a vertical value above 1 to get an overshoot that passes the target and comes back.',
+ctl:[SEL('pre','Preset',[['io','ease-in-out'],['ease','ease (CSS default)'],['in','ease-in'],['out','ease-out'],['back','Overshoot (back)'],['snap','Fast start, long deceleration'],['custom','Custom']],'io'),R('x1','Handle 1 horizontal (x1)',0,1,.01,.42),R('y1','Handle 1 vertical (y1)',-.6,1.6,.01,0),R('x2','Handle 2 horizontal (x2)',0,1,.01,.58),R('y2','Handle 2 vertical (y2)',-.6,1.6,.01,1),R('dur','Duration',.3,4,.1,1.4,'s')],
+extra:'<button class="copy" type="button">Copy CSS value</button>',
+dur:p=>p.dur,
+setup(d){d.on('pre',v=>{if(PRE[v])['x1','y1','x2','y2'].forEach((k,i)=>d.set(k,PRE[v][i]))});['x1','y1','x2','y2'].forEach(k=>d.on(k,()=>d.set('pre','custom')));
+const b=d.el.querySelector('.copy');b.onclick=async()=>{const s=`cubic-bezier(${[d.p.x1,d.p.y1,d.p.x2,d.p.y2].join(', ')})`;try{await navigator.clipboard.writeText(s);b.textContent='Copied'}catch(e){b.textContent=s}setTimeout(()=>b.textContent='Copy CSS value',1800)}},
+draw(c,W,H,t,p){const u=cl(t/p.dur),f=bez(p.x1,p.y1,p.x2,p.y2),top=H*.06,bot=H*.94,gh=bot-top,gw=gh/1.6,gx=W*.07,X=v=>gx+v*gw,Y=v=>bot-(v+.3)/1.6*gh;
+c.strokeStyle=S.dim;c.lineWidth=1;c.strokeRect(X(0),Y(1),gw,Y(0)-Y(1));
+ln(c,X(0),Y(0),X(p.x1),Y(p.y1),S.mut,1.5);ln(c,X(1),Y(1),X(p.x2),Y(p.y2),S.mut,1.5);
+c.strokeStyle=S.sup;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=80;i++){const x=i/80;i?c.lineTo(X(x),Y(f(x))):c.moveTo(X(x),Y(f(x)))}c.stroke();
+dot(c,X(p.x1),Y(p.y1),6,S.gold);dot(c,X(p.x2),Y(p.y2),6,S.gold);ln(c,X(u),Y(0),X(u),Y(f(u)),'rgba(255,90,54,.4)',1);dot(c,X(u),Y(f(u)),6,S.acc);
+txt(c,'Time →',X(1),Y(0)+12,S.mut,11,'right');
+const a=X(1)+W*.08,b=W*.93,y=H*.36;ln(c,a,y,b,y,S.dim,2);dia(c,a,y,6,S.gold);dia(c,b,y,6,S.gold);dot(c,lerp(a,b,f(u)),y,Math.min(15,H*.05),S.acc);
+c.save();c.translate((a+b)/2,H*.64);c.rotate(f(u)*Math.PI);rr(c,-H*.07,-H*.07,H*.14,H*.14,6,S.sup);c.restore();
+txt(c,`cubic-bezier(${[p.x1,p.y1,p.x2,p.y2].map(v=>+v.toFixed(2)).join(', ')})`,a,H*.88,S.ink,Math.max(11,W/54))}},
+
+{id:'ramp',sec:'s1',title:'Speed ramp',terms:['Speed ramp'],
+desc:'Changes playback speed within a single shot. Slow motion kicks in inside the gray zone, and the graph below shows playback speed by position. Set transition smoothness to 0 and the speed changes abruptly.',
+ctl:[R('base','Original duration',1,5,.1,2.4,'s'),R('slow','Slowed speed',.05,1,.05,.2,'× speed'),R('pos','Ramp position',.2,.8,.01,.5),R('wid','Ramp width',.1,.6,.01,.3),R('soft','Transition smoothness',0,1,.05,.6)],
+dur:p=>rampTab(p).T*p.base,
+draw(c,W,H,t,p){const R2=rampTab(p),tt=t/p.base;let x=1;if(tt<R2.T){let a=0,b=R2.N;while(b-a>1){const m=(a+b)>>1;if(R2.A[m]<=tt)a=m;else b=m}x=(a+(tt-R2.A[a])/(R2.A[a+1]-R2.A[a]))/R2.N}
+const L=W*.08,Rr=W*.92,y=H*.3,X=v=>lerp(L,Rr,v);c.fillStyle='rgba(255,255,255,.07)';c.fillRect(X(p.pos-p.wid/2),y-H*.1,X(p.pos+p.wid/2)-X(p.pos-p.wid/2),H*.2);
+ln(c,L,y,Rr,y,S.dim,2);for(let i=1;i<6;i++)dot(c,X(cl(x-i*.012*R2.r(x))),y,9-i,`rgba(255,90,54,${.35-i*.05})`);dot(c,X(x),y,Math.min(14,H*.045),S.acc);
+const g0=H*.56,g1=H*.88;c.fillStyle='rgba(57,198,192,.22)';c.beginPath();c.moveTo(L,g1);for(let i=0;i<=100;i++){const v=i/100;c.lineTo(X(v),lerp(g1,g0,R2.r(v)))}c.lineTo(Rr,g1);c.fill();
+c.strokeStyle=S.sup;c.lineWidth=2;c.beginPath();for(let i=0;i<=100;i++){const v=i/100;i?c.lineTo(X(v),lerp(g1,g0,R2.r(v))):c.moveTo(X(v),lerp(g1,g0,R2.r(v)))}c.stroke();
+ln(c,X(x),g0,X(x),g1,S.acc,2);txt(c,'Playback speed',L,g0-12,S.mut,11);txt(c,`Now ${R2.r(x).toFixed(2)}×`,Rr,g0-12,S.ink,Math.max(12,W/50),'right',700)}},
+
+/* 2. Physicality */
+{id:'bounce',sec:'s2',title:'Bounce',terms:['Bounce','Squash and stretch'],
+desc:'Each time the dropped ball bounces, its height and airtime shrink. Higher elasticity means longer bouncing; turn on squash and stretch and it flattens on landing and stretches when fast.',
+ctl:[R('e','Elasticity (restitution)',.2,.9,.05,.6),R('n','Bounces',1,8,1,4,'×'),R('T','First drop time',.3,1.5,.05,.6,'s'),CHK('sq','Squash and stretch',true)],
+dur:p=>bnc(p).end+.3,
+draw(c,W,H,t,p){const end=bnc(p).end,gr=H*.86,top=H*.1,R0=H*.06,vmax=2/p.T,X=tt=>lerp(W*.12,W*.88,cl(tt/(end+.3))),Yh=h=>gr-R0-h*(gr-top-2*R0);
+ln(c,0,gr,W,gr,S.mut,2);
+for(let j=8;j>=1;j--){const tj=t-j/15;if(tj<0)continue;dot(c,X(tj),Yh(bh(p,tj)),R0*.35,`rgba(242,239,232,${.25-j*.025})`)}
+const h=bh(p,t),v=(bh(p,t+.008)-bh(p,t-.008))/.016,sp=cl(Math.abs(v)/vmax),imp=t<end?cl(1-h/.035)*cl(sp*1.6):0;
+let sy=1,sx=1;if(p.sq){sy=(1+.3*sp*(1-imp))*(1-.42*imp);sx=1/sy}
+c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(X(t),gr+2,R0*(1.3-h*.6),R0*.22,0,0,Math.PI*2);c.fill();
+const cy=Math.min(Yh(h),gr-R0*sy);c.fillStyle=S.acc;c.beginPath();c.ellipse(X(t),cy,R0*sx,R0*sy,0,0,Math.PI*2);c.fill()}},
+
+{id:'spring',sec:'s2',title:'Spring',terms:['Spring','Overshoot'],
+desc:'It passes the target (dashed line), swings back, wobbles and settles. Raise stiffness to make it faster, lower damping to make it wobble more, raise mass to make it heavier.',
+ctl:[R('k','Stiffness',20,400,5,170),R('z','Damping',1,40,.5,10),R('m','Mass',.5,5,.1,1)],
+dur:p=>spr(p).a.length*spr(p).dt+.3,
+draw(c,W,H,t,p){const {a,mx,dt}=spr(p),i=Math.min(a.length-1,Math.floor(t/dt)),x=a[i],x0=W*.14,x1=W*.72,y=H*.25,bw=H*.14,bx=lerp(x0,x1,x);
+ln(c,x1+bw/2,H*.08,x1+bw/2,H*.42,S.gold,1.5,[5,5]);c.fillStyle=S.dim;c.fillRect(W*.03,H*.1,6,H*.3);
+c.strokeStyle=S.mut;c.lineWidth=2;c.beginPath();c.moveTo(W*.03+6,y);const zz=12;for(let k=1;k<=zz;k++)c.lineTo(lerp(W*.03+6,bx,k/zz),y+(k%2?-1:1)*H*.04*(k<zz?1:0));c.stroke();
+rr(c,bx,y-bw/2,bw,bw,8,S.acc);
+const L=W*.08,Rr=W*.94,g0=H*.52,g1=H*.9,ym=Math.max(1.2,mx*1.05),X=k=>lerp(L,Rr,k/(a.length-1)),Y=v=>lerp(g1,g0,v/ym);
+ln(c,L,Y(1),Rr,Y(1),S.gold,1,[5,5]);ln(c,L,g1,Rr,g1,S.dim,1);
+c.strokeStyle=S.sup;c.lineWidth=2;c.beginPath();for(let k=0;k<a.length;k+=2)k?c.lineTo(X(k),Y(a[k])):c.moveTo(X(k),Y(a[k]));c.stroke();dot(c,X(i),Y(x),5,S.acc);
+txt(c,`Overshoot ${Math.max(0,(mx-1)*100).toFixed(0)}% · settles in ${(a.length*dt).toFixed(2)}s`,L,g0-12,S.ink,Math.max(11,W/54),'left',600)}},
+
+{id:'drift',sec:'s2',title:'Slow drift',terms:['Slow drift'],
+desc:'Moves so slowly you barely notice, giving life to a still picture. Compare the still frame on the left with the right. The larger the amount, the more the motion shows.',
+ctl:[R('amt','Amount of motion',0,20,.5,6,'%'),R('per','One cycle',4,30,1,12,'s'),SEL('mode','Type of motion',[['zoom','Slow zoom in'],['pan','Side-to-side drift'],['float','Gentle float']],'zoom'),CHK('cmp','Compare side by side with a still',true)],
+dur:p=>p.per,hold:0,
+draw(c,W,H,t,p){const img=off(Math.round(W*1.5),Math.round(H*1.5),sceneNight,'night'),ph=(1-Math.cos(2*Math.PI*t/p.per))/2,a=p.amt/100;
+const view=(x0,w0)=>{let s=1,dx=0,dy=0;if(p.mode==='zoom')s=1+a*ph;else{s=1+a;if(p.mode==='pan')dx=(ph-.5)*a*W*.95;else{dx=Math.sin(2*Math.PI*t/p.per)*a*W*.45;dy=Math.sin(4*Math.PI*t/p.per)*a*H*.3}}
+c.save();c.beginPath();c.rect(x0,0,w0,H);c.clip();c.translate(W/2+dx,H/2+dy);c.scale(s,s);c.drawImage(img,-W/2,-H/2,W,H);c.restore()};
+if(p.cmp){c.save();c.beginPath();c.rect(0,0,W/2,H);c.clip();c.drawImage(img,0,0,W,H);c.restore();view(W/2,W/2);ln(c,W/2,0,W/2,H,S.bg,3);txt(c,'Still',12,18,S.ink,13,'left',700);txt(c,'Slow drift',W/2+12,18,S.ink,13,'left',700)}else view(0,W)}},
+
+{id:'duck',sec:'s2',title:'Ducking',terms:['Ducking'],
+desc:'While dialogue (top blocks) plays, the background music volume is lowered automatically and restored afterwards. Attack is the time to go down, release the time to come back. Turn on Listen to hear a simple chord and a buzz.',
+ctl:[R('depth','Reduction',-24,-3,1,-12,' dB'),R('att','Attack',.02,1,.02,.16,'s'),R('rel','Release',.1,2,.05,.6,'s'),CHK('snd','Listen',false)],
+dur:()=>8,hold:0,
+setup(d){d.on('snd',v=>{if(v)ac();else d.stop()});d.stop=()=>{if(d.au){d.au.mg.gain.value=0;d.au.vg.gain.value=0}}},
+draw(c,W,H,t,p,d){const tt=t%8,cur=duckCurve(p),i=Math.min(960,Math.floor(tt*120)),a=W*.06,b=W*.95,X=s=>lerp(a,b,s/8);
+txt(c,'Dialogue',a,H*.08,S.ink,12,'left',600);VO.forEach(([s,e])=>rr(c,X(s),H*.13,X(e)-X(s),H*.1,4,S.sup));
+const gt=H*.4,gb=H*.84,Y=db=>gt+(-db/24)*(gb-gt);txt(c,'Background music volume',a,H*.32,S.ink,12,'left',600);
+ln(c,a,Y(0),b,Y(0),S.dim,1,[4,4]);ln(c,a,Y(-24),b,Y(-24),S.dim,1);txt(c,'0 dB',b,Y(0)-9,S.mut,10,'right');txt(c,'−24 dB',b,Y(-24)+10,S.mut,10,'right');
+c.fillStyle='rgba(255,90,54,.25)';c.beginPath();c.moveTo(a,gb);for(let k=0;k<=960;k+=4)c.lineTo(X(k/120),Y(cur[k]));c.lineTo(b,gb);c.fill();
+c.strokeStyle=S.acc;c.lineWidth=2;c.beginPath();for(let k=0;k<=960;k+=4)k?c.lineTo(X(k/120),Y(cur[k])):c.moveTo(X(k/120),Y(cur[k]));c.stroke();
+ln(c,X(tt),H*.1,X(tt),gb,S.ink,1.5);txt(c,`Music now ${cur[i].toFixed(1)} dB`,b,H*.94,S.ink,Math.max(11,W/54),'right',700);
+if(p.snd&&d.playing&&AC&&AC.state==='running'){if(!d.au){const A=AC,mg=A.createGain(),vg=A.createGain();mg.gain.value=0;vg.gain.value=0;mg.connect(A.destination);vg.connect(A.destination);[220,277.18,329.63].forEach(f=>{const o=A.createOscillator();o.frequency.value=f;o.connect(mg);o.start()});const o=A.createOscillator(),bp=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=140;bp.type='bandpass';bp.frequency.value=900;bp.Q.value=2;o.connect(bp).connect(vg);o.start();d.au={mg,vg}}
+d.au.mg.gain.setTargetAtTime(.07*10**(cur[i]/20),AC.currentTime,.01);d.au.vg.gain.setTargetAtTime(inV(tt)?.05*(.6+.4*Math.sin(tt*28)):0,AC.currentTime,.01)}else d.stop()}},
+
+/* 3. Stagger */
+{id:'stagger',sec:'s3',title:'Stagger and cascade',terms:['Stagger','Cascade'],
+desc:'Each element starts the same entrance a little later than the one before (stagger). When a list flows down from the top in order, it is called a cascade. Set the offset to 0 and everything moves at once.',
+ctl:[R('n','Number of elements',3,48,1,20,''),R('dl','Offset',0,300,5,60,' ms'),R('dur','Duration per element',.15,1.5,.05,.5,'s'),SEL('lay','Layout',[['grid','Grid'],['list','List'],['ring','Ring'],['row','Single row']],'grid'),SEL('ord','Order',[['seq','In order'],['center','Spread from center'],['diag','Diagonal'],['rand','Random']],'seq'),SEL('fx','Entrance',[['up','Rise from below'],['scale','Grow in'],['rot','Spin in'],['drop','Drop from above']],'up'),SEL('ez','Easing',[['out','Ease out'],['back','Overshoot'],['lin','Linear']],'out')],
+dur:p=>{const n=p.n;return(p.ord==='diag'&&p.lay==='grid'?Math.ceil(Math.sqrt(n*1.78))*2:n)*p.dl/1000+p.dur+.6},
+draw(c,W,H,t,p){const n=p.n,lay=p.lay,e=EZ[p.ez],pos=[];
+if(lay==='grid'){const cols=Math.ceil(Math.sqrt(n*W/H)),rows=Math.ceil(n/cols),cw=W*.9/cols,ch=H*.86/rows;for(let i=0;i<n;i++)pos.push({x:W*.05+(i%cols+.5)*cw,y:H*.07+(Math.floor(i/cols)+.5)*ch,w:cw*.82,h:ch*.82,col:i%cols,row:Math.floor(i/cols),cols,rows})}
+else if(lay==='list'){const ch=H*.86/n;for(let i=0;i<n;i++){const w=W*.6*(.55+rnd(i)*.45);pos.push({x:W*.05+w/2,y:H*.07+(i+.5)*ch,w,h:ch*.62,col:0,row:i,cols:1,rows:n})}}
+else if(lay==='ring'){const R0=H*.36,s=Math.min(H*.16,2*Math.PI*R0/n*.8);for(let i=0;i<n;i++){const a=i/n*Math.PI*2-Math.PI/2;pos.push({x:W/2+Math.cos(a)*R0,y:H/2+Math.sin(a)*R0,w:s,h:s,col:i,row:0,cols:n,rows:1})}}
+else{const gap=W*.9/n,s=Math.min(H*.3,gap*.8);for(let i=0;i<n;i++)pos.push({x:W*.05+gap*(i+.5),y:H/2,w:s,h:s,col:i,row:0,cols:n,rows:1})}
+const rk=Array.from({length:n},(_,i)=>i).sort((a,b)=>rnd(a+.5)-rnd(b+.5)),rank=[];rk.forEach((v,i)=>rank[v]=i);
+pos.forEach((P,i)=>{let key=i;if(p.ord==='center')key=lay==='ring'?Math.min(i,n-i):Math.round(Math.hypot(P.col-(P.cols-1)/2,P.row-(P.rows-1)/2)*1.4);else if(p.ord==='diag')key=P.col+P.row;else if(p.ord==='rand')key=rank[i];
+const q0=cl((t-key*p.dl/1000)/p.dur),q=e(q0);if(q0<=0)return;c.save();c.globalAlpha=cl(q0*1.8);c.translate(P.x,P.y);
+if(p.fx==='up')c.translate(0,(1-q)*Math.max(P.h,H*.08)*1.1);else if(p.fx==='scale')c.scale(Math.max(0,q),Math.max(0,q));else if(p.fx==='rot'){c.rotate((1-q)*Math.PI*.8);const s=lerp(.3,1,q);c.scale(s,s)}else c.translate(0,-(1-q)*H*.55);
+rr(c,-P.w/2,-P.h/2,P.w,P.h,Math.min(10,P.h*.25),PAL[i%4]);c.restore()})}},
+
+/* 4. Camera */
+{id:'ken',sec:'s4',title:'Ken Burns',terms:['Ken Burns'],
+desc:'Applies a slow zoom and pan to a still photo so it feels alive. The small map at bottom right shows the area currently visible (white rectangle).',
+ctl:[R('z0','Start scale',1,2.5,.05,1.05,'×'),R('z1','End scale',1,2.5,.05,1.6,'×'),SEL('dir','Direction',[['lr','Left → right'],['rl','Right → left'],['tb','Top → bottom'],['sun','Toward the sun'],['house','Toward the house'],['cen','Center fixed']],'house'),R('dur','Duration',3,15,.5,7,'s'),SEL('ez','Speed',[['io','Ease in-out'],['lin','Constant speed'],['in','Ease in (accelerate)'],['out','Ease out (decelerate)'],['soft','Soft start · long ease-out'],['expo','Exponential ease-out']],'io')],
+dur:p=>p.dur,hold:.8,
+draw(c,W,H,t,p){const IW=1600,IH=900,img=off(IW,IH,sceneDay,'day'),u=EZ[p.ez](cl(t/p.dur)),z=lerp(p.z0,p.z1,u),vw=IW/z,vh=IH/z;
+const P={lr:[[.3,.5],[.7,.5]],rl:[[.7,.5],[.3,.5]],tb:[[.5,.3],[.5,.7]],sun:[[.5,.5],[.75,.28]],house:[[.5,.5],[.25,.66]],cen:[[.5,.5],[.5,.5]]}[p.dir];
+const cx=cl(lerp(P[0][0],P[1][0],u)*IW,vw/2,IW-vw/2),cy=cl(lerp(P[0][1],P[1][1],u)*IH,vh/2,IH-vh/2);
+c.drawImage(img,cx-vw/2,cy-vh/2,vw,vh,0,0,W,H);
+const mw=W*.22,mh=mw*9/16,mx=W-mw-10,my=H-mh-10;c.fillStyle='#14151a';c.fillRect(mx-3,my-3,mw+6,mh+6);c.drawImage(img,mx,my,mw,mh);c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(mx+(cx-vw/2)/IW*mw,my+(cy-vh/2)/IH*mh,vw/IW*mw,vh/IH*mh);
+txt(c,`Scale ${z.toFixed(2)}×`,12,18,'#14151a',13,'left',700)}},
+
+{id:'para',sec:'s4',title:'Parallax',terms:['Parallax'],
+desc:'Near layers move fast and far layers slowly, creating depth. Lower the depth difference to 0 and every layer moves at the same speed, so the picture looks flat.',
+ctl:[R('n','Number of layers',2,5,1,4,''),R('dep','Depth difference',0,1,.05,.8),R('sp','Movement speed',10,240,5,80,' px/s'),CHK('lab','Show layer speeds',true)],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f6c9a0');g.addColorStop(1,'#f7e6cf');c.fillStyle=g;c.fillRect(0,0,W,H);dot(c,W*.7,H*.3,H*.1,'#fff4dc');
+const C=['#c7b3c9','#9a85a8','#6b5a82','#3f3657','#1d1a2c'],n=p.n;
+for(let i=0;i<n;i++){const f=n>1?i/(n-1):1,sp=p.sp*(1-p.dep*(1-(i+1)/n)),o=t*sp,yb=lerp(H*.5,H*.86,f),A=lerp(H*.1,H*.05,f),fq=lerp(.006,.014,f)*640/W,col=C[Math.round(f*4)];
+const pts=[[0,H]];for(let x=0;x<=W+8;x+=8){const X=x+o;pts.push([x,yb-A*(1+Math.sin(X*fq+i*2)+.4*Math.sin(X*fq*2.7+i))])}pts.push([W,H]);poly(c,pts,col);
+if(i===n-1){const sp2=W*.22;for(let k=-1;k<W/sp2+2;k++){const tx=k*sp2-(o%sp2)+sp2*.3*rnd(Math.floor((o)/sp2)+k);const ty=yb-A*.6;poly(c,[[tx-H*.04,ty+H*.02],[tx,ty-H*.16],[tx+H*.04,ty+H*.02]],'#0f0d18')}}
+if(p.lab)txt(c,`×${(sp/p.sp).toFixed(2)}`,W-10,yb-A*2.2,i>=n-2?'#f2efe8':'#3f3657',12,'right',700)}}},
+
+{id:'dolly',sec:'s4',title:'Dolly zoom',terms:['Dolly zoom','Dolly vs zoom','Reverse zoom'],
+desc:'The camera moves back while the lens zooms in (or the reverse). The person stays the same size while the columns behind rush closer or fall away, creating an uneasy, dizzying tension. Use Compare to see zoom only or dolly only.',
+ctl:[R('amt','Effect strength',.2,1,.05,.7),R('dur','One-way duration',1.5,8,.5,3.5,'s'),SEL('dir','Direction',[['back','Move back + zoom in (background approaches)'],['fwd','Move in + zoom out (background recedes)']],'back'),SEL('mode','Compare',[['dolly','Dolly zoom'],['zoom','Zoom only'],['dollyonly','Dolly (move) only']],'dolly')],
+dur:p=>2*p.dur+1.2,hold:0,
+draw(c,W,H,t,p){const T=p.dur,ph=t<T?EZ.io(t/T):t<T+.6?1:t<2*T+.6?1-EZ.io((t-T-.6)/T):0;
+const dA=3,dB=3+p.amt*12,ds=p.dir==='back'?dA:dB,de=p.dir==='back'?dB:dA,d=lerp(ds,de,ph),K=H*.42/1.8;let cd,f;
+if(p.mode==='dolly'){cd=d;f=K*d}else if(p.mode==='zoom'){cd=ds;f=K*d}else{cd=d;f=K*ds}
+const cx=W/2,hy=H*.5,ch=1.6,P=(X,Y,Z)=>{const z=Z+cd;return[cx+f*X/z,hy+f*Y/z]};
+const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#2b1d3d');g.addColorStop(1,'#c96b4a');c.fillStyle=g;c.fillRect(0,0,W,hy);c.fillStyle='#3a2a2a';c.fillRect(0,hy,W,H-hy);
+for(let X=-6;X<=6;X+=2){const a=P(X,ch,Math.max(-cd+.4,-1)),b=P(X,ch,80);ln(c,a[0],a[1],b[0],b[1],'rgba(255,220,190,.18)',1)}
+for(let Z=0;Z<=80;Z+=4){const a=P(-8,ch,Z),b=P(8,ch,Z);ln(c,a[0],a[1],b[0],b[1],'rgba(255,220,190,.12)',1)}
+for(let Z=78;Z>=2;Z-=4)for(const X of[-3.2,3.2]){const a=P(X-.3,ch-6,Z),b=P(X+.3,ch,Z),fog=cl(Z/90);c.fillStyle=`rgb(${lerp(245,150,fog)|0},${lerp(196,110,fog)|0},${lerp(83,100,fog)|0})`;c.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}
+const s1=P(-.3,ch-1.45,0),s2=P(.3,ch,0),hd=P(0,ch-1.65,0);rr(c,s1[0],s1[1],s2[0]-s1[0],s2[1]-s1[1],(s2[0]-s1[0])*.3,S.sup);dot(c,hd[0],hd[1],f*.17/cd,S.sup);
+const fov=2*Math.atan(W/2/f)*180/Math.PI;txt(c,`Camera distance ${cd.toFixed(1)} m · field of view ${fov.toFixed(0)}°`,12,H-16,S.ink,Math.max(11,W/54),'left',600)}},
+
+/* 5. Editing */
+{id:'cut',sec:'s5',title:'Hard cut and other transitions',terms:['Hard cut','Cross dissolve','Dip to black · white','Wipe'],
+desc:'A hard cut switches to the next scene in a single frame with no effect. Compare it with a cross dissolve, fade or wipe to feel how decisive a hard cut is.',
+ctl:[R('hold','Scene duration',.3,3,.1,1.2,'s'),SEL('tr','Transition',[['cut','Hard cut'],['dis','Cross dissolve'],['fade','Dip to black (fade)'],['white','Dip to white'],['wipe','Wipe']],'cut'),R('td','Transition duration',.1,1.5,.05,.5,'s')],
+dur:p=>3*p.hold,hold:0,
+draw(c,W,H,t,p){const tt=t%(3*p.hold),i=Math.min(2,Math.floor(tt/p.hold)),lt=tt-i*p.hold,nx=(i+1)%3,td=Math.min(p.td,p.hold*.9),k=p.tr==='cut'?0:cl((lt-(p.hold-td))/td);
+SC[i](c,W,H);if(k>0){if(p.tr==='dis'){c.globalAlpha=k;SC[nx](c,W,H);c.globalAlpha=1}else if(p.tr==='fade'||p.tr==='white'){if(k>.5)SC[nx](c,W,H);c.fillStyle=`rgba(${p.tr==='white'?'255,255,255':'0,0,0'},${1-Math.abs(1-2*k)})`;c.fillRect(0,0,W,H)}else{c.save();c.beginPath();c.rect(0,0,W*EZ.io(k),H);c.clip();SC[nx](c,W,H);c.restore()}}
+const bw=W*.3;for(let j=0;j<3;j++)rr(c,W*.05+j*bw,H-14,bw-3,6,3,j===i?'#f2efe8':'rgba(242,239,232,.3)');dot(c,W*.05+(tt/p.hold)*bw,H-11,5,'#f2efe8')}},
+
+{id:'match',sec:'s5',title:'Match cut',terms:['Match cut'],
+desc:'A ball thrown in daylight becomes the moon in the night sky after the cut. Matching shape, position and size across the cut keeps it seamless and links the meaning. Turn matching off and the same cut reads as an ordinary scene change.',
+ctl:[CHK('match','Match shape · position · size',true),R('at','Cut point',1,3,.1,1.6,'s'),SEL('tr','Join',[['cut','Cut'],['dis','Short dissolve'],['white','White flash'],['black','Dip to black']],'cut')],
+dur:p=>p.at+2.4,hold:.3,
+draw(c,W,H,t,p){const at=p.at,P=[W*.64,H*.3],r=H*.085;
+const A=()=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8fd0ec');g.addColorStop(1,'#e8f4f8');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#7cb66b';c.fillRect(0,H*.82,W,H*.18);
+const u=cl(t/at),x=lerp(W*.16,P[0],u),y=lerp(H*.78,P[1],EZ.out(u));c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x,H*.84,r*(1-u*.6),r*.2,0,0,7);c.fill();dot(c,x,y,r,'#ff8a3d')};
+const B=()=>{c.drawImage(off(Math.round(W),Math.round(H),(o,w,h)=>{const g=o.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1030');g.addColorStop(1,'#2b3060');o.fillStyle=g;o.fillRect(0,0,w,h);for(let i=0;i<120;i++)dot(o,rnd(i)*w,rnd(i+.4)*h*.75,rnd(i+.8)*1.5+.3,'rgba(255,250,230,.8)');const p2=[[0,h]];for(let i=0;i<=40;i++)p2.push([i/40*w,h*.8-Math.sin(i/40*7)*h*.04]);p2.push([w,h]);poly(o,p2,'#0f1430')},'mB'),0,0,W,H);
+const q=t-at,mp=p.match?P:[W*.22,H*.6],mr=p.match?r:r*.55;dot(c,mp[0]+q*W*.008,mp[1]-q*H*.006,mr*1.9,'rgba(244,236,208,.12)');dot(c,mp[0]+q*W*.008,mp[1]-q*H*.006,mr,'#f4ecd0')};
+if(p.tr==='dis'){const k=cl((t-at+.2)/.4);if(k<=0)A();else if(k>=1)B();else{A();c.globalAlpha=k;B();c.globalAlpha=1}}else(t<at?A:B)();if(p.tr==='white'||p.tr==='black'){const fl=cl(1-Math.abs(t-at)/.22);if(fl>0){c.fillStyle=p.tr==='white'?`rgba(255,255,255,${fl})`:`rgba(0,0,0,${fl})`;c.fillRect(0,0,W,H)}}
+const L=W*.05,Rr=W*.95,tot=at+2.4;ln(c,L,H-12,Rr,H-12,'rgba(242,239,232,.35)',3);ln(c,lerp(L,Rr,at/tot),H-22,lerp(L,Rr,at/tot),H-4,S.acc,2);dot(c,lerp(L,Rr,cl(t/tot)),H-12,5,'#f2efe8')}},
+
+{id:'vig',sec:'s5',title:'Vignetting and iris',terms:['Vignetting','Iris in/out','Shape mask'],
+desc:'Darkens the edges of the frame to pull the eye to the center. Turn on the iris to open and close each scene with a shrinking circle, like a silent film.',
+ctl:[R('s','Strength',0,1,.05,.65),R('rad','Radius',.2,1.2,.05,.75),R('soft','Softness',.05,1,.05,.55),SEL('shape','Shape',[['ell','Frame-ratio ellipse'],['cir','Circle'],['wide','Cinema (wide ellipse)'],['tall','Tall ellipse'],['rect','Rounded rectangle']],'ell'),CHK('iris','Iris in/out animation',false)],
+dur:p=>p.iris?4:1,hold:0,
+draw(c,W,H,t,p){c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);const cx=W/2,cy=H/2,sh=p.shape,ax={ell:W/H,cir:1,wide:W/H*1.45,tall:.72,rect:1}[sh],R0=Math.hypot(W/2/ax,H/2);
+if(sh==='rect'){const iw=W*Math.min(1,p.rad)*.92,ih=H*Math.min(1,p.rad)*.92,b=p.soft*Math.min(W,H)*.18;c.save();if(HASF)c.filter=`blur(${b.toFixed(1)}px)`;c.fillStyle=`rgba(0,0,0,${p.s})`;c.beginPath();c.rect(-W,-H,W*3,H*3);if(c.roundRect)c.roundRect(cx-iw/2,cy-ih/2,iw,ih,Math.min(iw,ih)*.12);else c.rect(cx-iw/2,cy-ih/2,iw,ih);c.fill('evenodd');c.restore()}
+else{c.save();c.translate(cx,cy);c.scale(ax,1);const R1=R0*p.rad,g=c.createRadialGradient(0,0,R1*(1-p.soft),0,0,R1);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${p.s})`);c.fillStyle=g;c.fillRect(-W*3,-H*3,W*6,H*6);c.restore()}
+if(p.iris){const q=t/4,f=q<.3?1:q<.5?1-EZ.io((q-.3)/.2):q<.6?0:q<.85?EZ.io((q-.6)/.25):1;c.save();c.fillStyle='#000';c.beginPath();c.rect(0,0,W,H);if(sh==='rect'){const iw=Math.max(.2,W*f*1.02),ih=Math.max(.2,H*f*1.02);if(c.roundRect)c.roundRect(cx-iw/2,cy-ih/2,iw,ih,Math.min(iw,ih)*.12);else c.rect(cx-iw/2,cy-ih/2,iw,ih)}else c.ellipse(cx,cy,Math.max(.1,f*R0*1.02*ax),Math.max(.1,f*R0*1.02),0,0,Math.PI*2);c.fill('evenodd');c.restore()}}},
+
+/* 6. Text */
+{id:'type',sec:'s6',title:'Typewriter',terms:['Typewriter'],
+desc:'Letters appear one at a time as if typed. Try your own sentence, and raise rhythm irregularity to make it feel typed by a person.',
+ctl:[TX('txt','Sentence','Motion graphics is designing time. Speed, rhythm, even pauses.'),R('cps','Typing speed',2,40,1,12,' chars/s'),R('jit','Rhythm irregularity',0,1,.05,.35),CHK('pun','Pause at punctuation',true),SEL('cur','Cursor style',[['bar','Bar'],['under','Underline'],['block','Block'],['none','None']],'bar'),CHK('bl','Blink cursor when idle',true)],
+dur:p=>tyT(p).end+2,hold:0,
+draw(c,W,H,t,p){const {ch,T}=tyT(p),fs=cl(W/19,14,40),lh=fs*1.5,x0=W*.07,mw=W*.86;c.font=`600 ${fs}px ${FONT}`;c.textBaseline='middle';c.textAlign='left';
+const pos=[];let x=x0,row=0;for(const k of ch){const w=c.measureText(k).width;if(x+w>x0+mw&&k!==' '){x=x0;row++}pos.push([x,row,w]);x+=w}const endPos=[x,row];
+const y0=(H-(row+1)*lh)/2+lh/2;let n=0;while(n<ch.length&&T[n]<=t)n++;
+c.fillStyle='#f2efe8';for(let i=0;i<n;i++)c.fillText(ch[i],pos[i][0],y0+pos[i][1]*lh);
+const cp=n<ch.length?pos[n]:endPos,idle=t-(n?T[n-1]:0)>.5,on=!p.bl||!idle||Math.floor(t*2.2)%2===0,cxp=cp[0],cyp=y0+cp[1]*lh,cw=n<ch.length?pos[n][2]||fs*.5:fs*.5;
+if(on&&p.cur!=='none'){c.fillStyle=S.acc;if(p.cur==='bar')c.fillRect(cxp+1,cyp-fs*.55,3,fs*1.1);else if(p.cur==='under')c.fillRect(cxp,cyp+fs*.5,cw,3);else{c.globalAlpha=.75;c.fillRect(cxp,cyp-fs*.55,cw,fs*1.1);c.globalAlpha=1}}
+txt(c,`${n} / ${ch.length} Text`,W-12,H-14,S.mut,11,'right')}},
+
+/* 7. Technical */
+{id:'drop',sec:'s7',title:'Frame drops',terms:['Frame drops','Frame rate'],
+desc:'The top ball is the reference, drawn every screen refresh; the bottom ball is drawn at the chosen frame rate and misses some frames. On a dropped frame (red cell in the strip) the previous image shows again, so motion stutters.',
+ctl:[SEL('fps','Frame rate',[['60','60 fps'],['30','30 fps'],['24','24 fps'],['15','15 fps'],['12','12 fps'],['8','8 fps']],'24'),R('dp','Frame drop probability',0,.5,.01,.12),R('sp','Back-and-forth speed',.2,2,.05,.6,' cycles/s')],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const fps=+p.fps,X=tt=>W*.5+W*.36*Math.sin(2*Math.PI*p.sp*tt),y1=H*.22,y2=H*.52,dr=k=>k>0&&rnd(k*1.37+fps)<p.dp;
+txt(c,'Reference (every refresh)',W*.03,y1-H*.1,S.mut,12);txt(c,`${fps} fps + drops`,W*.03,y2-H*.1,S.mut,12);ln(c,W*.1,y1,W*.9,y1,S.dim,2);ln(c,W*.1,y2,W*.9,y2,S.dim,2);
+dot(c,X(t),y1,Math.min(14,H*.045),S.sup);const k=Math.floor(t*fps);let kk=k,g=0;while(dr(kk)&&g<20){kk--;g++}dot(c,X(kk/fps),y2,Math.min(14,H*.045),S.acc);
+const sx=W*.06,ex=W*.94,yy=H*.78,n=Math.ceil(1.5*fps),w=(ex-sx)/n;for(let j=0;j<n;j++){const fk=k-n+1+j;if(fk<0)continue;c.fillStyle=dr(fk)?S.acc:j===n-1?'#f2efe8':'#4a4d5a';c.fillRect(sx+j*w,yy,Math.max(1,w-1.5),H*.06)}
+txt(c,'Frames in the last 1.5 s',sx,yy-12,S.mut,11);txt(c,`Frames actually shown ≈ ${(fps*(1-p.dp)).toFixed(0)} fps`,ex,H*.93,S.ink,Math.max(11,W/54),'right',700)}},
+
+{id:'blur',sec:'s7',title:'Motion blur',terms:['Motion blur','Shutter angle'],
+desc:'While the shutter is open for a brief moment, a smear remains as long as the distance the object traveled. Film default is a 180° shutter; at 0° there is no blur and 24 fps looks choppy. Faster sections produce longer blur.',
+ctl:[R('sh','Shutter angle',0,360,15,180,'°'),R('smp','Samples (quality)',1,32,1,14),R('sp','Speed',.2,3,.05,1.2),SEL('obj','Object',[['ball','Ball'],['wheel','Wheel'],['text','Text'],['card','Card']],'ball'),CHK('cmp','Compare above/below with no blur',true)],
+dur:p=>4/p.sp,hold:0,
+draw(c,W,H,t,p){const fps=24,tq=Math.floor(t*fps)/fps,ex=(p.sh/360)/fps,pos=tt=>{const q=fr(tt*p.sp*.5),tri=q<.5?q*2:2-q*2;return W*.12+W*.76*EZ.io(tri)};
+const lane=(y0,h,n,lab)=>{for(let j=0;j<n;j++){const ts=tq-ex*(n>1?j/(n-1):0)+ex/2;c.globalAlpha=1/(j+1);c.save();c.beginPath();c.rect(0,y0,W,h);c.clip();c.fillStyle=S.bg;c.fillRect(0,y0,W,h);ln(c,0,y0+h*.82,W,y0+h*.82,S.dim,2);
+if(p.obj==='ball')dot(c,pos(ts),y0+h*.5,h*.22,S.acc);else if(p.obj==='text')txt(c,'FAST',pos(ts),y0+h*.5,'#fff',h*.34,'center',800);else if(p.obj==='card')rr(c,pos(ts)-h*.3,y0+h*.22,h*.6,h*.5,10,S.sup);else{const x=W*.5,yc=y0+h*.48,R2=h*.34,a=ts*p.sp*Math.PI*2.4;c.strokeStyle=S.gold;c.lineWidth=Math.max(2,h*.04);c.beginPath();c.arc(x,yc,R2,0,7);c.stroke();for(let s=0;s<6;s++){const b=a+s*Math.PI/3;ln(c,x,yc,x+Math.cos(b)*R2,yc+Math.sin(b)*R2,S.gold,Math.max(2,h*.03))}dot(c,x+Math.cos(a)*R2*.7,yc+Math.sin(a)*R2*.7,h*.06,S.acc)}c.restore()}c.globalAlpha=1;txt(c,lab,12,y0+14,S.ink,12,'left',600)};
+if(p.cmp){lane(0,H/2,1,'No blur (shutter 0°)');lane(H/2,H/2,p.sh>0?p.smp:1,`Motion blur (shutter ${p.sh}°)`);ln(c,0,H/2,W,H/2,'#000',2)}else lane(0,H,p.sh>0?p.smp:1,`Motion blur (shutter ${p.sh}°)`)}},
+
+/* 8. History · principles */
+{id:'mickey',sec:'s8',title:'Mickey Mousing',terms:['Mickey Mousing','Cutting on the beat · on the drop'],
+desc:'Syncs a character’s actions exactly to the musical beat. The lights on top are the beats; white dots in the bottom strip are landings. Turn sync off or add an offset to see them drift apart. Listening to the beat makes the difference even clearer.',
+ctl:[R('bpm','Tempo',60,180,1,110,' BPM'),CHK('sync','Sync action to the beat',true),R('off','Beat offset',-.5,.5,.05,0,' beat'),CHK('snd','Hear the beat',false)],
+dur:()=>3600,hold:0,
+setup(d){d.on('snd',v=>{if(v)ac()})},
+draw(c,W,H,t,p,d){const b=60/p.bpm,ph=t/b,beat=Math.floor(ph);if(p.snd&&d.playing&&beat!==d.lb)blip(beat%4===0?1500:1000);d.lb=beat;
+const per=p.sync?1:1.37,hp=p.sync?ph-p.off:ph/per,q=fr(hp),gy=H*.68,R0=H*.09,x=W*.5;
+for(let i=0;i<4;i++){const on=i===beat%4,fl=on?1-fr(ph):0;dot(c,W*.5+(i-1.5)*W*.07,H*.1,Math.min(10,H*.03)+fl*4,on?`rgba(245,196,67,${.4+.6*fl})`:S.dim)}
+const land=Math.min(q,1-q),sq=land<.08?1-.35*(1-land/.08):1+.15*Math.sin(q*Math.PI),y=gy-4*q*(1-q)*H*.28;
+ln(c,W*.2,gy,W*.8,gy,S.dim,2);c.fillStyle=S.acc;c.beginPath();c.ellipse(x,y-R0*sq,R0/sq,R0*sq,0,0,7);c.fill();dot(c,x-R0*.3,y-R0*sq*1.2,R0*.12,'#14151a');dot(c,x+R0*.3,y-R0*sq*1.2,R0*.12,'#14151a');
+const ty=H*.86,sx=W*.12;ln(c,0,ty,W,ty,S.dim,1);for(let k=beat-6;k<=beat+6;k++){const bx=W*.5+(k-ph)*sx;ln(c,bx,ty-8,bx,ty+8,k%4===0?S.gold:S.mut,k%4===0?2:1)}
+for(let m=Math.floor((ph-6)/per)-1;m<=Math.ceil((ph+6)/per)+1;m++){const bpos=p.sync?m+p.off:m*per,bx=W*.5+(bpos-ph)*sx;if(bx>-10&&bx<W+10)dot(c,bx,ty,4,'#f2efe8')}
+ln(c,W*.5,ty-14,W*.5,ty+14,S.acc,2);txt(c,p.sync&&Math.abs(p.off)<.03?'Landing = beat (Mickey Mousing)':'Landings drift off the beat',W*.03,H*.94,S.ink,Math.max(11,W/54),'left',600)}},
+
+{id:'princ',sec:'s8',title:'Some of the 12 principles of animation',terms:['Squash and stretch','Anticipation','Arc','Slow in · slow out','Follow-through'],
+desc:'A single jump contains five principles. Turn them off one at a time to see what starts to feel wrong. The highlighted items in the list below are the principles visible in this demo.',
+extra:'<ol><li class="on">Squash and stretch</li><li class="on">Anticipation</li><li>Staging</li><li>Straight ahead · pose to pose</li><li class="on">Follow-through · overlapping action</li><li class="on">Slow in · slow out</li><li class="on">Arc</li><li>Secondary action</li><li>Timing</li><li>Exaggeration</li><li>Solid drawing</li><li>Appeal</li></ol>',
+ctl:[R('sq','Squash and stretch amount',0,.6,.05,.3),CHK('ant','Anticipation (crouch before the jump)',true),CHK('arc','Arc (parabolic path)',true),CHK('sio','Slow in · slow out',true),CHK('ft','Follow-through (antenna wobble)',true)],
+dur:()=>2.6,hold:.2,
+draw(c,W,H,t,p){const A=p.ant?.5:.08,J=.8,L=.35,x0=W*.2,x1=W*.8,g=H*.8,jh=H*.45,R0=H*.09;
+const st=tt=>{if(tt<A){const k=tt/A;return{x:x0,y:g,sy:p.ant?1-(.5*p.sq+.12)*EZ.out(cl(k/.8)):1}}if(tt<A+J){const k=(tt-A)/J,hx=p.sio?EZ.io(k):k;return{x:lerp(x0,x1,hx),y:p.arc?g-jh*4*k*(1-k):g-jh*(k<.5?k*2:2-2*k),sy:1+p.sq*.7*Math.abs(1-2*k)*(p.arc?1:.6)}}if(tt<A+J+L){const k=(tt-A-J)/L;return{x:x1,y:g,sy:1-p.sq*.8*Math.sin(Math.PI*k)}}return{x:x1,y:g,sy:1}};
+c.setLineDash([3,6]);c.strokeStyle='rgba(242,239,232,.25)';c.lineWidth=1.5;c.beginPath();for(let i=0;i<=40;i++){const s=st(A+J*i/40);i?c.lineTo(s.x,s.y-R0):c.moveTo(s.x,s.y-R0)}c.stroke();c.setLineDash([]);ln(c,0,g,W,g,S.dim,2);
+const s=st(t),s0=st(Math.max(0,t-.03)),vx=(s.x-s0.x)/.03/W,vy=(s.y-s0.y)/.03/H,sy=Math.max(.3,s.sy),sx=1/Math.sqrt(sy);
+let th=0;if(p.ft){th=cl(-vx*1.4,-1,1)+cl(vy*.6,-.8,.8);const tl=A+J;if(t>tl)th+=.6*Math.exp(-4*(t-tl))*Math.sin(18*(t-tl))}
+const top=s.y-2*R0*sy,ax=s.x,ay=top+R0*.15,len=R0*1.1,tx=ax+Math.sin(th)*len,tyy=ay-Math.cos(th)*len;
+ln(c,ax,ay,tx,tyy,S.gold,3);dot(c,tx,tyy,R0*.16,S.gold);
+c.fillStyle=S.sup;c.beginPath();c.ellipse(s.x,s.y-R0*sy,R0*sx,R0*sy,0,0,7);c.fill();dot(c,s.x-R0*.3*sx+R0*.15,s.y-R0*sy*1.25,R0*.13,'#14151a');dot(c,s.x+R0*.3*sx+R0*.15,s.y-R0*sy*1.25,R0*.13,'#14151a')}},
+
+{id:'stop',sec:'s8',title:'Stop motion',terms:['Stop motion','Ones · twos'],
+desc:'Looks as if a real object were nudged and photographed one frame at a time. Fewer frames make it step; more jitter and boiling reveal the touch of a hand.',
+ctl:[SEL('fps','Frames per second',[['24','24 (on ones)'],['12','12 (on twos)'],['8','8'],['6','6']],'12'),R('jit','Jitter per frame',0,1,.05,.35),CHK('boil','Outline boil',true),CHK('cmp','Compare with smooth version',true)],
+dur:()=>6,hold:0,
+draw(c,W,H,t,p){const fps=+p.fps,fn=Math.floor(t*fps),tq=fn/fps;
+const lane=(y0,h,stop,lab)=>{c.fillStyle='#3a2a22';c.fillRect(0,y0,W,h);c.strokeStyle='rgba(255,220,180,.08)';c.lineWidth=1;for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,y0+h*(i+.5)/6);c.lineTo(W,y0+h*(i+.5)/6+4);c.stroke()}
+const tt=stop?tq:t,u=fr(tt/6),R0=h*.2;let x=lerp(W*.08,W*.92,u),y=y0+h*.62-Math.abs(Math.sin(u*Math.PI*8))*h*.12,r=R0;
+if(stop){x+=(rnd(fn*3.1)-.5)*p.jit*W*.014;y+=(rnd(fn*5.3)-.5)*p.jit*h*.05;r*=1+(rnd(fn*7.7)-.5)*p.jit*.12}
+c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y0+h*.84,r,r*.2,0,0,7);c.fill();blob(c,x,y,r,u*Math.PI*16,stop?fn:0,stop&&p.boil?.06+p.jit*.1:0);txt(c,lab,12,y0+14,'#f2efe8',12,'left',600)};
+if(p.cmp){lane(0,H/2,false,'Smooth motion');lane(H/2,H/2,true,`Stop motion ${fps}fps`);ln(c,0,H/2,W,H/2,'#000',2)}else lane(0,H,true,`Stop motion ${fps}fps`)}}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('nav').innerHTML=SEC.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('');
+
+/* ---------- Code export ---------- */
+const f2=(v,d=2)=>String(+(+v).toFixed(d));
+const POW={2:{g:'power1',in:'.55, .085, .68, .53',out:'.25, .46, .45, .94',io:'.455, .03, .515, .955'},3:{g:'power2',in:'.55, .055, .675, .19',out:'.215, .61, .355, 1',io:'.645, .045, .355, 1'},4:{g:'power3',in:'.895, .03, .685, .22',out:'.165, .84, .44, 1',io:'.77, 0, .175, 1'},5:{g:'power4',in:'.755, .05, .855, .06',out:'.23, 1, .32, 1',io:'.86, 0, .07, 1'}};
+const KBP={lr:[[.3,.5],[.7,.5]],rl:[[.7,.5],[.3,.5]],tb:[[.5,.3],[.5,.7]],sun:[[.5,.5],[.75,.28]],house:[[.5,.5],[.25,.66]],cen:[[.5,.5],[.5,.5]]};
+const CODE={
+ease4:p=>{const k=Math.min(5,Math.max(2,Math.round(p.k))),P=POW[k],inf=Math.min(100,Math.round(33+(p.k-2)*22)),K=f2(p.k,1),D=f2(p.dur);return{
+web:`/* Duration ${D}s · strength ${K} (nearest standard curve: ${P.g}) */
+.ball { transition: transform ${D}s; }
+.linear      { transition-timing-function: linear; }
+.ease-in     { transition-timing-function: cubic-bezier(${P.in}); }
+.ease-out    { transition-timing-function: cubic-bezier(${P.out}); }
+.ease-in-out { transition-timing-function: cubic-bezier(${P.io}); }
+.ball.go { transform: translateX(400px); }
+
+// GSAP
+gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.in" });     // ease in
+gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.out" });    // ease out
+gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.inOut" });  // ease in-out
+
+// Easing functions that use strength ${K} directly
+const easeIn    = t => t ** ${K};
+const easeOut   = t => 1 - (1 - t) ** ${K};
+const easeInOut = t => t < 0.5 ? (2 * t) ** ${K} / 2 : 1 - (2 - 2 * t) ** ${K} / 2;`,
+ae:`[After Effects] Two position keyframes: 0 s, ${D}s
+Linear: leave keyframes as they are (linear)
+Ease in (slow start): first keyframe → Easy Ease Out (Ctrl/Cmd+Shift+F9)
+Ease out (slow arrival): last keyframe → Easy Ease In (Shift+F9)
+Ease in-out: both keyframes → Easy Ease (F9)
+
+Strength ${K}: right-click a keyframe → Keyframe Velocity
+  Speed: 0    Influence: ${inf}%   (default Easy Ease is 33%; higher is stronger · approximate)
+
+※ In AE, 'Ease In' means slowing down when arriving at a keyframe, the opposite of the CSS name.
+[Premiere Pro] In Effect Controls, right-click a keyframe → Temporal Interpolation → Ease In / Ease Out`}},
+
+bez:p=>{const{x1,y1,x2,y2,dur}=p,B=`${f2(x1)}, ${f2(y1)}, ${f2(x2)}, ${f2(y2)}`,v=400/dur,o=x1>0?f2(y1/x1*v,0):'∞',i=x2<1?f2((1-y2)/(1-x2)*v,0):'∞';return{
+web:`.box { transition: transform ${f2(dur)}s cubic-bezier(${B}); }
+.box.go { transform: translateX(400px); }
+
+/* As a CSS animation */
+.box { animation: move ${f2(dur)}s cubic-bezier(${B}) both; }
+@keyframes move { to { transform: translateX(400px); } }
+
+// Without a library (Web Animations API)
+el.animate([{ transform: "translateX(0)" }, { transform: "translateX(400px)" }],
+  { duration: ${Math.round(dur*1000)}, easing: "cubic-bezier(${B})", fill: "forwards" });
+
+// GSAP (CustomEase plugin)
+CustomEase.create("myEase", "${B}");
+gsap.to(".box", { x: 400, duration: ${f2(dur)}, ease: "myEase" });`,
+ae:`[After Effects] Moving 400 px over ${f2(dur)}s
+Position keyframes 0 s → ${f2(dur)}s (exact if you use Separate Dimensions and only X)
+First keyframe → Keyframe Velocity → Outgoing
+  Speed: ${o} px/s    Influence: ${f2(Math.max(.1,x1*100),1)}%
+Last keyframe → Keyframe Velocity → Incoming
+  Speed: ${i} px/s    Influence: ${f2(Math.max(.1,(1-x2)*100),1)}%
+
+※ For a different distance, Speed = (distance ÷ duration) × ratio
+   Ratio: start ${x1>0?f2(y1/x1):'∞'} · end ${x2<1?f2((1-y2)/(1-x2)):'∞'}
+※ In easing plugins such as Flow, paste cubic-bezier(${B}) as is.`}},
+
+ramp:p=>{const R2=rampTab(p),tot=R2.T*p.base,pts=[];for(let i=0;i<=10;i++){const tt=i/10*R2.T;let x=1;if(i<10){let a=0,b=R2.N;while(b-a>1){const m=(a+b)>>1;if(R2.A[m]<=tt)a=m;else b=m}x=(a+(tt-R2.A[a])/(R2.A[a+1]-R2.A[a]))/R2.N}pts.push([i*10,x])}return{
+web:`/* A ${f2(p.base)}s move → after the speed ramp ${f2(tot)}s */
+.runner { --dist: 600px; animation: ramp ${f2(tot)}s linear both; }
+@keyframes ramp {
+${pts.map(([q,x])=>`  ${q}% { transform: translateX(calc(var(--dist) * ${f2(x,3)})); }`).join('\n')}
+}
+
+// For video: change playback speed within a range
+const v = document.querySelector("video");
+v.addEventListener("timeupdate", () => {
+  const inRamp = v.currentTime > ${f2((p.pos-p.wid/2)*p.base)} && v.currentTime < ${f2((p.pos+p.wid/2)*p.base)};
+  v.playbackRate = inRamp ? ${f2(p.slow)} : 1;   // the change is abrupt
+});`,
+ae:`[After Effects] Right-click the layer → Time → Enable Time Remapping
+Stretch the layer to ${f2(tot)}s, then add Time Remap keyframes at these times
+(real time → source time)
+${pts.map(([q,x])=>`  ${f2(tot*q/100)}s → ${f2(x*p.base)}s`).join('\n')}
+Select all keyframes → F9 (transition smoothness ${f2(p.soft)})
+
+[Premiere Pro] Clip → Show Clip Keyframes → Time Remapping → Speed
+  ${f2((p.pos-p.wid/2)*p.base)}s: switch to ${f2(p.slow*100,0)}% speed; ${f2((p.pos+p.wid/2)*p.base)}s: back to 100%
+  Pull each speed keyframe apart to create a transition and it becomes smooth.`}},
+
+bounce:p=>({
+web:`// Elasticity ${f2(p.e)} · ${p.n} bounces · first drop ${f2(p.T)}s
+const E = ${f2(p.e)}, N = ${p.n}, T = ${f2(p.T)}, HEIGHT = 300; // px
+function bounceHeight(t) {             // t: seconds since start → height 0–1
+  if (t < T) return 1 - (t / T) ** 2;  // first drop
+  let t0 = T;
+  for (let i = 1; i <= N; i++) {
+    const d = 2 * T * E ** i;          // length of the i-th bounce
+    if (t < t0 + d) { const q = (t - t0) / d; return E ** (2 * i) * 4 * q * (1 - q); }
+    t0 += d;
+  }
+  return 0;
+}
+const start = performance.now();
+requestAnimationFrame(function loop(now) {
+  const t = (now - start) / 1000;
+  ball.style.transform = "translateY(" + (-bounceHeight(t) * HEIGHT) + "px)";
+  requestAnimationFrame(loop);
+});
+
+// Quick version: GSAP built-in bounce (elasticity is fixed)
+gsap.from(".ball", { y: -300, duration: ${f2(bnc(p).end)}, ease: "bounce.out" });${p.sq?`
+// Squash and stretch: scale(1.3, 0.7) at landing → scale(1, 1) after 0.1 s`:''}`,
+ae:`// [After Effects] Expression on Position (the layer’s current position = the floor)
+var E = ${f2(p.e)}, N = ${p.n}, T = ${f2(p.T)}, H = 300; // H: drop height (px)
+var t = time - inPoint, h = 0, t0 = T;
+if (t < T) { h = 1 - Math.pow(t / T, 2); }
+else {
+  for (var i = 1; i <= N; i++) {
+    var d = 2 * T * Math.pow(E, i);
+    if (t < t0 + d) { var q = (t - t0) / d; h = Math.pow(E, 2 * i) * 4 * q * (1 - q); break; }
+    t0 += d;
+  }
+}
+[value[0], value[1] - h * H];
+// Total length: about ${f2(bnc(p).end)}s${p.sq?`
+// Squash and stretch: move the anchor point to the bottom of the ball, and at each landing frame
+// Scale [130, 70] → [100, 100] keyframe 3 frames later`:''}`}),
+
+spring:p=>{const{a,dt}=spr(p),dur=a.length*dt,pts=[];for(let i=0;i<=40;i++)pts.push(f2(a[Math.min(a.length-1,Math.round(i/40*(a.length-1)))],3));const Z=f2(p.z,1),M=f2(p.m,1);return{
+web:`/* Stiffness ${p.k} · damping ${Z} · mass ${M} → about ${f2(dur)}s */
+
+// React (Motion / Framer Motion)
+<motion.div animate={{ x: 400 }}
+  transition={{ type: "spring", stiffness: ${p.k}, damping: ${Z}, mass: ${M} }} />
+
+// iOS (SwiftUI)
+.animation(.interpolatingSpring(mass: ${M}, stiffness: ${p.k}, damping: ${Z}), value: moved)
+
+/* CSS only: linear() easing (modern browsers) */
+.box { transition: transform ${f2(dur)}s linear(${pts.join(', ')}); }
+.box.go { transform: translateX(400px); }`,
+ae:`// [After Effects] Set two keyframes (start, end) on Position and paste this expression
+var k = ${p.k}, c = ${Z}, m = ${M};
+if (numKeys < 2) { value; } else {
+  var a = key(1).value, b = key(2).value, t = time - key(1).time;
+  if (t <= 0) { a; } else {
+    var w = Math.sqrt(k / m), z = c / (2 * Math.sqrt(k * m)), x;
+    if (z < 1) {
+      var wd = w * Math.sqrt(1 - z * z);
+      x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+    } else { x = 1 - Math.exp(-w * t) * (1 + w * t); }
+    add(a, mul(sub(b, a), x));
+  }
+}
+// The second keyframe’s time is ignored; the spring values decide the length (about ${f2(dur)}s).`}},
+
+drift:p=>{const a=p.amt/100,s=f2(1+a,3),A=f2(p.amt,1);const kf=p.mode==='zoom'?`  from { transform: scale(1); }
+  to   { transform: scale(${s}); }`:p.mode==='pan'?`  from { transform: scale(${s}) translateX(${f2(-a*47.5/(1+a))}%); }
+  to   { transform: scale(${s}) translateX(${f2(a*47.5/(1+a))}%); }`:`  0%, 50%, 100% { transform: scale(${s}) translate(0, 0); }
+  25% { transform: scale(${s}) translate(${f2(a*45/(1+a))}%, ${f2(a*30/(1+a))}%); }
+  75% { transform: scale(${s}) translate(${f2(-a*45/(1+a))}%, ${f2(-a*30/(1+a))}%); }`;
+const ae=p.mode==='zoom'?`Expression on Scale:
+var per = ${p.per}, amt = ${A};
+var s = 100 + amt * (1 - Math.cos(2 * Math.PI * time / per)) / 2;
+[s, s];`:p.mode==='pan'?`Scale: ${f2(100+p.amt,1)}% fixed, expression on Position:
+var per = ${p.per};
+var ph = (1 - Math.cos(2 * Math.PI * time / per)) / 2;
+[value[0] + (ph - 0.5) * ${f2(a*.95,4)} * thisComp.width, value[1]];`:`Scale: ${f2(100+p.amt,1)}% fixed, expression on Position:
+var per = ${p.per};
+[value[0] + Math.sin(2 * Math.PI * time / per) * ${f2(a*.45,4)} * thisComp.width,
+ value[1] + Math.sin(4 * Math.PI * time / per) * ${f2(a*.3,4)} * thisComp.height];`;
+return{web:`/* Slow drift: amount ${A}% · cycle ${p.per}s */
+.bg { animation: drift ${p.mode==='float'?p.per:f2(p.per/2,1)}s ease-in-out infinite${p.mode==='float'?'':' alternate'}; }
+@keyframes drift {
+${kf}
+}`,ae:`[After Effects] Background image layer
+${ae}`}},
+
+duck:p=>({
+web:`// Web Audio: when dialogue plays, music goes to ${p.depth} dB; when it ends, back to 0 dB
+const DUCK = Math.pow(10, ${p.depth} / 20);    // = ${f2(10**(p.depth/20),3)} (volume factor)
+const ATTACK = ${f2(p.att)}, RELEASE = ${f2(p.rel)};   // seconds
+function rampTo(ctx, gainNode, target, sec) {
+  const g = gainNode.gain, now = ctx.currentTime;
+  g.cancelScheduledValues(now);
+  g.setValueAtTime(g.value, now);
+  g.linearRampToValueAtTime(target, now + sec);
+}
+voice.addEventListener("play",  () => rampTo(ctx, musicGain, DUCK, ATTACK));
+voice.addEventListener("ended", () => rampTo(ctx, musicGain, 1, RELEASE));`,
+ae:`[Premiere Pro] Music clip → Essential Sound panel → Music → check Ducking
+  Duck against: Dialogue
+  Duck Amount: ${p.depth} dB
+  Fades: ${Math.round((p.att+p.rel)/2*1000)} ms  (average of attack ${Math.round(p.att*1000)} ms and release ${Math.round(p.rel*1000)} ms)
+  → Generate Keyframes
+
+[After Effects / manual keyframes] Music layer Audio Levels, 4 per line of dialogue
+  Dialogue start:              0 dB
+  Dialogue start + ${f2(p.att)}s:  ${p.depth} dB
+  Dialogue end:                ${p.depth} dB
+  Dialogue end + ${f2(p.rel)}s:    0 dB`}),
+
+stagger:p=>{const from={seq:'"start"',center:'"center"',diag:'"start", grid: "auto"',rand:'"random"'}[p.ord],fx={up:'y: 40, opacity: 0',scale:'scale: 0, opacity: 0',rot:'rotation: -144, scale: 0.3, opacity: 0',drop:'y: -300, opacity: 0'}[p.fx],ez={out:'power2.out',back:'back.out(1.7)',lin:'none'}[p.ez],cez={out:'cubic-bezier(.215, .61, .355, 1)',back:'cubic-bezier(.34, 1.56, .64, 1)',lin:'linear'}[p.ez],ckf={up:'from { transform: translateY(40px); opacity: 0; }',scale:'from { transform: scale(0); opacity: 0; }',rot:'from { transform: rotate(-144deg) scale(.3); opacity: 0; }',drop:'from { transform: translateY(-300px); opacity: 0; }'}[p.fx],ord={seq:'In order',center:'from center',diag:'Diagonal',rand:'Random'}[p.ord];return{
+web:`// GSAP
+gsap.from(".item", {
+  ${fx},
+  duration: ${f2(p.dur)},
+  ease: "${ez}",
+  stagger: { each: ${f2(p.dl/1000,3)}, from: ${from} }   // Offset ${p.dl} ms · ${ord}
+});
+
+/* CSS only (number each element style="--i:0", "--i:1" … ) */
+.item {
+  animation: enter ${f2(p.dur)}s ${cez} both;
+  animation-delay: calc(var(--i) * ${p.dl}ms);
+}
+@keyframes enter { ${ckf} }`,
+ae:`[After Effects] ${p.n} layers · offset ${p.dl} ms (${f2(p.dl/1000*30,1)} frames @30fps)
+Method 1) Select all layers → Animation → Keyframe Assistant → Sequence Layers
+        (check Overlap, adjust Duration so start times shift by ${p.dl} ms)
+Method 2) Animate the entrance on layer 1, and put this expression on Position of the other layers:
+  var L = thisComp.layer(1).transform.position, lag = ${f2(p.dl/1000,3)} * (index - 1);
+  add(value, sub(L.valueAtTime(time - lag), L.valueAtTime(0)));
+  (For Opacity·Scale: thisComp.layer(1).transform.opacity.valueAtTime(time - lag))
+Order '${ord}': sort layer order (index) in that order
+Duration per element ${f2(p.dur)}s · easing: ${p.ez==='lin'?'Linear':p.ez==='back'?'Last keyframe Easy Ease In + one extra keyframe that slightly overshoots':'Last keyframe Easy Ease In (Shift+F9)'}`}},
+
+type:p=>{const n=[...p.txt].length,D=f2(n/p.cps),cur={bar:'|',under:'_',block:'█',none:''}[p.cur];return{
+web:`const TEXT = ${JSON.stringify(p.txt)};
+const CPS = ${p.cps}, JITTER = ${f2(p.jit)}, PUNCT_PAUSE = ${p.pun};
+const chars = Array.from(TEXT), el = document.querySelector(".typed");
+let i = 0;
+function next() {
+  el.textContent = chars.slice(0, ++i).join("");
+  if (i >= chars.length) return;
+  let delay = 1000 / CPS * (1 + JITTER * (Math.random() * 2 - 1) * 0.9);
+  if (PUNCT_PAUSE && /[.,!?…:;]/.test(chars[i - 1])) delay += 5000 / CPS;
+  setTimeout(next, delay);
+}
+next();
+
+/* Cursor */
+.typed::after { content: "${cur}"; color: #0a84ff;${p.bl?' animation: blink 0.9s steps(1) infinite;':''} }
+@keyframes blink { 50% { opacity: 0; } }`,
+ae:`[After Effects] Text layer → Animate → Opacity
+  Animator 1 Opacity: 0%
+  Range Selector 1 → Advanced → Based On: Characters, Shape: Square, Smoothness: 0%
+  Range Selector Start keyframes: 0 s = 0%, ${D}s = 100%   (text: ${n} characters ÷ ${p.cps} per second)${p.jit>0?`
+  Rhythm irregularity: expression on Start
+    linear(time, 0, ${D}, 0, 100) + (wiggle(${p.cps}, ${f2(p.jit*4,1)}) - value);`:''}${p.pun?`
+  Pause at punctuation: at that character position, add two Start keyframes ${f2(5/p.cps)}s apart with the same value (Hold)`:''}
+Cursor: separate text layer "${cur}"${p.bl?`, Opacity expression Math.floor(time * 2.2) % 2 ? 0 : 100`:''}
+(You can also start from Effects & Presets → Animation Presets → Text → Animate In → Typewriter)`}},
+
+ken:p=>{const P=KBP[p.dir],cc=(c,z)=>Math.min(1-1/(2*z),Math.max(1/(2*z),c)),s0=[cc(P[0][0],p.z0),cc(P[0][1],p.z0)],s1=[cc(P[1][0],p.z1),cc(P[1][1],p.z1)],tr=c=>f2((.5-c)*100,1),ez=p.ez==='io'?'ease-in-out':'linear',pos=(s,z)=>`${Math.round(960-z*(s[0]-.5)*1920)}, ${Math.round(540-z*(s[1]-.5)*1080)}`;return{
+web:`.photo-frame { overflow: hidden; aspect-ratio: 16 / 9; }
+.photo-frame img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: kenburns ${f2(p.dur,1)}s ${ez} forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(${f2(p.z0)}) translate(${tr(s0[0])}%, ${tr(s0[1])}%); }
+  to   { transform: scale(${f2(p.z1)}) translate(${tr(s1[0])}%, ${tr(s1[1])}%); }
+}`,
+ae:`[After Effects] 1920×1080 comp, photo fitted to the frame (anchor point at center)
+0 s        Scale ${f2(p.z0*100,1)}%    Position ${pos(s0,p.z0)}
+${f2(p.dur,1)}s    Scale ${f2(p.z1*100,1)}%    Position ${pos(s1,p.z1)}
+${p.ez==='io'?'Select both keyframes → F9 (Easy Ease)':'Keep keyframes linear'}
+[Premiere Pro] Effect Controls → Motion: keyframe Scale·Position with the same values`}},
+
+para:p=>{const n=p.n,fs=[];for(let i=0;i<n;i++)fs.push(1-p.dep*(1-(i+1)/n));const zoom=2666.7;return{
+web:`/* Layers: ${n} · layer 1 is the farthest */
+${fs.map((f,i)=>`.layer-${i+1} { --speed: ${f2(f)}; }`).join('\n')}
+
+// Scroll parallax: farther layers move less
+const layers = document.querySelectorAll("[class*='layer-']");
+window.addEventListener("scroll", () => {
+  layers.forEach(el => {
+    const s = parseFloat(getComputedStyle(el).getPropertyValue("--speed"));
+    el.style.transform = "translateY(" + (window.scrollY * (1 - s)) + "px)";
+  });
+});
+
+/* Auto-scrolling background (base ${p.sp} px/s, 1200px horizontally tiling image) */
+${fs.map((f,i)=>`.layer-${i+1} { animation: pan ${f2(1200/(p.sp*f),1)}s linear infinite; }`).join('\n')}
+@keyframes pan { to { background-position-x: -1200px; } }`,
+ae:`[After Effects] Method 1) 3D layers + camera (50mm default, Zoom ${zoom} px)
+Z position per layer and Scale to keep original size
+${fs.map((f,i)=>`  Layer ${i+1}: Z = ${Math.round(zoom*(1/f-1))}    Scale = ${f2(100/f,1)}%    (speed ×${f2(f)})`).join('\n')}
+Move Camera Position X by ${p.sp} px per second (e.g. 0 s 960 → 10 s ${960+p.sp*10})
+
+Method 2) 2D: expression on each layer’s Position (change only speed per layer)
+  var speed = ${f2(fs[0])};   // speed factor from the list above
+  [value[0] - time * ${p.sp} * speed, value[1]];`}},
+
+dolly:p=>{const d0=p.dir==='back'?3:3+p.amt*12,d1=p.dir==='back'?3+p.amt*12:3,PX=300,fov=d=>2*Math.atan((1.8/.42)/2/d)*180/Math.PI,r=f2(1080/((1.8/.42)*PX),3);return{
+web:`// three.js: keep the subject size constant by adjusting the field of view (fov) as the camera moves
+const SUBJECT_H = 1.8, FRAME_RATIO = 0.42;   // subject height (m), subject share of frame height
+const D0 = ${f2(d0,1)}, D1 = ${f2(d1,1)}, DURATION = ${f2(p.dur,1)};   // distance (m), seconds
+function dollyZoom(t) {                       // t: 0~1
+  const e = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;   // ease in-out
+  const d = D0 + (D1 - D0) * e;
+  camera.position.z = subject.position.z + ${p.mode==='zoom'?'D0':'d'};
+  camera.fov = 2 * Math.atan((SUBJECT_H / FRAME_RATIO) / 2 / ${p.mode==='dollyonly'?'D0':'d'}) * 180 / Math.PI;
+  camera.updateProjectionMatrix();
+}
+// Vertical field of view: ${f2(fov(d0),0)}° → ${f2(p.mode==='dollyonly'?fov(d0):fov(d1),0)}°`,
+ae:`[After Effects] 3D subject layer + camera (assuming 1 m = ${PX} px)
+Point the camera Point of Interest at the subject and keyframe Position Z:
+  0 s: ${Math.round((p.mode==='zoom'?d0:d0)*PX)} px behind the subject  →  ${f2(p.dur,1)}s: ${Math.round((p.mode==='zoom'?d0:d1)*PX)} px behind
+${p.mode==='dolly'?`Expression on camera Zoom (zoom proportional to distance keeps the subject size fixed):
+  length(transform.position, transform.pointOfInterest) * ${r};`:p.mode==='zoom'?`Zoom only: keep Position fixed, Zoom keyframes ${Math.round(r*d0*PX)} → ${Math.round(r*d1*PX)} px`:`Dolly only: Zoom fixed at ${Math.round(r*d0*PX)} px`}
+Select both keyframes → F9 (Easy Ease)`}},
+
+cut:p=>{const td=Math.min(p.td,p.hold*.9),nm={cut:'Hard cut',dis:'Cross dissolve',fade:'Fade to black',wipe:'Wipe'}[p.tr];const css={cut:`.scene { visibility: hidden; }
+.scene.active { visibility: visible; }   /* Hard cut: no transition effect */`,dis:`.scene { opacity: 0; transition: opacity ${f2(td)}s linear; }
+.scene.prev { opacity: 1; transition: none; }
+.scene.active { opacity: 1; z-index: 1; }`,fade:`.stage { background: #000; }
+.scene { opacity: 0; transition: opacity ${f2(td/2)}s linear; }
+.scene.active { opacity: 1; transition-delay: ${f2(td/2)}s; }`,wipe:`.scene { clip-path: inset(0 100% 0 0); }
+.scene.prev { clip-path: inset(0); }
+.scene.active { clip-path: inset(0); z-index: 1; transition: clip-path ${f2(td)}s ease-in-out; }`}[p.tr];return{
+web:`/* Scenes ${f2(p.hold,1)}s each · transition: ${nm} */
+.scene { position: absolute; inset: 0; }
+${css}
+
+// ${f2(p.hold,1)}s, next scene
+const scenes = document.querySelectorAll(".scene");
+let i = 0;
+scenes[0].classList.add("active");
+setInterval(() => {
+  scenes.forEach(s => s.classList.remove("prev"));
+  scenes[i].classList.replace("active", "prev");
+  i = (i + 1) % scenes.length;
+  scenes[i].classList.add("active");
+}, ${Math.round(p.hold*1000)});`,
+ae:`[Premiere Pro / After Effects] Butt clips together ${f2(p.hold,1)}s each (at 30fps: ${Math.round(p.hold*30)} frames)
+${p.tr==='cut'?'Joining clips with no effect is a hard cut.':`Transition: Effects → Video Transitions → ${{dis:'Dissolve → Cross Dissolve',fade:'Dissolve → Dip to Black',wipe:'Wipe → Wipe (or Linear Wipe in After Effects, angle 90°)'}[p.tr]}
+Duration: ${f2(td)}s (${Math.round(td*30)} frames @30fps)`}`}},
+
+match:p=>({
+web:`/* Put the ball in scene A and the moon in scene B at the same spot and size */
+.ball-end, .moon {
+  position: absolute; left: 64%; top: 30%;
+  width: 17vh; height: 17vh; border-radius: 50%;
+  transform: translate(-50%, -50%);
+}${p.match?'':`
+/* With matching off, place the moon elsewhere (e.g. left: 22%; top: 60%; size 9vh) to compare */`}
+
+// ${f2(p.at,1)}s: scene change${p.tr==='dis'?' (0.4 s dissolve)':' (cut)'}
+setTimeout(() => {
+${p.tr==='dis'?`  sceneB.style.transition = "opacity 0.4s";
+  sceneB.style.opacity = 1;          // appears over scene A`:`  sceneA.hidden = true;
+  sceneB.hidden = false;`}
+}, ${Math.round(p.at*1000)});`,
+ae:`[After Effects / Premiere Pro]
+1) On the last frame of scene A (${f2(p.at,1)}s), note the ball’s Position·Scale
+2) Place the moon in scene B at the same Position·Scale
+   At 1920×1080: center ${Math.round(.64*1920)}, ${Math.round(.3*1080)} · diameter ${Math.round(.17*1080)} px
+3) ${f2(p.at,1)}s: join with ${p.tr==='dis'?'Cross Dissolve 0.4 s (12 frames @30fps)':'a cut, no effect'} 
+Tip: overlay the two layers, lower the top one to 50% Opacity, align, then restore for a precise match.`}),
+
+vig:p=>{const inner=f2(p.rad*(1-p.soft)*100,1),outer=f2(p.rad*100,1),sh=p.shape==='ell'?'ellipse':'circle',full=sh==='ellipse'?'ellipse(71% 71% at 50% 50%)':'circle(71% at 50% 50%)',zero=sh==='ellipse'?'ellipse(0% 0% at 50% 50%)':'circle(0% at 50% 50%)';return{
+web:`.frame { position: relative; }
+.frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(${sh} farthest-corner at center,
+    transparent ${inner}%, rgba(0, 0, 0, ${f2(p.s)}) ${outer}%);
+}${p.iris?`
+
+/* Iris in/out (4 s cycle) */
+.stage { background: #000; }
+.frame { animation: iris 4s ease-in-out infinite; }
+@keyframes iris {
+  0%, 30%   { clip-path: ${full}; }
+  50%, 60%  { clip-path: ${zero}; }
+  85%, 100% { clip-path: ${full}; }
+}`:''}`,
+ae:`[After Effects / Premiere Pro] Lumetri Color → Vignette (approximate)
+  Amount: ${f2(-p.s*3,1)}   (negative = darker)
+  Midpoint: ${f2(Math.min(100,p.rad*60),0)}
+  Roundness: ${p.shape==='ell'?'0 (frame-ratio ellipse)':'100 (circle)'}
+  Feather: ${f2(p.soft*100,0)}${p.iris?`
+Iris: black solid layer with an elliptical mask (Inverted) → Mask Expansion keyframes
+  0 s·1.2 s wide open → 2 s·2.4 s closed to 0 → 3.4 s open again, Mask Feather 0
+  Premiere: Video Transitions → Iris → Iris Round`:''}`}},
+
+drop:p=>{const fps=+p.fps;return{
+web:`// Refresh only at the chosen frame rate (${fps} fps)
+const FPS = ${fps}, FRAME = 1000 / FPS;
+let last = 0;
+requestAnimationFrame(function loop(now) {
+  if (now - last >= FRAME) {
+    last = now - ((now - last) % FRAME);
+    ${p.dp>0?`if (Math.random() >= ${f2(p.dp)}) draw(now);   // simulate drop probability ${f2(p.dp*100,0)}%`:'draw(now);'}
+  }
+  requestAnimationFrame(loop);
+});
+
+/* CSS only: low frame rate feel */
+.ball { animation: move ${f2(1/(2*p.sp))}s steps(${Math.max(1,Math.round(fps/(2*p.sp)))}) infinite alternate; }
+
+// Limit GSAP’s global frame rate
+gsap.ticker.fps(${fps});
+// Check real drops: Chrome DevTools → Performance panel`,
+ae:`[After Effects] Composition Settings → Frame Rate: ${fps}
+Step only this layer: Effect → Time → Posterize Time, Frame Rate ${fps}
+or an expression on the property:  posterizeTime(${fps}); value;${p.dp>0?`
+Simulated frame drops (${f2(p.dp*100,0)}%): expression on the property
+  var f = Math.floor(time * ${fps}); seedRandom(f, true);
+  valueAtTime((random() < ${f2(p.dp)} ? f - 1 : f) / ${fps});`:''}`}},
+
+blur:p=>{const ex=p.sh/360/24;return{
+web:`// CSS has no true motion blur, so it is faked with a 'horizontal smear proportional to speed'.
+// Exposure time = (shutter ${p.sh}° ÷ 360) ÷ 24fps = ${f2(ex,4)}s
+// Smear (px) = speed (px/s) × exposure time
+const EXPOSURE = ${f2(ex,5)};
+const blurNode = document.querySelector("#motion feGaussianBlur");
+let prevX = 0, prevT = performance.now();
+function update(x, now) {
+  const v = Math.abs(x - prevX) / ((now - prevT) / 1000);
+  blurNode.setAttribute("stdDeviation", (v * EXPOSURE / 2) + " 0");
+  ball.style.transform = "translateX(" + x + "px)";
+  prevX = x; prevT = now;
+}
+/* Add once to the HTML, then set on the ball style="filter: url(#motion)" 
+<svg width="0" height="0"><filter id="motion"><feGaussianBlur stdDeviation="0 0"/></filter></svg> */
+// For accurate blur at ${p.smp} samples: draw the same frame ${p.smp} times on a canvas and average`,
+ae:`[After Effects] Composition Settings → Advanced
+  Shutter Angle: ${p.sh}
+  Shutter Phase: ${-p.sh/2}
+  Samples Per Frame: ${p.smp}
+  Adaptive Sample Limit: ${Math.max(p.smp,128)}
+  Frame Rate: 24
+Turn on the layer Motion Blur switch and the Motion Blur button at the top of the timeline
+[Premiere Pro] Transform effect → Use Composition's Shutter Angle: uncheck → Shutter Angle ${p.sh}`}},
+
+mickey:p=>{const b=60/p.bpm,bb=p.sync?b:b*1.37,off=p.sync?p.off:0,st=((off%1)+1)%1*b;return{
+web:`/* BPM ${p.bpm} → 1 beat = ${f2(b,3)}s */
+.hero {
+  animation: hop ${f2(bb,3)}s infinite;
+  animation-delay: ${f2(off*b,3)}s;   /* beat offset ${f2(off)} beat */
+}
+@keyframes hop {
+  0%   { transform: translateY(0) scale(1.2, 0.8); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  50%  { transform: translateY(-120px) scale(1, 1); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  100% { transform: translateY(0) scale(1.2, 0.8); }
+}
+
+// Sync with real music (Tone.js)
+Tone.Transport.bpm.value = ${p.bpm};
+Tone.Transport.scheduleRepeat(time => {
+  Tone.Draw.schedule(() => hop(), time);    // start the landing action on every beat
+}, "4n", ${f2(st,3)});
+Tone.Transport.start();`,
+ae:`[After Effects] BPM ${p.bpm} · 1 beat = ${f2(b,3)}s = ${f2(b*24,2)} frames @24fps / ${f2(b*30,2)} frames @30fps
+Expression on the character Position (one hop per beat):
+  var b = ${f2(bb,4)}, off = ${f2(off,2)}, H = 120;
+  var q = ((time / b - off) % 1 + 1) % 1;
+  [value[0], value[1] - 4 * q * (1 - q) * H];${p.sync?'':`
+(Sync off: b is 1.37 × a beat, so it drifts off the beat. To sync, b = ${f2(b,4)})`}
+Tip: play the music layer and press * on each beat to drop markers, then check the landing frames`}},
+
+princ:p=>{const c1=1-(.5*p.sq+.12),st=1+p.sq*.7,sq=Math.max(.2,1-p.sq*.8);return{
+web:`// GSAP timeline (one jump)
+const tl = gsap.timeline({ defaults: { transformOrigin: "50% 100%" } });
+${p.ant?`tl.to(".hero", { scaleY: ${f2(c1)}, scaleX: ${f2(1/c1)}, duration: 0.4, ease: "power2.out" });   // anticipation
+`:''}tl.addLabel("jump")
+  .to(".hero", { x: 360, duration: 0.8, ease: "${p.sio?'power2.inOut':'none'}" }, "jump")   // ${p.sio?'Slow in · slow out':'Constant speed'}
+  .to(".hero", { y: -160, duration: 0.4, ease: "${p.arc?'power2.out':'none'}" }, "jump")
+  .to(".hero", { y: 0, duration: 0.4, ease: "${p.arc?'power2.in':'none'}" }, "jump+=0.4")   // ${p.arc?'parabolic arc':'straight path'}
+  .to(".hero", { scaleY: ${f2(st)}, scaleX: ${f2(1/st)}, duration: 0.1 }, "jump")             // stretch
+  .to(".hero", { scaleY: 1, scaleX: 1, duration: 0.3 }, "jump+=0.1")
+  .to(".hero", { scaleY: ${f2(sq)}, scaleX: ${f2(1/sq)}, duration: 0.12, ease: "power2.out" }, "jump+=0.8")   // landing squash
+  .to(".hero", { scaleY: 1, scaleX: 1, duration: 0.23, ease: "back.out(3)" });${p.ft?`
+// Follow-through: the antenna lags behind the body
+tl.to(".antenna", { rotation: -25, duration: 0.15 }, "jump")
+  .to(".antenna", { rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.3)" }, "jump+=0.8");`:''}`,
+ae:`[After Effects] Character with the anchor point at its feet
+1) Right-click Position → Separate Dimensions
+2) X Position: jump start → 360 px over 0.8 s, ${p.sio?'F9 on both keyframes (slow in · out)':'keep linear'}
+3) Y Position: ground → 160 px up after 0.4 s → ground after 0.8 s, ${p.arc?'F9 on the top keyframe only (parabolic arc)':'all linear (straight path)'}
+4) Scale: ${p.ant?`crouch for 0.4 s before the jump [${f2(100/c1,0)}, ${f2(100*c1,0)}]% → `:''}takeoff [${f2(100/st,0)}, ${f2(100*st,0)}]% → in the air [100, 100]% → landing [${f2(100/sq,0)}, ${f2(100*sq,0)}]% → after 0.2 s [100, 100]%${p.ft?`
+5) Parent the antenna layer to the body and add an expression on Rotation:
+   -parent.transform.xPosition.velocity / 40;`:''}`}},
+
+stop:p=>{const fps=+p.fps;return{
+web:`/* ${fps}fps stop motion: stepped movement (steps) */
+.blob { animation: walk 6s steps(${fps*6}) infinite; }
+@keyframes walk { to { transform: translateX(80vw); } }
+
+// Slight jitter every frame
+const FPS = ${fps}, JITTER = ${f2(p.jit)};
+setInterval(() => {
+  blob.style.translate = ((Math.random() - 0.5) * JITTER * 8) + "px " + ((Math.random() - 0.5) * JITTER * 4) + "px";
+  blob.style.scale = 1 + (Math.random() - 0.5) * JITTER * 0.12;
+}, 1000 / FPS);${p.boil?`
+
+/* Outline boil: change the seed of an SVG noise filter every frame
+<svg width="0" height="0"><filter id="boil">
+  <feTurbulence id="turb" baseFrequency="0.03" numOctaves="2" seed="0"/>
+  <feDisplacementMap in="SourceGraphic" scale="${f2(2+p.jit*6,1)}"/>
+</filter></svg>   →  .blob { filter: url(#boil); } */
+setInterval(() => turb.setAttribute("seed", Math.floor(Math.random() * 100)), 1000 / FPS);`:''}`,
+ae:`[After Effects]
+Step the movement at ${fps}fps: Effect → Time → Posterize Time, Frame Rate ${fps}
+Jitter: expression on Position
+  posterizeTime(${fps}); wiggle(${fps}, ${f2(p.jit*6,1)});${p.boil?`
+Boil: Effect → Distort → Turbulent Displace, Amount ${f2(10+p.jit*30,0)}, Size 30
+  Expression on Evolution: posterizeTime(${fps}); random(0, 360);`:''}
+[Premiere Pro] Video Effects → Time → Posterize Time, ${fps}`}}
+};
+
+/* ---------- ver5 additions: helpers ---------- */
+EZ.expo=t=>t>=1?1:1-2**(-10*t);
+EZ.soft=bez(.2,0,0,1);
+const EZCSS={lin:'linear',io:'cubic-bezier(.645, .045, .355, 1)',in:'cubic-bezier(.55, .055, .675, .19)',out:'cubic-bezier(.215, .61, .355, 1)',expo:'cubic-bezier(.16, 1, .3, 1)',soft:'cubic-bezier(.2, 0, 0, 1)',back:'cubic-bezier(.34, 1.56, .64, 1)'};
+const EZGS={lin:'none',io:'power2.inOut',in:'power2.in',out:'power2.out',expo:'expo.out',soft:'power4.out',back:'back.out(1.7)'};
+const EZAE={lin:'Keep keyframes linear',io:'Select both keyframes → F9 (Easy Ease)',in:'First keyframe → Easy Ease Out (Ctrl/Cmd+Shift+F9)',out:'Last keyframe → Easy Ease In (Shift+F9)',expo:'Last keyframe Incoming Influence 90%, first keyframe Outgoing Influence 10% (approximates exponential ease-out)',soft:'First keyframe Outgoing Influence 60%, last keyframe Incoming Influence 100%',back:'Add one more keyframe 5–10% past the final value, then come back'};
+const EZSEL=[['io','Ease in-out'],['out','Ease out (decelerate)'],['soft','Soft start · long ease-out'],['expo','Exponential ease-out'],['back','Overshoot'],['in','Ease in (accelerate)'],['lin','Linear']];
+const HASF=(()=>{try{return typeof document.createElement('canvas').getContext('2d').filter==='string'}catch(e){return false}})();
+function blurred(c,px,fn){if(!HASF||px<.4){fn();return}c.save();c.filter=`blur(${px.toFixed(1)}px)`;fn();c.restore()}
+function shade(hex,k){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k);return`rgb(${f(r)},${f(g)},${f(b)})`}
+function cardG(c,x,y,w,h,r,col){const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,shade(col,.25));g.addColorStop(1,shade(col,-.3));rr(c,x,y,w,h,r,g)}
+function ball(c,x,y,r,col){const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);g.addColorStop(0,shade(col,.5));g.addColorStop(1,shade(col,-.4));c.fillStyle=g;c.beginPath();c.arc(x,y,Math.max(.5,r),0,Math.PI*2);c.fill()}
+const COLS={yellow:'#ffd60a',sky:'#64d2ff',pink:'#ff6fae',green:'#9be15d'};
+function person(c,x,y,h,col='#1b1e27',rim='rgba(255,214,140,.55)'){const hr=h*.13;c.fillStyle=col;c.beginPath();c.arc(x,y-h+hr,hr,0,Math.PI*2);c.fill();c.beginPath();c.moveTo(x-h*.36,y);c.bezierCurveTo(x-h*.36,y-h*.42,x-h*.2,y-h*.6,x,y-h*.62);c.bezierCurveTo(x+h*.2,y-h*.6,x+h*.36,y-h*.42,x+h*.36,y);c.closePath();c.fill();c.fillRect(x-hr*.45,y-h+hr*1.7,hr*.9,h*.12);c.strokeStyle=rim;c.lineWidth=Math.max(1,h*.012);c.beginPath();c.arc(x,y-h+hr,hr,-2.6,-.6);c.stroke()}
+function wordsLayout(c,words,W,fs,font){c.font=font;const sp=fs*.3,maxW=W*.86,lines=[];let cur=[],w=0;for(const t of words){const ww=c.measureText(t).width;if(cur.length&&w+sp+ww>maxW){lines.push({ws:cur,w});cur=[];w=0}w+=(cur.length?sp:0)+ww;cur.push({t,w:ww})}if(cur.length)lines.push({ws:cur,w});const out=[];lines.forEach((L,li)=>{let x=(W-L.w)/2;L.ws.forEach(o=>{out.push({t:o.t,x,w:o.w,li});x+=o.w+sp})});return{items:out,n:lines.length}}
+
+/* Virtual camera world (three 2.5D layers) */
+function farLayer(c,W,H){const g=c.createLinearGradient(0,-H*1.8,0,H*1.8);g.addColorStop(0,'#24336e');g.addColorStop(.5,'#e7a98a');g.addColorStop(1,'#2c2440');c.fillStyle=g;c.fillRect(-W*2.4,-H*2.4,W*4.8,H*4.8);dot(c,W*.3,-H*.3,H*.12,'rgba(255,240,210,.9)');
+for(let k=0;k<2;k++){c.fillStyle=k?'#463a66':'#6d5c8c';c.beginPath();c.moveTo(-W*2.4,H*2.4);for(let i=0;i<=90;i++){const x=-W*2.4+i/90*W*4.8;c.lineTo(x,H*(.3+k*.28)-H*.13*(1+Math.sin(x/W*3+k*2)+.4*Math.sin(x/W*7.7+k)))}c.lineTo(W*2.4,H*2.4);c.fill()}}
+function cardLayer(c,W,H,cam){for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const w=W*.36,h=H*.42,id=(j+1)*3+i+1,cen=!i&&!j;c.save();c.translate(i*W*.95,j*H*.95);if(cam.orb&&cen)c.scale(Math.max(.2,Math.cos(cam.orb)),1);rr(c,-w/2+6,-h/2+10,w,h,18,'rgba(0,0,0,.25)');cardG(c,-w/2,-h/2,w,h,18,cen?S.acc:PAL[1+id%3]);txt(c,cen?'KEY':String(id+1),0,0,'#fff',Math.max(14,h*.26),'center',700);c.restore()}}
+function nearLayer(c,W,H){for(let k=-4;k<=4;k++)for(const sy of[-1,1]){const x=k*W*.62+(sy>0?0:W*.31),y=sy*H*.66;c.save();c.translate(x,y);c.rotate(k*.7+sy);c.fillStyle='rgba(12,26,20,.92)';c.beginPath();c.ellipse(0,0,W*.09,H*.05,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(W*.06,H*.03,W*.07,H*.035,.8,0,Math.PI*2);c.fill();c.restore()}}
+function camWorld(c,W,H,cam,dep,over){const dc=lerp(1,.55,dep),zc=lerp(1,.35+.65*.55,dep);c.save();c.translate(W/2,H/2);c.rotate(cam.r||0);
+for(const [d0,f] of [[.15,farLayer],[.55,cardLayer],[1,nearLayer]]){const d=lerp(1,d0,dep)/dc,zk=lerp(1,.35+.65*d0,dep)/zc,s=Math.pow(cam.z||1,zk),ox=cam.orb?-Math.sin(cam.orb)*(d0-.55)*W*1.6*dep:0;c.save();c.scale(s,s);c.translate(-(cam.x||0)*W*.95*d+ox,-(cam.y||0)*H*.95*d);f(c,W,H,cam);if(f===cardLayer&&over)over(c);c.restore()}c.restore()}
+function miniMap(c,W,H,cam,sub){const mw=W*.24,mh=mw*.6,mx=W-mw-12,my=12,sx=mw/(W*3.1),sy=mh/(H*3.1),cx=mx+mw/2,cy=my+mh/2;rr(c,mx,my,mw,mh,8,'rgba(16,16,20,.75)');
+for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)rr(c,cx+(i*W*.95-W*.18)*sx,cy+(j*H*.95-H*.21)*sy,W*.36*sx,H*.42*sy,2,!i&&!j?S.acc:'rgba(255,255,255,.35)');
+if(sub!=null)dot(c,cx+sub*W*.95*sx,cy+H*.3*sy,3,S.gold);c.save();c.translate(cx+(cam.x||0)*W*.95*sx,cy+(cam.y||0)*H*.95*sy);c.rotate(-(cam.r||0));c.strokeStyle='#fff';c.lineWidth=1.5;const vw=W/(cam.z||1),vh=H/(cam.z||1);c.strokeRect(-vw/2*sx,-vh/2*sy,vw*sx,vh*sy);c.restore();txt(c,'Virtual camera window',mx+6,my+mh+11,'rgba(255,255,255,.85)',10)}
+
+/* Shape samples (for morphing) */
+function shapePts(kind,R,N=96){const P=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2;let x,y;
+if(kind==='circle'){x=Math.cos(a);y=Math.sin(a)}else if(kind==='square'){const c0=Math.cos(a),s0=Math.sin(a);x=Math.sign(c0)*Math.abs(c0)**.5*.9;y=Math.sign(s0)*Math.abs(s0)**.5*.9}
+else if(kind==='star'){const r=.55+.45*Math.cos(5*(a+Math.PI/2));x=Math.cos(a)*r;y=Math.sin(a)*r}
+else if(kind==='heart'){const t=i/N*Math.PI*2;x=16*Math.sin(t)**3/17;y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17}
+else{const r=1+.14*Math.sin(3*a+.6)+.08*Math.sin(5*a+1.3);x=Math.cos(a)*r*.9;y=Math.sin(a)*r*.9}P.push([x*R,y*R])}return P}
+function drawPts(c,P,x,y,col){c.fillStyle=col;c.beginPath();P.forEach(([px,py],i)=>i?c.lineTo(x+px,y+py):c.moveTo(x+px,y+py));c.closePath();c.fill()}
+const mixPts=(A,B,k)=>A.map((p,i)=>[lerp(p[0],B[i][0],k),lerp(p[1],B[i][1],k)]);
+function mixCol(a,b,k){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),f=s=>Math.round(lerp(A>>s&255,B>>s&255,k));return`rgb(${f(16)},${f(8)},${f(0)})`}
+
+/* Texture images */
+function grainImg(i){return memo('grain'+i,()=>{const o=document.createElement('canvas');o.width=240;o.height=135;const x=o.getContext('2d'),im=x.createImageData(240,135);for(let k=0;k<im.data.length;k+=4){const v=Math.random()*255|0;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255}x.putImageData(im,0,0);return o})}
+function paperImg(){return memo('paper',()=>{const o=document.createElement('canvas');o.width=480;o.height=270;const x=o.getContext('2d');x.fillStyle='#f3e9d2';x.fillRect(0,0,480,270);for(let i=0;i<900;i++){x.strokeStyle=`rgba(120,95,60,${rnd(i+7)*.18})`;x.lineWidth=.6;x.beginPath();const px=rnd(i)*480,py=rnd(i+.3)*270,a=rnd(i+.6)*Math.PI;x.moveTo(px,py);x.lineTo(px+Math.cos(a)*8,py+Math.sin(a)*8);x.stroke()}return o})}
+
+/* ---------- ver5 additions: demos ---------- */
+const NEWD=[
+{id:'cam',sec:'s4',title:'Virtual camera moves',terms:['Virtual camera','Layers and depth (2.5D)','Push in','Pull out','Pan','Tilt','Truck','Roll · Dutch angle','Orbit','Follow'],
+desc:'Here the camera is not a lens but a window that decides which part of a board full of pictures is visible. Try different moves. In a pan or tilt every layer moves together; in a truck or orbit near layers move more, which creates depth.',
+ctl:[SEL('mv','Camera move',[['pushin','Push in (move closer)'],['pullout','Pull out (back away and reveal)'],['pan','Pan (turn left/right in place)'],['tilt','Tilt (turn up/down in place)'],['truck','Truck (move sideways)'],['roll','Roll · Dutch angle (tilt the frame)'],['orbit','Orbit (circle around the subject)'],['follow','Follow (track a moving subject)']],'pushin'),R('amt','Amount',.1,1,.05,.6),R('dur','Duration',.6,6,.1,2.4,'s'),SEL('ez','Easing',EZSEL,'io'),R('dep','Layer depth difference (2.5D)',0,1,.05,.8),CHK('map','Show virtual camera window',true)],
+dur:p=>p.dur,hold:.8,
+draw(c,W,H,t,p){const u=EZ[p.ez](cl(t/p.dur)),a=p.amt,cam={x:0,y:0,z:1,r:0,orb:0};let dep=p.dep,sub=null;
+if(p.mv==='pushin')cam.z=1+a*1.6*u;else if(p.mv==='pullout')cam.z=1+a*1.6*(1-u);else if(p.mv==='pan'){cam.x=lerp(-1,1,u)*a;dep=0}else if(p.mv==='tilt'){cam.y=lerp(-1,1,u)*a;dep=0}else if(p.mv==='truck')cam.x=lerp(-1,1,u)*a;else if(p.mv==='roll'){cam.r=lerp(-1,1,u)*a*.35;cam.z=1.25}else if(p.mv==='orbit')cam.orb=lerp(-1,1,u)*a*.8;else{const sx=tt=>lerp(-1.2,1.2,EZ[p.ez](cl(tt/p.dur)));sub=sx(t);cam.x=sx(t-(.05+.45*(1-a)))}
+camWorld(c,W,H,cam,dep,sub==null?null:cc=>ball(cc,sub*W*.95,H*.3,H*.07,S.gold));if(p.map)miniMap(c,W,H,cam,sub);
+txt(c,{pushin:'Push in',pullout:'Pull out',pan:'Pan · no difference between layers',tilt:'Tilt · no difference between layers',truck:'Truck · near layers move faster',roll:'Roll',orbit:'Orbit',follow:'Follow · trails slightly behind'}[p.mv],12,H-16,'#fff',12,'left',600)}},
+
+{id:'fast',sec:'s4',title:'Fast camera: whip pan · crash zoom · shake',terms:['Whip pan','Crash zoom · snap zoom','Camera shake (impact)'],
+desc:'Moves that travel far in a very short time to add energy. A whip pan swings sharply to the next scene, a crash zoom snaps in on a point, and a shake stresses a moment of impact. Turn off motion blur to see how choppy the same move becomes.',
+ctl:[SEL('tp','Type',[['whip','Whip pan'],['crash','Crash zoom (snap zoom)'],['shake','Camera shake (impact)'],['cs','Crash zoom + shake']],'whip'),R('amt','Intensity',.2,1,.05,.7),R('mv','Move time',.08,.8,.01,.22,'s'),R('freq','Shake frequency',4,30,1,14,' cycles/s'),R('decay','Shake decay rate',2,14,.5,6),CHK('bl','Motion blur',true)],
+dur:p=>.8+p.mv+1.3,hold:0,
+draw(c,W,H,t,p){const t0=.8,t1=t0+p.mv,a=p.amt,eio=x=>x<=0?0:x>=1?1:x<.5?2**(20*x-10)/2:(2-2**(-20*x+10))/2;
+const camAt=tt=>{const cam={x:0,y:0,z:1,r:0},k=cl((tt-t0)/p.mv);if(p.tp==='whip')cam.x=eio(k);if(p.tp==='crash'||p.tp==='cs')cam.z=1+a*2.2*EZ.expo(k);
+if(p.tp==='shake'||p.tp==='cs'){const tau=tt-(p.tp==='cs'?t1:t0);if(tau>0){const e=Math.exp(-p.decay*tau)*a,w=2*Math.PI*p.freq*tau;cam.x+=e*.05*Math.sin(w);cam.y+=e*.06*Math.sin(w*1.3+1);cam.r=e*.035*Math.sin(w*.7+2)}}return cam};
+const n=p.bl?8:1,win=1/40;for(let j=0;j<n;j++){c.globalAlpha=1/(j+1);camWorld(c,W,H,camAt(t-win*(n>1?j/(n-1):0)),.8,null)}c.globalAlpha=1;
+if(p.tp==='shake'||p.tp==='cs'){const tau=t-(p.tp==='cs'?t1:t0);if(tau>0&&tau<.12){c.fillStyle=`rgba(255,255,255,${(1-tau/.12)*.3*a})`;c.fillRect(0,0,W,H)}}
+txt(c,t<t0?'Waiting':t<t1?'Moving':'Arrived',12,H-16,'#fff',12,'left',600)}},
+
+{id:'lens',sec:'s4',title:'Lens and focus: wide vs telephoto · rack focus',terms:['Telephoto vs wide','Depth of field','Rack focus'],
+desc:'Only the lens changes while the distance is adjusted to keep the person the same size. A wide lens makes the background small and distant; a telephoto compresses it so it looms large. The wider the aperture (smaller number), the blurrier everything out of focus becomes, and a rack focus shifts focus to another subject to move the eye.',
+ctl:[SEL('lens','Lens',[['24','Wide 24mm'],['35','35mm'],['50','Standard 50mm'],['85','85mm'],['135','Telephoto 135mm'],['200','Telephoto 200mm']],'50'),SEL('ap','Aperture',[['1.4','f/1.4 (very blurry)'],['2.8','f/2.8'],['5.6','f/5.6'],['11','f/11 (nearly all sharp)']],'2.8'),SEL('fp','Initial focus',[['near','Front leaves'],['mid','Person'],['far','Mountains behind']],'mid'),CHK('rack','Rack focus (shift focus)',true),SEL('to','Shift to',[['near','Front leaves'],['mid','Person'],['far','Mountains behind']],'far'),R('dur','Focus pull time',.3,3,.1,1.2,'s')],
+dur:p=>p.rack?.8+p.dur+1.2:1,hold:0,
+draw(c,W,H,t,p){const f=+p.lens,N=+p.ap,D=5*f/50,fp=.45*H*D/1.7,hy=H*.5,cx=W/2,zN=Math.max(.6,D-2.5),zT=D+15,zM=D+400,Z={near:zN,mid:D,far:zM};
+const i0=1/Z[p.fp],i1=1/Z[p.to],k=p.rack?EZ.io(cl((t-.8)/p.dur)):0,inv=lerp(i0,i1,k),zf=1/inv,bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z))*H/360;
+const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#7fb3e6');g.addColorStop(1,'#f3d9b7');c.fillStyle=g;c.fillRect(0,0,W,hy+1);
+blurred(c,bl(zM),()=>{c.fillStyle='#8b93b8';c.beginPath();c.moveTo(0,hy+2);for(let xs=0;xs<=W+8;xs+=8){const wx=(xs-cx)*zM/fp,h=60*(.6+.4*Math.sin(wx/40)+.2*Math.sin(wx/13));c.lineTo(xs,hy-fp*h/zM)}c.lineTo(W,hy+2);c.fill()});
+const gg=c.createLinearGradient(0,hy,0,H);gg.addColorStop(0,'#86a96a');gg.addColorStop(1,'#3e6a3a');c.fillStyle=gg;c.fillRect(0,hy,W,H-hy);
+blurred(c,bl(zT),()=>{for(let X=-60;X<=60;X+=4.5){const z=zT+rnd(X+90)*3,base=hy+fp*1.6/z,h=6+rnd(X)*3,sx=cx+fp*X/z,th=fp*h/z;if(sx<-th||sx>W+th)continue;poly(c,[[sx-th*.22,base],[sx,base-th],[sx+th*.22,base]],'#2f5a3c')}});
+blurred(c,bl(D),()=>person(c,cx,hy+fp*1.6/D,fp*1.7/D,'#2a2f3d'));
+blurred(c,bl(zN),()=>{for(let i=0;i<7;i++){const X=-1.6+i*.2,Y=1.35+Math.sin(i*1.7)*.25,sx=cx+fp*X/zN,sy=hy-fp*(Y-1.6)/zN,r=fp*.12/zN;c.save();c.translate(sx,sy);c.rotate(i*.9);c.fillStyle=i%2?'#3f7a3a':'#2c5e2e';c.beginPath();c.ellipse(0,0,r*1.6,r*.7,0,0,Math.PI*2);c.fill();c.restore()}});
+txt(c,`${f}mm · f/${N} · to person ${f2(D,1)}m · focus ${f2(zf,1)}m`,12,H-14,'#fff',Math.max(11,W/54),'left',600)}},
+
+{id:'fly',sec:'s4',title:'Fly-through · flyover · oner',terms:['Fly-through','Flyover','Oner'],
+desc:'The camera sweeps past the scenes as if flying. Lay every scene out on one stage and pass through with one camera, and it becomes a oner: one continuous breath with no cuts. Turn the oner off and the same scenes are joined by cuts.',
+ctl:[SEL('path','Path',[['straight','Straight (fly-through)'],['curve','S-curve (fly-through)'],['over','Looking down from above (flyover)']],'straight'),R('sp','Speed',.3,3,.1,1,'×'),R('n','Scenes to pass',2,6,1,4,''),SEL('ez','Speed profile',[['io','Slow down at each scene'],['lin','Constant speed'],['expo','Fast approach, long ease-out']],'io'),CHK('oner','Oner (continue without cuts)',true)],
+dur:p=>p.n*2/p.sp,hold:0,
+draw(c,W,H,t,p){const Z=10,segT=2/p.sp,seg=Math.min(p.n-1,Math.floor(t/segT)),k=cl(t/segT-seg),e=p.oner?EZ[p.ez](k):0,cz=p.oner?(seg+e)*Z-6:seg*Z+4+k*1.5,F=W*.567,cx=W/2;
+if(p.path==='over'){const hy=H*.16,Hc=8;const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#8fc1ea');g.addColorStop(1,'#dcecf5');c.fillStyle=g;c.fillRect(0,0,W,hy+1);c.fillStyle='#7fae63';c.fillRect(0,hy,W,H-hy);
+const P=(x,z)=>[cx+F*x/(z-cz),hy+F*Hc/(z-cz)];for(let z=Math.floor(cz/3)*3+60;z>cz+.8;z-=3)for(let x=-15;x<15;x+=3){const q=[P(x,z),P(x+3,z),P(x+3,z+3),P(x,z+3)],r=rnd(Math.round(x*7+z*3.1));poly(c,q,r<.33?'#8dbb6a':r<.66?'#a9c776':'#d8c87a')}
+for(let z=Math.floor(cz)+60;z>cz+.8;z-=1){const rx=Math.sin(z/15)*4,a=P(rx-1,z),b=P(rx+1,z),a2=P(rx-1,z+1),b2=P(rx+1,z+1);poly(c,[a,b,b2,a2],'#5aa6d6')}
+for(let i=p.n;i>=1;i--){const z=i*Z+4;if(z-cz<1)continue;const x=(i%2?-1:1)*3.2,b0=P(x-1,z),b1=P(x+1,z),top=hy+F*(Hc-4)/(z-cz);cardG(c,b0[0],top,b1[0]-b0[0],b0[1]-top,4,PAL[i%4]);txt(c,'Scene '+i,(b0[0]+b1[0])/2,top-10,'#1d1d1f',Math.max(10,12*6/(z-cz)),'center',700)}}
+else{const g=c.createRadialGradient(cx,H/2,0,cx,H/2,W*.8);g.addColorStop(0,'#2b2f5a');g.addColorStop(1,'#0b0c1a');c.fillStyle=g;c.fillRect(0,0,W,H);for(let i=0;i<70;i++)dot(c,rnd(i+40)*W,rnd(i+41)*H,rnd(i+42)+.3,'rgba(255,255,255,.5)');
+const XI=i=>p.path==='curve'?Math.sin(i*1.7)*3:0,ci=Math.max(0,cz/Z),fl=Math.floor(ci),camX=lerp(XI(fl),XI(fl+1),EZ.io(ci-fl));
+for(let z=Math.ceil(cz)+40;z>cz+.6;z-=2.5){const y=H/2+F*1.6/(z-cz);ln(c,0,y,W,y,'rgba(140,150,255,.12)',1)}
+for(let i=p.n+1;i>=1;i--){const dz=i*Z-cz;if(dz<.4)continue;const s=F/dz,x0=cx+(XI(i)-camX)*s,w=9*s,h=5.06*s,bw=.35*s;c.save();c.globalAlpha=cl(1.4-dz/(Z*3));const col=PAL[i%4];c.fillStyle=col;c.fillRect(x0-w/2,H/2-h/2,w,bw);c.fillRect(x0-w/2,H/2+h/2-bw,w,bw);c.fillRect(x0-w/2,H/2-h/2,bw,h);c.fillRect(x0+w/2-bw,H/2-h/2,bw,h);txt(c,'Scene '+i,x0-w/2+bw*1.5,H/2-h/2+bw*2.2,'#fff',Math.max(9,s*.55),'left',700);c.restore()}}
+if(!p.oner&&k<.06){c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,0,W,H);txt(c,'Cut',W-14,18,'#fff',13,'right',700)}
+txt(c,p.oner?'Oner: continuous, no breaks':'Cut at each scene',12,H-16,'#fff',12,'left',600)}},
+
+{id:'ease2',sec:'s1',title:'More easing: long ease-out · exponential · overshoot · hold · exit',terms:['Soft start · long ease-out','Exponential ease-out (snap)','Overshoot (rebound)','Hold (pause)','Exits accelerate'],
+desc:'Five ways to divide speed over the same distance and time. A long ease-out feels premium, an exponential ease-out snaps in and glides for a long time, and an overshoot passes the target slightly and returns. A hold pauses midway to give a breath, and an exit looks natural when it speeds up as it leaves.',
+ctl:[R('dur','Duration',.4,4,.1,1.6,'s'),R('k','Exponential strength',4,16,.5,10),R('ov','Overshoot amount',0,3,.1,1.7),R('hold','Hold length',0,.6,.05,.3),CHK('ghost','Show frame-spacing dots',true)],
+dur:p=>p.dur,hold:.7,
+draw(c,W,H,t,p){const u=cl(t/p.dur),x0=W*.3,x1=W*.9,rh=H/5,ex=x=>(1-2**(-p.k*x))/(1-2**(-p.k)),bk=x=>{const q=x-1;return 1+(p.ov+1)*q*q*q+p.ov*q*q},h=p.hold,m=(1-h)/2,hl=x=>x<m?.5*EZ.io(x/m):x<m+h?.5:.5+.5*EZ.io((x-m-h)/Math.max(.001,m));
+const L=[['Long ease-out',EZ.soft,S.sup],['Exponential ease-out',ex,S.acc],['Overshoot',bk,S.gold],['Hold',hl,S.vio],['Exit (accelerate)',x=>EZ.in(x)*1.3,'#ff6f61']];
+L.forEach(([n,f,col],i)=>{const y=rh*(i+.5);txt(c,n,W*.03,y,S.ink,Math.max(11,W/50));ln(c,x0,y,x1,y,S.dim,2);dia(c,x0,y,6,S.gold);dia(c,x1,y,6,S.gold);
+if(p.ghost){const n2=Math.floor(u*p.dur*12+1e-6);for(let j=0;j<=n2;j++)dot(c,lerp(x0,x1,f(cl(j/(p.dur*12)))),y,2.3,'rgba(242,239,232,.42)')}
+const v=f(u);c.globalAlpha=i===4?cl((1.3-v)/.3):1;ball(c,lerp(x0,x1,v),y,Math.min(12,rh*.25),col);c.globalAlpha=1})}},
+
+{id:'enter',sec:'s9',title:'Entrance · exit motion',terms:['Fade in · out','Rise in (slide up)','Slide in','Scale pop','Slam in','Blur in','Mask reveal','Exit (accelerate out)'],
+desc:'How text or cards enter and leave the screen. Switch effects to compare how the same sentence looks. Add a word offset and the words come in one after another.',
+ctl:[SEL('fx','Effect',[['fade','Fade in'],['rise','Rise in (slide up)'],['slide','Slide in (alternating sides)'],['pop','Scale pop'],['slam','Slam in'],['blur','Blur in'],['mask','Mask reveal'],['exit','Exit (accelerate out)']],'rise'),TX('txt','Sentence','Data is the new language of the hospital'),R('dur','Duration per word',.15,1.5,.05,.6,'s'),R('dist','Travel distance',0,160,5,50,' px'),R('dl','Word offset',0,250,5,80,' ms'),SEL('ez','Easing',[['out','Ease out'],['expo','Exponential ease-out'],['back','Overshoot'],['soft','Soft start · long ease-out'],['lin','Linear']],'out')],
+dur:p=>{const n=p.txt.trim().split(/\s+/).length;return(p.fx==='exit'?.9:.2)+(n-1)*p.dl/1000+p.dur+.2},hold:1.2,
+draw(c,W,H,t,p){const words=p.txt.trim().split(/\s+/).filter(Boolean);if(!words.length)return;const fs=cl(W/15,16,48),font=`700 ${fs}px ${FONT}`,L=wordsLayout(c,words,W,fs,font),lh=fs*1.3,y0=H/2-(L.n-1)*lh/2,e=EZ[p.ez];
+const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1e2140');g.addColorStop(1,'#3a2346');c.fillStyle=g;c.fillRect(0,0,W,H);c.font=font;c.textBaseline='middle';c.textAlign='left';
+L.items.forEach((it,i)=>{const y=y0+it.li*lh,st=(p.fx==='exit'?.9:.2)+i*p.dl/1000,q0=cl((t-st)/p.dur);let q=e(q0),dx=0,dy=0,s=1,al=1,bl=0;
+if(p.fx==='exit'){const qi=EZ.in(q0);dy=-qi*p.dist*1.6;al=1-q0}else{if(q0<=0)return;if(p.fx==='fade')al=q;else if(p.fx==='rise'){dy=(1-q)*p.dist;al=cl(q0*2)}else if(p.fx==='slide'){dx=(i%2?1:-1)*(1-q)*p.dist*2;al=cl(q0*2)}else if(p.fx==='pop'){s=Math.max(0,q);al=cl(q0*3)}else if(p.fx==='slam'){const qi=EZ.in(q0);s=lerp(2.8,1,qi);al=cl(q0*2.5);const tau=t-st-p.dur;if(tau>0){const k2=Math.exp(-9*tau);dx=k2*Math.sin(tau*70)*6;dy=k2*Math.cos(tau*55)*4}}else if(p.fx==='blur'){bl=(1-q)*16;al=cl(q0*1.5)}else if(p.fx==='mask'){dy=(1-q)*lh*1.05}}
+c.save();if(p.fx==='mask'){c.beginPath();c.rect(0,y-lh/2,W,lh);c.clip()}c.globalAlpha=cl(al);c.translate(it.x+it.w/2+dx,y+dy);c.scale(s,s);blurred(c,bl,()=>{c.fillStyle='#fff';c.font=font;c.textAlign='center';c.fillText(it.t,0,0)});c.restore()})}},
+
+{id:'emph',sec:'s9',title:'Emphasis motion: number roll · line draw · highlighter · gloss',terms:['Number roll · count up','Line draw','Highlighter · color band','Light sweep (gloss)'],
+desc:'Movements that draw attention to something already on screen. A number rolls up from 0, a line appears as if drawn, a highlighter band sweeps behind the key phrase, and a light sweeps once across a card.',
+ctl:[SEL('fx','Emphasis effect',[['count','Number roll (count up)'],['line','Line draw'],['hl','Highlighter · color band'],['gloss','Light sweep (gloss)']],'count'),R('dur','Duration',.4,4,.1,1.6,'s'),R('num','Target number',10,100000,10,12480),TX('txt','Sentence (highlighter)','The key to change is data quality'),TX('key','Phrase to highlight','data quality'),SEL('col','Color',[['yellow','Yellow'],['sky','Sky'],['pink','Pink'],['green','Lime']],'yellow'),SEL('ez','Easing',[['expo','Exponential ease-out'],['out','Ease out'],['io','Ease in-out'],['soft','Soft start · long ease-out'],['lin','Linear']],'expo')],
+dur:p=>p.dur+.3,hold:1.2,
+draw(c,W,H,t,p){const k=EZ[p.ez](cl((t-.3)/p.dur)),col=COLS[p.col];const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#202230');g.addColorStop(1,'#14151b');c.fillStyle=g;c.fillRect(0,0,W,H);
+if(p.fx==='count'){const v=Math.round(p.num*k);txt(c,'Total participants',W/2,H*.24,S.mut,Math.max(12,W/40),'center',600);txt(c,v.toLocaleString('en-US'),W/2,H*.48,'#fff',Math.min(W/6.5,H*.28),'center',800);rr(c,W*.2,H*.72,W*.6,8,4,'rgba(255,255,255,.12)');rr(c,W*.2,H*.72,W*.6*k,8,4,col)}
+else if(p.fx==='line'){const P=[.08,.5,.22,.42,.36,.55,.5,.3,.64,.38,.78,.18,.92,.12].reduce((a,v,i)=>(i%2?a[a.length-1].push(H*(.15+v*1.2)):a.push([W*v]),a),[]);for(let i=0;i<4;i++)ln(c,W*.06,H*(.25+i*.18),W*.94,H*(.25+i*.18),'rgba(255,255,255,.07)',1);
+let tot=0;for(let i=1;i<P.length;i++)tot+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);let rem=tot*k,hx=P[0][0],hy2=P[0][1];c.strokeStyle=col;c.lineWidth=Math.max(3,H*.012);c.lineJoin='round';c.lineCap='round';c.beginPath();c.moveTo(P[0][0],P[0][1]);
+for(let i=1;i<P.length&&rem>0;i++){const sl=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]),f=Math.min(1,rem/sl);hx=lerp(P[i-1][0],P[i][0],f);hy2=lerp(P[i-1][1],P[i][1],f);c.lineTo(hx,hy2);rem-=sl}c.stroke();dot(c,hx,hy2,Math.max(4,H*.016),'#fff')}
+else if(p.fx==='hl'){const s=p.txt||'',key=p.key||'',fs=cl(W/(Math.max(8,[...s].length)*.62),14,44);c.font=`700 ${fs}px ${FONT}`;const tw=c.measureText(s).width,x0=(W-tw)/2,i0=s.indexOf(key),y=H/2;
+if(i0>=0&&key){const kx=x0+c.measureText(s.slice(0,i0)).width,kw=c.measureText(key).width;c.globalAlpha=.6;rr(c,kx-4,y-fs*.05,(kw+8)*k,fs*.5,4,col);c.globalAlpha=1}c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.fillText(s,x0,y)}
+else{const cw=W*.56,ch=H*.5,x0=(W-cw)/2,y0=(H-ch)/2;cardG(c,x0,y0,cw,ch,22,'#2b5fb8');txt(c,'New feature',x0+cw*.08,y0+ch*.3,'rgba(255,255,255,.8)',Math.max(11,ch*.09),'left',600);txt(c,'Data platform',x0+cw*.08,y0+ch*.55,'#fff',Math.max(16,ch*.16),'left',800);
+c.save();c.beginPath();if(c.roundRect)c.roundRect(x0,y0,cw,ch,22);else c.rect(x0,y0,cw,ch);c.clip();const bx=lerp(x0-cw*.4,x0+cw*1.4,k);c.translate(bx,y0+ch/2);c.rotate(-.35);const lg=c.createLinearGradient(-cw*.1,0,cw*.1,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.55)');lg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=lg;c.fillRect(-cw*.1,-ch,cw*.2,ch*2);c.restore()}}},
+
+{id:'kin',sec:'s6',title:'Kinetic typography',terms:['Kinetic typography'],
+desc:'Text that moves to a rhythm so it seems to speak. One word arrives per beat, and the emphasized word bursts out bigger and in another color. Change the tempo to change the speaking speed.',
+ctl:[TX('txt','Sentence','Start small then go big'),SEL('st','Style',[['pop','One big word at a time'],['emph','Grow the key word in the sentence'],['stack','Stacked lines (fit width)'],['tilt','Tilted stack']],'stack'),R('bpm','Tempo',60,180,1,110,' BPM'),R('big','Emphasis size',1,3,.1,1.8,'×'),SEL('key','Word to emphasize',[['last','Last word'],['first','First word'],['longest','Longest word']],'last')],
+dur:p=>(p.txt.trim().split(/\s+/).length+.5)*60/p.bpm+.3,hold:1,
+draw(c,W,H,t,p){const ws=p.txt.trim().split(/\s+/).filter(Boolean);if(!ws.length)return;const b=60/p.bpm,n=ws.length,ki=p.key==='first'?0:p.key==='last'?n-1:ws.reduce((m,w,i)=>[...w].length>[...ws[m]].length?i:m,0),idx=Math.min(n-1,Math.floor((t-.3)/b));
+c.fillStyle='#111216';c.fillRect(0,0,W,H);const pq=i=>EZ.back(cl((t-.3-i*b)/(b*.45)));
+if(p.st==='pop'){if(idx<0)return;const w=ws[idx],big=idx===ki?p.big:1,fs=Math.min(W*.8/Math.max(1,[...w].length)/.95,H*.3)*Math.min(1.4,big),s=pq(idx);c.save();c.translate(W/2,H/2);c.scale(s,s);txt(c,w,0,0,idx===ki?S.gold:'#fff',fs,'center',800);c.restore()}
+else if(p.st==='emph'){const base=cl(W/16,14,40);const lines=[ws.slice(0,ki).join(' '),ws[ki],ws.slice(ki+1).join(' ')];let y=H/2-base*1.6;lines.forEach((L,li)=>{if(!L)return;const first=li===0?0:li===1?ki:ki+1,show=idx>=first;if(!show)return;const fs=li===1?base*p.big:base,s=pq(first);c.save();c.translate(W/2,y+(li===1?fs*.5:0));c.scale(s,s);txt(c,L,0,0,li===1?S.gold:'#fff',fs,'center',800);c.restore();y+=li===1?fs*1.05:base*1.3})}
+else{let tot=0;const rows=ws.slice(0,Math.max(0,idx+1)).map((w,i)=>{c.font=`800 100px ${FONT}`;const mw=c.measureText(w).width,fs=Math.min(W*.82/mw*100,H*.3)*(i===ki?1:.8);tot+=fs*.95;return{w,fs,i}});
+let y=H/2-tot/2;const lift=0;rows.forEach(r=>{const s=pq(r.i);c.save();c.translate(W/2,y+r.fs*.47+lift);if(p.st==='tilt')c.rotate((r.i%2?1:-1)*.07);c.scale(s,s);txt(c,r.w,0,0,r.i===ki?S.gold:'#fff',r.fs,'center',800);c.restore();y+=r.fs*.95})}
+for(let i=0;i<4;i++)dot(c,W-60+i*14,H-16,4,i===((Math.floor(t/b)%4)+4)%4?S.gold:S.dim)}},
+
+{id:'behind',sec:'s6',title:'Text behind subject',terms:['Text behind subject'],
+desc:'Large text is slipped between the background and the person, so the letters seem to rise from behind them. In real work, a cut-out layer of just the person goes on top. Turn off Text behind person to see the difference.',
+ctl:[TX('txt','Text','SEOUL'),CHK('back','Text behind person',true),SEL('anim','Entrance',[['rise','Rise from below'],['fade','Fade'],['track','Letter spacing tightens'],['scale','Grow in']],'rise'),R('ty','Text height',.2,.7,.01,.38),R('sz','Text size',.5,1.5,.05,1,'×')],
+dur:()=>1.6,hold:1.4,
+draw(c,W,H,t,p){c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);c.fillStyle='rgba(10,14,30,.25)';c.fillRect(0,0,W,H);const q=EZ.out(cl(t/1.3)),s=p.txt||'',ch=[...s];
+const T=()=>{const fs=Math.min(H*.4*p.sz,W*.9/Math.max(1,ch.length)/.68);c.save();c.font=`900 ${fs}px ${FONT}`;c.textBaseline='middle';c.textAlign='left';let al=1,dy=0,sp=fs*.04,sc=1;if(p.anim==='rise')dy=(1-q)*H*.35;else if(p.anim==='fade')al=q;else if(p.anim==='track'){sp=lerp(fs*.5,fs*.04,q);al=cl(q*1.5)}else{sc=lerp(.6,1,q);al=cl(q*1.5)}
+const widths=ch.map(x=>c.measureText(x).width),tw=widths.reduce((a,b)=>a+b,0)+sp*(ch.length-1);c.globalAlpha=al;c.translate(W/2,H*p.ty+dy);c.scale(sc,sc);let x=-tw/2;c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=12;ch.forEach((x2,i)=>{c.fillText(x2,x,0);x+=widths[i]+sp});c.restore()};
+const Pp=()=>person(c,W/2,H*1.02,H*.78);if(p.back){T();Pp()}else{Pp();T()}}},
+
+{id:'shape',sec:'s2',title:'Morph · float · 3D flip · seamless loop',terms:['Morph (shape change)','Float (idle)','3D tilt · flip','Seamless loop'],
+desc:'Movements that keep an element looking alive. A morph melts one shape into another, a float hovers gently in place, a 3D flip turns a card front to back, and a seamless loop repeats without a seam because the start and end match.',
+ctl:[SEL('fx','Effect',[['morph','Morph (shape change)'],['float','Float (idle)'],['flip','3D flip'],['tilt','3D tilt (follows the pointer)'],['loop','Seamless loop']],'morph'),SEL('seq','Morph shapes',[['csq','Circle → rounded square → star'],['heart','Circle → heart'],['blob','Droplet → circle'],['all','All in turn']],'csq'),R('dur','Duration',.4,4,.1,1.2,'s'),R('amt','Intensity',.1,1,.05,.6),SEL('ez','Easing',[['io','Ease in-out'],['back','Overshoot'],['expo','Exponential ease-out'],['lin','Linear']],'io')],
+dur:p=>p.fx==='morph'?({csq:3,heart:2,blob:2,all:5}[p.seq])*(p.dur+.5):p.fx==='flip'?2*p.dur+1.2:2*p.dur,hold:0,
+draw(c,W,H,t,p){const g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.7);g.addColorStop(0,'#2c2c34');g.addColorStop(1,'#141418');c.fillStyle=g;c.fillRect(0,0,W,H);const R0=H*.3,e=EZ[p.ez];
+if(p.fx==='morph'){const SQ={csq:['circle','square','star'],heart:['circle','heart'],blob:['blob','circle'],all:['circle','square','star','heart','blob']}[p.seq],seg=p.dur+.5,i=Math.floor(t/seg)%SQ.length,k=e(cl((t-i*seg-.5)/p.dur)),j=(i+1)%SQ.length;drawPts(c,mixPts(shapePts(SQ[i],R0),shapePts(SQ[j],R0),k),W/2,H/2,mixCol(PAL[i%4],PAL[j%4],k))}
+else if(p.fx==='float'){const ph=2*Math.PI*t/(2*p.dur),y=Math.sin(ph)*p.amt*H*.06,r=Math.sin(ph+1)*p.amt*.06,cw=W*.36,chh=H*.42;c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(W/2,H*.86,cw*.42*(1-y/H*2),H*.03,0,0,7);c.fill();c.save();c.translate(W/2,H/2+y);c.rotate(r);cardG(c,-cw/2,-chh/2,cw,chh,20,S.acc);txt(c,'Floating card',0,0,'#fff',Math.max(13,chh*.12),'center',700);c.restore()}
+else if(p.fx==='flip'||p.fx==='tilt'){const cw=W*.36,chh=H*.5;let ry,rx=0;if(p.fx==='flip'){const k1=e(cl(t/p.dur)),k2=e(cl((t-p.dur-.6)/p.dur));ry=Math.PI*(k1+k2)}else{const ph=2*Math.PI*t/(2*p.dur);ry=Math.cos(ph)*p.amt*.6;rx=Math.sin(ph)*p.amt*.45;dot(c,W/2+Math.cos(ph)*W*.32,H/2-Math.sin(ph)*H*.32,5,'rgba(255,255,255,.7)')}
+const Pz=W*1.1,cor=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>{const x=sx*cw/2*Math.cos(ry),y=sy*chh/2*Math.cos(rx),z=sx*cw/2*Math.sin(ry)+sy*chh/2*Math.sin(rx),f=Pz/(Pz+z*.9);return[W/2+x*f,H/2+y*f]});
+const front=Math.cos(ry)>=0;poly(c,cor,front?S.acc:S.gold);c.save();c.translate(W/2,H/2);c.scale(Math.max(.02,Math.abs(Math.cos(ry))),Math.cos(rx));txt(c,front?'Front':'Back',0,0,front?'#fff':'#1d1d1f',Math.max(14,chh*.13),'center',800);c.restore();
+if(p.fx==='tilt'){const hl=c.createRadialGradient(W/2-Math.sin(ry)*cw*.6,H/2+Math.sin(rx)*chh*.6,0,W/2,H/2,cw*.7);hl.addColorStop(0,'rgba(255,255,255,.35)');hl.addColorStop(1,'rgba(255,255,255,0)');c.save();c.beginPath();cor.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();c.fillStyle=hl;c.fillRect(0,0,W,H);c.restore()}}
+else{const L=2*p.dur,ph=(t%L)/L;for(let i=0;i<10;i++){const a=(i/10+ph)*Math.PI*2;dot(c,W/2+Math.cos(a)*H*.18,H*.42+Math.sin(a)*H*.18,H*.022,`rgba(100,210,255,${.15+.85*(i/9)})`)}
+const s='Endless · flowing · loop · ',fs=Math.max(14,H*.08);c.font=`700 ${fs}px ${FONT}`;const tw=c.measureText(s).width,ox=-ph*tw;for(let x=ox;x<W;x+=tw)txt(c,s,x,H*.82,'#fff',fs,'left',700);
+c.strokeStyle=S.gold;c.lineWidth=3;c.beginPath();c.arc(W-40,34,16,-Math.PI/2,-Math.PI/2+ph*Math.PI*2);c.stroke();txt(c,'Start = end',W-64,34,S.mut,11,'right')}}},
+
+{id:'rates',sec:'s7',title:'Frame rates compared: 60 · 30 · 24 · 12',terms:['Frames and fps','60 · 30 · 24 · 12 compared'],
+desc:'The difference is how many images per second show the same motion. 60 looks very smooth, 30 is the broadcast and social default, 24 feels cinematic, and 12 feels like hand-drawn animation.',
+ctl:[R('sp','Back-and-forth speed',.2,2,.05,.6,' cycles/s'),CHK('mb','Motion blur on 24 · 12',false),SEL('obj','Object',[['ball','Ball'],['bar','Bar'],['text','Text']],'ball')],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p){const R4=[[60,'60fps smooth'],[30,'30fps standard'],[24,'24fps film'],[12,'12fps animation']],lh=H/4,X=tt=>W*.58+W*.3*Math.sin(2*Math.PI*p.sp*tt);
+R4.forEach(([fps,lab],i)=>{const y0=i*lh,tq=Math.floor(t*fps)/fps,n=p.mb&&fps<=24?6:1,ex=.5/fps;for(let j=0;j<n;j++){const ts=tq-ex*(n>1?j/(n-1):0);c.globalAlpha=1/(j+1);c.save();c.beginPath();c.rect(0,y0,W,lh);c.clip();c.fillStyle=i%2?'#1a1a1e':'#202026';c.fillRect(0,y0,W,lh);const x=X(ts),y=y0+lh/2;
+if(p.obj==='ball')ball(c,x,y,lh*.26,PAL[i]);else if(p.obj==='bar')rr(c,x-lh*.12,y0+lh*.15,lh*.24,lh*.7,4,PAL[i]);else txt(c,'MOTION',x,y,PAL[i],lh*.42,'center',800);c.restore()}c.globalAlpha=1;txt(c,lab,12,y0+lh/2,'#fff',Math.max(11,W/54),'left',600)})}},
+
+{id:'analog',sec:'s7',title:'Analog texture: grain · texture · weave · 1-pixel stepping',terms:['Analog look','Film grain','Texture overlay','Ones · twos · held frames','Text jitter (1-pixel stepping)'],
+desc:'Ways to add film-like warmth to an overly smooth digital image. Layer grain, paper or dust textures, a low frame rate, faded color and a slight gate weave. Set the view to "1-pixel stepping comparison" to see, magnified, why slow-moving text seems to shiver.',
+ctl:[SEL('src','Screen',[['photo','Landscape photo'],['title','Title card'],['jitter','1-pixel stepping comparison']],'photo'),R('grain','Film grain',0,1,.05,.4),SEL('tex','Texture',[['none','None'],['paper','Paper'],['scan','Scanlines (CRT)'],['dust','Dust · scratches'],['leak','Light leak']],'dust'),SEL('fps','Frames',[['30','30fps'],['24','24fps (on ones)'],['12','12fps (on twos)'],['8','8fps']],'12'),SEL('col','Color',[['orig','Original'],['warm','Warm'],['faded','Faded'],['bw','Black and white'],['cool','Cool']],'warm'),R('vg','Vignetting',0,1,.05,.4),R('jit','Weave (gate weave) · text speed',0,1,.05,.3)],
+dur:()=>3600,hold:0,
+draw(c,W,H,t,p,d){const fps=+p.fps,fn=Math.floor(t*fps),tq=fn/fps;
+if(p.src==='jitter'){const v=3+p.jit*20,x=W*.08+(t*v)%(W*.35),dp=d.dp||1;c.fillStyle='#16161a';c.fillRect(0,0,W,H);txt(c,'Smooth (subpixel position)',12,H*.12,S.mut,11);txt(c,'Rounded to whole pixels',12,H*.56,S.mut,11);
+c.font=`600 ${Math.max(14,H*.07)}px ${FONT}`;c.fillStyle='#fff';c.textBaseline='middle';c.textAlign='left';c.fillText('Slow caption',x,H*.3);c.fillText('Slow caption',Math.round(x*dp)/dp,H*.74);
+const zw=W*.14,zh=H*.16;[[H*.3,H*.12],[H*.74,H*.56]].forEach(([yy,ly])=>{c.imageSmoothingEnabled=false;try{c.drawImage(c.canvas,(x+2)*dp,(yy-zh/2)*dp,zw*dp,zh*dp,W*.56,yy-zh*1.2,zw*2.8,zh*2.4)}catch(e){}c.imageSmoothingEnabled=true;c.strokeStyle='rgba(255,255,255,.4)';c.strokeRect(W*.56,yy-zh*1.2,zw*2.8,zh*2.4)});txt(c,'Zoom',W*.56,H*.06,S.mut,11);return}
+const wx=(rnd(fn*1.7)-.5)*p.jit*W*.008,wy=(rnd(fn*2.9)-.5)*p.jit*H*.014,fl={orig:'none',warm:'sepia(.35) saturate(1.25) contrast(1.05)',faded:'saturate(.55) contrast(.85) brightness(1.08)',bw:'grayscale(1) contrast(1.2)',cool:'saturate(.85) hue-rotate(-14deg) brightness(.98)'}[p.col];
+c.save();c.translate(W/2+wx,H/2+wy);if(HASF&&fl!=='none')c.filter=fl;if(p.src==='photo'){const s=1.05+.02*Math.sin(tq*.6);c.scale(s,s);c.drawImage(off(1600,900,sceneDay,'day'),-W/2,-H/2,W,H)}else{c.scale(1.04,1.04);const g=c.createLinearGradient(-W/2,-H/2,W/2,H/2);g.addColorStop(0,'#3b2a20');g.addColorStop(1,'#16110f');c.fillStyle=g;c.fillRect(-W/2,-H/2,W,H);txt(c,'Warmth of film',0,-H*.04+Math.sin(tq)*2,'#f6e6c8',Math.min(W/8,H*.18),'center',800);txt(c,'Analog texture test',0,H*.14,'#c9b393',Math.max(12,H*.05),'center',500)}c.restore();
+if(!HASF&&p.col!=='orig'){c.fillStyle={warm:'rgba(255,170,90,.16)',faded:'rgba(230,220,200,.22)',bw:'rgba(128,128,128,.4)',cool:'rgba(90,150,255,.14)'}[p.col];c.fillRect(0,0,W,H)}
+if(p.vg>0){const g=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,Math.hypot(W,H)/2);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${p.vg*.85})`);c.fillStyle=g;c.fillRect(0,0,W,H)}
+if(p.tex==='paper'){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=.55;c.drawImage(paperImg(),0,0,W,H);c.restore()}else if(p.tex==='scan'){c.fillStyle='rgba(0,0,0,.22)';for(let y=(fn%3);y<H;y+=3)c.fillRect(0,y,W,1)}else if(p.tex==='dust'){for(let i=0;i<14;i++)dot(c,rnd(fn*13+i)*W,rnd(fn*7+i+.5)*H,rnd(fn+i)*1.8+.4,`rgba(${rnd(i+fn)<.5?'0,0,0':'255,250,235'},.6)`);if(rnd(fn*.37)<.35){const x=rnd(fn*3.3)*W;ln(c,x,0,x+rnd(fn)*6-3,H,'rgba(255,250,235,.25)',1)}}else if(p.tex==='leak'){c.save();c.globalCompositeOperation='screen';const lx=W*(.2+.6*(.5+.5*Math.sin(tq*.7))),g=c.createRadialGradient(lx,H*.2,0,lx,H*.2,W*.5);g.addColorStop(0,'rgba(255,140,60,.5)');g.addColorStop(1,'rgba(255,60,90,0)');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()}
+if(p.grain>0){c.save();c.globalCompositeOperation='overlay';c.globalAlpha=p.grain*.6;c.drawImage(grainImg(fn%8),0,0,W,H);c.restore()}}},
+
+{id:'trans2',sec:'s5',title:'Transition set: push · whip · zoom · into the screen · morph and more',terms:['Cut on action','Jump cut','Push · slide','Whip transition','Zoom transition','Into the screen','Morph transition','Camera move transition','Object wipe','Light leak transition'],
+desc:'Many ways to join two scenes. A plain cut is the default; use these when the intent is clear. Cut on action and jump cut are made purely by where you cut, with no effect; the rest blend or push the two scenes.',
+ctl:[SEL('tr','Transition',[['action','Cut on action'],['jump','Jump cut'],['push','Push · slide'],['whip','Whip transition'],['zoom','Zoom transition'],['portal','Into the screen'],['morph','Morph transition'],['camera','Camera move transition'],['obj','Object wipe'],['leak','Light leak transition']],'push'),R('td','Transition duration',.15,1.5,.05,.5,'s'),SEL('dir','Direction',[['l','Left'],['r','Right'],['u','Up'],['d','Down']],'l'),R('hold','Scene duration',.5,3,.1,1.2,'s')],
+dur:p=>2*p.hold+p.td,hold:0,
+draw(c,W,H,t,p){const hd=p.hold,k=cl((t-hd)/p.td),dv={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[p.dir],S0=(i,x=0,y=0,s=1,al=1,bl=0)=>{c.save();c.globalAlpha=al;c.translate(W/2+x,H/2+y);c.scale(s,s);c.translate(-W/2,-H/2);blurred(c,bl,()=>SC[i](c,W,H));c.restore()};
+const tr=p.tr;
+if(tr==='push'||tr==='whip'){const n=tr==='whip'?7:1,eio=x=>x<=0?0:x>=1?1:x<.5?2**(20*x-10)/2:(2-2**(-20*x+10))/2;for(let j=0;j<n;j++){const kk=cl((t-j*.012-hd)/p.td),e=tr==='whip'?eio(kk):EZ.io(kk);c.globalAlpha=1/(j+1);S0(0,dv[0]*e*W,dv[1]*e*H);S0(1,-dv[0]*(1-e)*W,-dv[1]*(1-e)*H)}c.globalAlpha=1}
+else if(tr==='zoom'){if(k<.5){const q=EZ.in(k*2);S0(0,0,0,1+q*2.2,1,q*12)}else{const q=EZ.out((k-.5)*2);S0(1,0,0,1+(1-q)*1.6,1,(1-q)*12)}}
+else if(tr==='portal'){const sw=W*.34,sh=H*.34,e=EZ.in(k)*.9+EZ.io(k)*.1,s=lerp(1,W/sw,e);c.save();c.translate(W/2,H/2);c.scale(s,s);c.translate(-W/2,-H/2);SC[0](c,W,H);rr(c,W/2-sw/2-8,H/2-sh/2-8,sw+16,sh+16,14,'#111');c.save();c.beginPath();c.rect(W/2-sw/2,H/2-sh/2,sw,sh);c.clip();c.translate(W/2-sw/2,H/2-sh/2);c.scale(sw/W,sh/H);SC[1](c,W,H);c.restore();c.restore();if(k>=1)SC[1](c,W,H)}
+else if(tr==='morph'){const e=EZ.io(k);S0(0);c.globalAlpha=e;S0(1);c.globalAlpha=1;drawPts(c,mixPts(shapePts('circle',H*.18),shapePts('square',H*.2),e),lerp(W*.3,W*.65,e),H/2,mixCol(S.gold,S.acc,e))}
+else if(tr==='camera'){const e=EZ.io(k),gap=1.15,ox=-dv[0]*e*W*gap,oy=-dv[1]*e*H*gap;c.save();c.translate(ox,oy);c.save();c.beginPath();c.rect(0,0,W,H);c.clip();SC[0](c,W,H);c.restore();c.translate(-dv[0]*W*gap,-dv[1]*H*gap);c.save();c.beginPath();c.rect(0,0,W,H);c.clip();SC[1](c,W,H);c.restore();c.restore();
+for(let i=0;i<5;i++){const fx=(i*.5)*W+ox*1.6,fy=H*(.9+.05*Math.sin(i))+oy*1.6;c.fillStyle='rgba(12,26,20,.9)';c.beginPath();c.ellipse(((fx%(W*2.5))+W*2.5)%(W*2.5)-W*.25,fy,W*.08,H*.06,i,0,Math.PI*2);c.fill()}}
+else if(tr==='obj'){const e=EZ.io(k),horiz=dv[1]===0,len=horiz?W:H,ow=len*.45,pos=lerp(len,-ow,e),m=dv[0]+dv[1]<0;S0(0);c.save();c.beginPath();if(horiz){const x=m?pos:W-pos-ow;m?c.rect(x+ow,0,W,H):c.rect(0,0,x,H)}else{const y=m?pos:H-pos-ow;m?c.rect(0,y+ow,W,H):c.rect(0,0,W,y)}c.clip();S0(1);c.restore();
+const x=horiz?(m?pos:W-pos-ow):0,y=horiz?0:(m?pos:H-pos-ow);if(k>0&&k<1)cardG(c,horiz?x:-20,horiz?-20:y,horiz?ow:W+40,horiz?H+40:ow,30,'#2a2d3a')}
+else if(tr==='leak'){S0(k<.5?0:1);const I=Math.sin(Math.PI*k);if(I>0){c.save();c.globalCompositeOperation='lighter';[[S.acc,.0],['#ff9f0a',.3],['#ff6fae',.6]].forEach(([col,o])=>{const lx=W*lerp(-.2,1.2,cl(k*1.2-o*.3)),g=c.createRadialGradient(lx,H*(.3+o*.4),0,lx,H*(.3+o*.4),W*.55);g.addColorStop(0,`rgba(255,${col===S.acc?200:160},120,${.7*I})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H)});c.fillStyle=`rgba(255,240,220,${.55*I*I})`;c.fillRect(0,0,W,H);c.restore()}}
+else if(tr==='action'){const tot=2*hd+p.td,ox=t<hd?lerp(.12,.55,t/hd):lerp(.45,.88,(t-hd)/(tot-hd));if(t<hd){c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);ball(c,W*ox,H*.72,H*.04,'#ff8a3d')}else{c.save();c.translate(W/2,H/2);c.scale(3,3);c.translate(-W*.55,-H*.72);c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);c.restore();ball(c,W*ox,H*.6,H*.13,'#ff8a3d')}}
+else{const tot=2*hd+p.td,i=Math.min(3,Math.floor(t/(tot/4))),J=[[.5,1],[.42,1.06],[.57,.96],[.47,1.12]][i];c.drawImage(off(1600,900,sceneDay,'day'),0,0,W,H);c.fillStyle='rgba(10,14,30,.2)';c.fillRect(0,0,W,H);person(c,W*J[0],H*1.02,H*.7*J[1]);if(t-i*tot/4<.1&&i>0)txt(c,'Cut',W-14,18,'#fff',13,'right',700)}
+const tot=2*hd+p.td,L=W*.05,Rr=W*.95;ln(c,L,H-10,Rr,H-10,'rgba(255,255,255,.35)',3);c.fillStyle='rgba(255,90,54,.7)';c.fillRect(lerp(L,Rr,hd/tot),H-14,(Rr-L)*p.td/tot,8);dot(c,lerp(L,Rr,cl(t/tot)),H-10,5,'#fff')}},
+
+{id:'jl',sec:'s5',title:'J-cut · L-cut',terms:['J-cut · L-cut'],
+desc:'An edit that cuts picture and sound at different moments. In a J-cut the next scene’s sound arrives before its picture; in an L-cut the previous scene’s sound continues after the picture changes. In the timeline below, see how the cut points on the picture and sound tracks are offset.',
+ctl:[SEL('mode','Edit type',[['plain','Plain cut (picture and sound together)'],['j','J-cut (next sound first)'],['l','L-cut (previous sound lingers)'],['both','J-cut then L-cut (three scenes)']],'j'),R('off','Offset',.2,2,.1,.8,'s'),R('hold','Scene duration',2,5,.5,3,'s')],
+dur:p=>(p.mode==='both'?3:2)*p.hold,hold:0,
+draw(c,W,H,t,p){const n=p.mode==='both'?3:2,hd=p.hold,tot=n*hd,vc=[],ac=[];for(let i=1;i<n;i++){vc.push(i*hd);const m=p.mode==='both'?(i===1?'j':'l'):p.mode;ac.push(i*hd+(m==='j'?-p.off:m==='l'?p.off:0))}
+const idx=(cuts,tt)=>cuts.filter(x=>tt>=x).length,vi=idx(vc,t),ai=idx(ac,t),vh=H*.62,names=['Wind','Waves','City noise'];c.save();c.beginPath();c.rect(0,0,W,vh);c.clip();c.translate(W/2,vh/2);c.scale(vh/H,vh/H);c.translate(-W/2,-H/2);SC[vi](c,W,H);c.restore();
+rr(c,W*.2,vh-36,W*.6,26,13,'rgba(0,0,0,.55)');txt(c,`Now hearing: scene ${'ABC'[ai]} (${names[ai]})`,W/2,vh-23,ai===vi?'#fff':S.gold,Math.max(11,W/56),'center',600);
+const L=W*.1,Rr=W*.96,X=x=>lerp(L,Rr,x/tot),cols=['#ff9f0a','#39c6c0','#bf5af2'],tracks=[['Screen',vc,vh+H*.07],['Sound',ac,vh+H*.21]];tracks.forEach(([lab,cuts,y])=>{txt(c,lab,10,y+H*.045,S.mut,11);const ed=[0,...cuts,tot];for(let i=0;i<n;i++){rr(c,X(ed[i])+1,y,X(ed[i+1])-X(ed[i])-2,H*.09,4,cols[i]);if(lab==='Sound')for(let x=X(ed[i])+4;x<X(ed[i+1])-4;x+=4){const a=(rnd(x)*.7+.2)*H*.035;ln(c,x,y+H*.045-a,x,y+H*.045+a,'rgba(0,0,0,.35)',2)}txt(c,'ABC'[i],X(ed[i])+6,y+H*.045,'#1d1d1f',11,'left',700)}});
+ln(c,X(t),vh+H*.04,X(t),H-4,'#fff',2)}}
+];
+D.push(...NEWD);
+const ORDER=['princ','stop','mickey','ease4','bez','ease2','ramp','bounce','spring','drift','shape','duck','stagger','enter','emph','type','kin','behind','cam','fast','lens','fly','ken','para','dolly','cut','trans2','match','vig','jl','rates','drop','blur','analog'];
+D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+
+/* ---------- ver5 additions: code export ---------- */
+Object.assign(CODE,{
+cam:p=>{const a=p.amt,ez=EZCSS[p.ez],D=f2(p.dur,1),dep=p.dep,dc=lerp(1,.55,dep),rel=[.15,.55,1].map(x=>lerp(1,x,dep)/dc),zoom=2666.7,ZL=rel.map((r,i)=>`  ${['Far background','Card','Front leaves'][i]}: Z = ${Math.round(zoom*(1/r-1))}, Scale ${f2(100/r,1)}%`).join('\n'),ezA=EZAE[p.ez];let web,ae;
+const lay=`.far  { --k: ${f2(rel[0])}; }   /* Far layer: moves less */
+.mid  { --k: 1; }
+.near { --k: ${f2(rel[2])}; }   /* Near layer: moves more */`;
+if(p.mv==='pushin'||p.mv==='pullout'){const z0=p.mv==='pushin'?1:1+a*1.6,z1=p.mv==='pushin'?1+a*1.6:1;web=`@property --zoom { syntax: "<number>"; inherits: true; initial-value: 1; }
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam { from { --zoom: ${f2(z0)}; } to { --zoom: ${f2(z1)}; } }
+${lay}
+.layer { transform: scale(calc(1 + (var(--zoom) - 1) * var(--k))); }`;ae=`[After Effects] 3D layers + camera (Zoom ${zoom} px)
+Camera Position Z: 0 s ${-Math.round(zoom/z0)}  →  ${D}s ${-Math.round(zoom/z1)}
+${ezA}
+Layer depths:
+${ZL}`}
+else if(p.mv==='pan'||p.mv==='tilt'){const ax=p.mv==='pan'?'X':'Y',v=f2(a*95,1),th=f2(Math.atan(a*.95*(p.mv==='pan'?1920:1080)/zoom)*180/Math.PI,1);web=`/* ${p.mv==='pan'?'Pan':'Tilt'}: every layer moves by the same amount (no depth difference) */
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam {
+  from { transform: translate${ax}(${v}%); }
+  to   { transform: translate${ax}(-${v}%); }
+}`;ae=`[After Effects] Camera stays in place; only its direction turns
+Camera ${p.mv==='pan'?'Y Rotation':'X Rotation'}: 0 s ${p.mv==='pan'?'-':''}${th}°  →  ${D}s ${p.mv==='pan'?'':'-'}${th}°
+${ezA}
+(For 2D: parent all layers to a Null and move the Null Position ${ax}by ±${Math.round(a*.95*(p.mv==='pan'?1920:1080))} px)`}
+else if(p.mv==='truck'){const v=f2(a*95,1);web=`@property --camx { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam { from { --camx: -${v}vw; } to { --camx: ${v}vw; } }
+${lay}
+.layer { transform: translateX(calc(var(--camx) * var(--k) * -1)); }`;ae=`[After Effects] 1-Node Camera
+Camera Position X: 0 s ${Math.round(960-a*.95*1920)}  →  ${D}s ${Math.round(960+a*.95*1920)}
+${ezA}
+Layer depths:
+${ZL}`}
+else if(p.mv==='roll'){const r=f2(a*.35*180/Math.PI,1);web=`.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam {
+  from { transform: scale(1.25) rotate(-${r}deg); }
+  to   { transform: scale(1.25) rotate(${r}deg); }
+}   /* Scaled to 1.25× so the corners never show */`;ae=`[After Effects] Camera Z Rotation (or Null Rotation)
+0 s -${r}°  →  ${D}s ${r}°   · Scale 125% to hide gaps at the corners
+${ezA}`}
+else if(p.mv==='orbit'){const deg=f2(a*.8*180/Math.PI,1);web=`@property --orb { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.world { animation: cam ${D}s ${ez} both; }
+@keyframes cam { from { --orb: -${deg}deg; } to { --orb: ${deg}deg; } }
+/* --o per layer: + in front of the center (cards), - behind */
+.far  { --o: ${f2(-(.55-.15)*160*dep,1)}vw; } .mid { --o: 0vw; } .near { --o: ${f2((1-.55)*160*dep,1)}vw; }
+.layer { transform: translateX(calc(sin(var(--orb)) * var(--o) * -1)); }
+.mid .hero { transform: rotateY(var(--orb)); }`;ae=`[After Effects] 2-Node Camera with the Point of Interest on the subject
+Expression on Position (orbit ±${deg}° around the subject):
+var poi = transform.pointOfInterest, R = ${zoom};
+var th = linear(time, 0, ${D}, -${deg}, ${deg}) * Math.PI / 180;
+[poi[0] + Math.sin(th) * R, poi[1], poi[2] - Math.cos(th) * R];`}
+else{web=`// Follow: the camera trails the subject slightly (follow strength ${f2(a)})
+let camX = 0;
+const FOLLOW = ${f2(.04+.2*a,3)};   // 0–1, higher follows more tightly
+function frame() {
+  camX += (subject.x - camX) * FOLLOW;
+  world.style.transform = "translateX(" + (-camX) + "px)";
+  requestAnimationFrame(frame);
+}
+frame();`;ae=`[After Effects] Expression on 1-Node Camera Position
+var target = thisComp.layer("Subject").transform.position;
+var lag = ${f2(.05+.45*(1-a))};   // seconds; smaller follows more tightly
+var p = target.valueAtTime(time - lag);
+[p[0], value[1], value[2]];`}
+return{web,ae}},
+
+fast:p=>{const a=p.amt,mv=f2(p.mv),tp=p.tp,web=[],ae=[];
+if(tp==='whip'){web.push(`// Whip pan: very short, soft at both ends
+gsap.to(".world", { x: "-100vw", duration: ${mv}, ease: "expo.inOut",
+  onStart: () => world.style.filter = "blur(${Math.round(a*12)}px)",
+  onComplete: () => world.style.filter = "none" });`);ae.push(`[After Effects] Two Position keyframes ${mv}s apart
+F9 on both keyframes → Influence 90% (very strong Easy Ease)
+Turn on Motion Blur, or Effect → Blur → Directional Blur (Direction 90°, Length ${Math.round(a*120)})`)}
+if(tp==='crash'||tp==='cs'){web.push(`// Crash zoom: snap in on one point
+gsap.to(".world", { scale: ${f2(1+a*2.2)}, duration: ${mv}, ease: "expo.out", transformOrigin: "50% 50%" });`);ae.push(`[After Effects] Scale 100% → ${f2((1+a*2.2)*100,0)}% (${mv}s)
+Last keyframe Incoming Influence 90%, first keyframe Outgoing Influence 5%`)}
+if(tp==='shake'||tp==='cs'){web.push(`// Shake: decays from the moment of impact
+function shake(el, amp = ${Math.round(a*40)}, freq = ${p.freq}, decay = ${p.decay}) {
+  const start = performance.now();
+  (function loop(now) {
+    const t = (now - start) / 1000, e = Math.exp(-decay * t) * amp;
+    el.style.transform = "translate(" + e * Math.sin(2 * Math.PI * freq * t) + "px," + e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1) + "px)";
+    if (e > 0.3) requestAnimationFrame(loop); else el.style.transform = "";
+  })(start);
+}`);ae.push(`[After Effects] Shake: expression on camera (or Null) Position
+var hit = ${tp==='cs'?'0.8 + '+mv:'0.8'};   // time of impact (s)
+var amp = ${Math.round(a*40)}, freq = ${p.freq}, decay = ${p.decay};
+var t = time - hit;
+if (t < 0) { value; } else {
+  var e = amp * Math.exp(-decay * t);
+  value + [e * Math.sin(2 * Math.PI * freq * t), e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1)];
+}`)}
+return{web:web.join('\n\n'),ae:ae.join('\n\n')}},
+
+lens:p=>{const f=+p.lens,N=+p.ap,D=5*f/50,Z={near:Math.max(.6,D-2.5),mid:D,far:D+400},vf=f2(2*Math.atan(12/f)*180/Math.PI,1),inv=1/Z[p.fp],bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z));return{
+web:`/* ${f}mm · f/${N} · focus: ${({near:'Front',mid:'Person',far:'Back'})[p.fp]} — blur amount per layer */
+.near   { filter: blur(${f2(bl(Z.near),1)}px); }
+.person { filter: blur(${f2(bl(Z.mid),1)}px); }
+.trees  { filter: blur(${f2(bl(D+15),1)}px); }
+.mount  { filter: blur(${f2(bl(Z.far),1)}px); }
+${p.rack?`/* Rack focus: add class .focus-${p.to} and focus shifts over ${f2(p.dur,1)}s */
+.layer { transition: filter ${f2(p.dur,1)}s cubic-bezier(.645, .045, .355, 1); }
+.focus-${p.to} .${{near:'near',mid:'person',far:'mount'}[p.to]} { filter: blur(0); }`:''}
+// three.js camera: camera.fov = ${vf}  (vertical field of view, full frame ${f}mm)`,
+ae:`[After Effects] Camera Settings
+  Preset: ${f}mm   (vertical field of view about ${vf}°)
+  Depth of Field: On
+  F-Stop: ${N}   Blur Level: 100%
+  Focus Distance: ${Math.round(Z[p.fp]*100)} px  (assuming 1 m = 100 px)${p.rack?`
+Rack focus: Focus Distance keyframes
+  0.8 s ${Math.round(Z[p.fp]*100)} px  →  ${f2(.8+p.dur,1)}s ${Math.round(Z[p.to]*100)} px, F9 on both keyframes`:''}
+Distance to the camera that keeps the subject the same size: ${Math.round(D*100)} px`}},
+
+fly:p=>{const segT=2/p.sp,n=p.n;return{
+web:`/* Scenes ${n} laid out in depth (Z); the camera passes through */
+.stage { perspective: 900px; overflow: hidden; }
+.world { transform-style: preserve-3d; animation: fly ${f2(n*segT,1)}s ${p.oner?EZCSS[p.ez==='lin'?'lin':'io']:'steps('+n+', end)'} infinite; }
+${Array.from({length:n},(_,i)=>`.scene-${i+1} { transform: translateZ(${-(i+1)*1000}px)${p.path==='curve'?` translateX(${Math.round(Math.sin((i+1)*1.7)*300)}px)`:''}; }`).join('\n')}
+@keyframes fly {
+  from { transform: translateZ(0); }
+  to   { transform: translateZ(${n*1000}px); }
+}${p.path==='over'?`
+/* Flyover: lay the ground flat and look down from above */
+.ground { transform: rotateX(70deg); transform-origin: 50% 100%; }`:''}`,
+ae:`[After Effects] ${p.oner?'Oner: put every scene in one comp as 3D layers and shoot with a single camera':'Cut per scene: join one comp per scene'}
+Scene layer Z positions: ${Array.from({length:n},(_,i)=>(i+1)*1000).join(', ')}${p.path==='curve'?`
+X positions: ${Array.from({length:n},(_,i)=>Math.round(960+Math.sin((i+1)*1.7)*300)).join(', ')}`:''}
+Camera Position Z: a keyframe every ${f2(segT,1)}s (pausing 600 px in front of each scene)
+${p.ez==='lin'?'Keyframes linear (constant speed)':'F9 on all keyframes → slow down at each scene'}${p.path==='over'?`
+Flyover: raise the camera, look down with X Rotation -60°, and move along Z`:''}`}},
+
+ease2:p=>({web:`/* Duration ${f2(p.dur)}s */
+.soft  { transition: transform ${f2(p.dur)}s cubic-bezier(.2, 0, 0, 1); }        /* Soft start · long ease-out */
+.expo  { transition: transform ${f2(p.dur)}s cubic-bezier(.16, 1, .3, 1); }       /* Exponential ease-out (approximation for strength 10) */
+.over  { transition: transform ${f2(p.dur)}s cubic-bezier(.34, ${f2(1+p.ov*.33)}, .64, 1); }  /* Overshoot */
+.exit  { transition: transform ${f2(p.dur)}s cubic-bezier(.55, .055, .675, .19), opacity ${f2(p.dur)}s; }  /* Exit: accelerate */
+
+/* Hold: pause for ${f2(p.hold*100,0)}% in the middle */
+.hold { animation: hold ${f2(p.dur)}s both; }
+@keyframes hold {
+  0%    { transform: translateX(0);   animation-timing-function: ease-in-out; }
+  ${f2((1-p.hold)/2*100,1)}% { transform: translateX(50%); }
+  ${f2((1+p.hold)/2*100,1)}% { transform: translateX(50%); animation-timing-function: ease-in-out; }
+  100%  { transform: translateX(100%); }
+}
+
+// GSAP
+gsap.to(".expo", { x: 400, duration: ${f2(p.dur)}, ease: "expo.out" });
+gsap.to(".over", { x: 400, duration: ${f2(p.dur)}, ease: "back.out(${f2(p.ov,1)})" });
+gsap.to(".exit", { x: 600, opacity: 0, duration: ${f2(p.dur)}, ease: "power2.in" });
+
+// Functions that use the strength values directly
+const expoOut = t => (1 - 2 ** (-${f2(p.k,1)} * t)) / (1 - 2 ** -${f2(p.k,1)});
+const backOut = t => 1 + ${f2(p.ov+1)} * (t - 1) ** 3 + ${f2(p.ov)} * (t - 1) ** 2;`,
+ae:`[After Effects] Position keyframes 0 s → ${f2(p.dur)}s
+Long ease-out: first keyframe Outgoing Influence 60%, last keyframe Incoming Influence 100%
+Exponential ease-out: make the first keyframe Outgoing Speed large (about ${f2(p.k/2.2,1)}× average speed), Influence 10% / last keyframe Incoming Influence 90%
+Overshoot: just before the last keyframe add one that is ${f2(p.ov*4,0)}% past the target → F9 on all
+Hold: copy the midpoint keyframe and paste it ${f2(p.dur*p.hold,2)}s later (or Toggle Hold Keyframe)
+Exit: Easy Ease Out on the first keyframe only (Ctrl/Cmd+Shift+F9) → starts slowly, leaves fast`}),
+
+enter:p=>{const ez=EZCSS[p.ez],gs=EZGS[p.ez],dl=f2(p.dl/1000,3),D=f2(p.dur),d=p.dist,fx={fade:['opacity: 0','from { opacity: 0; }','Opacity 0% → 100%'],rise:[`y: ${d}, opacity: 0`,`from { transform: translateY(${d}px); opacity: 0; }`,`Position Y +${d} px → 0, Opacity 0% → 100%`],slide:[`x: i => i % 2 ? ${d*2} : -${d*2}, opacity: 0`,`from { transform: translateX(var(--from)); opacity: 0; }  /* Even words --from: -${d*2}px, odd ${d*2}px */`,`Position X ±${d*2} px → 0 (alternating even/odd words)`],pop:['scale: 0, opacity: 0','from { transform: scale(0); opacity: 0; }','Scale 0% → 100% (overshoot easing recommended)'],slam:['scale: 2.8, opacity: 0, ease: "power3.in"','from { transform: scale(2.8); opacity: 0; }  /* Easing accelerates (ease-in), with a short shake after impact */','Scale 280% → 100%, first keyframe Easy Ease Out, wiggle shake at impact'],blur:['filter: "blur(16px)", opacity: 0','from { filter: blur(16px); opacity: 0; }','Animate → Blur 16 → 0, Opacity 0 → 100%'],mask:['yPercent: 105','from { transform: translateY(105%); }  /* Wrap each line in an overflow: hidden box */','Put a mask (rectangle) under the text and raise Position Y by one line height'],exit:[`y: -${Math.round(d*1.6)}, opacity: 0, ease: "power2.in"`,`to { transform: translateY(-${Math.round(d*1.6)}px); opacity: 0; }  /* Exits accelerate */`,`Position Y 0 → -${Math.round(d*1.6)} px, Opacity 100% → 0%, first keyframe Easy Ease Out`]}[p.fx];return{
+web:`// After splitting the sentence into word <span class="w"> spans (GSAP)
+gsap.${p.fx==='exit'?'to':'from'}(".w", {
+  ${fx[0]},
+  duration: ${D},${p.fx==='slam'||p.fx==='exit'?'':`
+  ease: "${gs}",`}
+  stagger: ${dl}           // word offset ${p.dl} ms
+});
+
+/* CSS only (each word style="--i:0", "--i:1" …) */
+.w {
+  display: inline-block;
+  animation: fx ${D}s ${p.fx==='slam'||p.fx==='exit'?EZCSS.in:ez} both;
+  animation-delay: calc(var(--i) * ${p.dl}ms);
+}
+@keyframes fx { ${fx[1]} }`,
+ae:`[After Effects] Text layer → Animate → add these properties
+  ${fx[2]}
+Range Selector → Advanced → Based On: Words, Shape: Ramp Up
+Range Selector Offset keyframes so words come in turn (word offset ${p.dl} ms ≈ ${f2(p.dl/1000*30,1)} frames @30fps)
+Each word lasts ${D}s → adjust easing with Ease High/Low`}},
+
+emph:p=>{const col=COLS[p.col],D=f2(p.dur,1),gs=EZGS[p.ez]||'expo.out',ez=EZCSS[p.ez]||EZCSS.expo;const W={
+count:[`// Number roll: 0 → ${p.num.toLocaleString('en-US')}
+const obj = { v: 0 };
+gsap.to(obj, { v: ${p.num}, duration: ${D}, ease: "${gs}",
+  onUpdate: () => el.textContent = Math.round(obj.v).toLocaleString("en-US") });`,`[After Effects] On the text layer, Effect → Expression Controls → Slider Control
+  Slider keyframes: 0 s 0  →  ${D}s ${p.num}  (${EZAE[p.ez]||''})
+Expression on Source Text:
+var n = Math.round(effect("Slider Control")("Slider"));
+String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",");`],
+line:[`<!-- SVG line appearing as if drawn -->
+<path class="draw" d="…" pathLength="1" />
+.draw {
+  stroke: ${col}; stroke-width: 4; fill: none;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: draw ${D}s ${ez} forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }`,`[After Effects] Shape layer (line) → Add → Trim Paths
+  End: 0 s 0%  →  ${D}s 100%
+  ${EZAE[p.ez]||''}
+Line color ${col}, Stroke Width 4~6, Line Cap: Round`],
+hl:[`/* Highlighter: a color band behind the text fills in from the left */
+.mark {
+  background: linear-gradient(${col}99, ${col}99) no-repeat 0 85% / 0% 45%;
+  animation: hl ${D}s ${ez} forwards;
+}
+@keyframes hl { to { background-size: 100% 45%; } }
+<!-- Usage: The key to change is <span class="mark">${p.key}</span>. -->`,`[After Effects] Rectangle shape layer under the text (color ${col}, Blending Mode: Multiply)
+After moving the anchor point to the left edge, Scale X: 0%  →  100% (${D}s)
+${EZAE[p.ez]||''}`],
+gloss:[`/* Light sweep */
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: ""; position: absolute; inset: -50% auto -50% -40%; width: 25%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: rotate(20deg) translateX(-150%);
+  animation: gloss ${D}s ${ez} forwards;
+}
+@keyframes gloss { to { transform: rotate(20deg) translateX(700%); } }`,`[After Effects] On the card layer, Effect → Generate → CC Light Sweep
+  Direction: -20°, Shape: Smooth, Width: 60, Sweep Intensity: 60
+  Center keyframes: outside left of the card → outside right (${D}s)`]}[p.fx];return{web:W[0],ae:W[1]}},
+
+kin:p=>{const b=60/p.bpm,ws=p.txt.trim().split(/\s+/);return{
+web:`// One word per beat (${f2(b,3)}s) — GSAP timeline
+const words = ${JSON.stringify(ws)};
+const tl = gsap.timeline();
+words.forEach((w, i) => {
+  tl.from(".w" + i, { scale: 0, opacity: 0, duration: ${f2(b*.45,3)}, ease: "back.out(2)" }, i * ${f2(b,3)});
+});
+// Emphasized word: font-size × ${f2(p.big,1)}, different color${p.st==='stack'||p.st==='tilt'?`
+/* Stacked lines: one word per line, text scaled up to fit the line width (fitText approach)${p.st==='tilt'?', rotate(±4deg) per line':''} */`:''}`,
+ae:`[After Effects] BPM ${p.bpm} → one beat ${f2(b,3)}s = ${f2(b*30,1)} frames @30fps
+Make a separate text layer per word and align each start to a beat marker
+  (press * on each beat while the music layer plays)
+Each word: Scale 0% → 100% (${f2(b*.45,2)}s), overshoot on the last keyframe
+Emphasized word: Scale ${f2(p.big*100,0)}%, a different color${p.st==='stack'||p.st==='tilt'?`
+Stacked lines: each time a new line appears, parent the lines above to a Null and push them up together`:''}`}},
+
+behind:p=>({web:`<!-- Stack three layers: background photo → text → PNG cut-out of just the person -->
+<div class="stage">
+  <img class="bg" src="photo.jpg">
+  <h1 class="big">${p.txt}</h1>
+  <img class="cutout" src="person-cutout.png">  <!-- the same photo with the background removed -->
+</div>
+.stage { position: relative; } .stage > * { position: absolute; inset: 0; }
+.big    { z-index: ${p.back?1:3}; top: ${f2(p.ty*100,0)}%; font-size: ${f2(p.sz*30,1)}vh; }
+.cutout { z-index: ${p.back?2:1}; }
+.big { animation: rise 1.3s cubic-bezier(.215, .61, .355, 1) both; }
+@keyframes rise { from { ${{rise:'transform: translateY(35vh);',fade:'opacity: 0;',track:'letter-spacing: .5em; opacity: 0;',scale:'transform: scale(.6); opacity: 0;'}[p.anim]} } }`,
+ae:`[After Effects]
+1) Duplicate the footage layer (Ctrl/Cmd+D)
+2) On the upper copy, keep only the person with Roto Brush (or Object Mask in Premiere)
+3) Layer order: ${p.back?'person (roto) → text → original footage (from the top)':'text → person (roto) → original footage'}
+4) Text entrance: ${{rise:'Position Y from below to its place over 1.3 s, last keyframe Easy Ease In',fade:'Opacity 0 → 100%',track:'Animate → Tracking Amount 50 → 0',scale:'Scale 60% → 100%'}[p.anim]}`}),
+
+shape:p=>{const D=f2(p.dur,1),ez=EZCSS[p.ez],gs=EZGS[p.ez];const M={
+morph:[`// Morph: interpolate between two SVG paths with the same number of points (GSAP MorphSVG plugin)
+gsap.to("#shape", { morphSVG: "#target", duration: ${D}, ease: "${gs}", repeat: -1, yoyo: true, repeatDelay: 0.5 });
+/* Without a plugin: CSS transition on d (Chromium browsers) */
+#shape { transition: d ${D}s ${ez}; }`,`[After Effects] Keyframes on the shape layer Path
+  Copy another shape’s Path and paste it ${D}s later as a keyframe
+  If the shape twists: select a vertex → Layer → Mask and Shape Path → Set First Vertex to align start points
+${EZAE[p.ez]}`],
+float:[`.card { animation: float ${f2(p.dur*2,1)}s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(${-Math.round(p.amt*12)}px) rotate(${f2(p.amt*3,1)}deg); }
+}`,`[After Effects] Expression on Position
+var period = ${f2(p.dur*2,1)}, amp = ${Math.round(p.amt*12)};
+value + [0, Math.sin(time * 2 * Math.PI / period) * amp];
+Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)} + 1) * ${f2(p.amt*3,1)};`],
+flip:[`.flip { perspective: 900px; }
+.flip .inner { transition: transform ${D}s ${ez}; transform-style: preserve-3d; }
+.flip.on .inner { transform: rotateY(180deg); }
+.front, .back { backface-visibility: hidden; }
+.back { transform: rotateY(180deg); }`,`[After Effects] Make the card layer 3D
+Y Rotation: 0°  →  180° (${D}s), ${EZAE[p.ez]}
+Build the front and back as two layers, turn off Material Options → Casts Shadows,
+and add 180° to the back layer’s Y Rotation`],
+tilt:[`// Tilt the card toward the pointer
+card.addEventListener("pointermove", e => {
+  const r = card.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+  card.style.transform = "perspective(900px) rotateY(" + (x * ${Math.round(p.amt*40)}) + "deg) rotateX(" + (-y * ${Math.round(p.amt*30)}) + "deg)";
+});`,`[After Effects] Expressions on 3D layer X/Y Rotation
+Y Rotation: Math.cos(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*34)}
+X Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*26)}`],
+loop:[`/* Seamless loop: make the start (0%) and end (100%) states identical */
+.spinner { animation: spin ${f2(p.dur*2,1)}s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.marquee { animation: slide ${f2(p.dur*2,1)}s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }  /* the same sentence placed twice in a row */`,`[After Effects] Set the last keyframe value = the first keyframe value, then add an expression on the property
+loopOut("cycle");
+For continuous spinning: Rotation = time * ${f2(360/(p.dur*2),1)}  (${f2(p.dur*2,1)}s per turn)`]}[p.fx];return{web:M[0],ae:M[1]}},
+
+rates:p=>({web:`/* Show the same motion at a fixed number of frames: steps() */
+.fps-30 { animation: move 1s steps(30) infinite alternate; }
+.fps-24 { animation: move 1s steps(24) infinite alternate; }
+.fps-12 { animation: move 1s steps(12) infinite alternate; }
+/* 60fps is just linear/ease (the browser’s native refresh) */
+
+// Run all of GSAP at 24fps
+gsap.ticker.fps(24);`,ae:`[After Effects] Composition Settings → Frame Rate: 60 / 30(29.97) / 24(23.976) / 12
+Different rate for one layer in a comp: Effect → Time → Posterize Time (Frame Rate 24 or 12)
+To match the texture of a reference video, match its frame rate first${p.mb?`
+Motion blur on 24·12: Composition Settings → Advanced → Shutter Angle 180`:''}`}),
+
+analog:p=>{const fl={orig:'none',warm:'sepia(.35) saturate(1.25) contrast(1.05)',faded:'saturate(.55) contrast(.85) brightness(1.08)',bw:'grayscale(1) contrast(1.2)',cool:'saturate(.85) hue-rotate(-14deg) brightness(.98)'}[p.col];
+if(p.src==='jitter')return{web:`/* When a slowly moving caption looks stepped */
+.caption {
+  will-change: transform;             /* draw smoothly at subpixel positions */
+  transform: translate3d(var(--x), 0, 0);
+}
+/* Avoid: moving with left/top, or rounding positions with Math.round() */`,ae:`[After Effects] Set layer Quality to Best (Draft steps in whole pixels)
+Avoid expressions that keep Position at whole numbers (Math.round)
+For very slow moves, speed up slightly or stop completely for a cleaner look
+Final output: Render Settings → Quality: Best, Resolution: Full`};
+return{web:`.film {
+  filter: ${fl};
+  animation: weave ${f2(1/+p.fps*6,2)}s steps(6) infinite;   /* gate weave */
+}
+@keyframes weave {
+  ${[0,1,2,3,4,5].map(i=>`${f2(i/6*100,1)}% { transform: translate(${f2((rnd(i*1.7)-.5)*p.jit*6,1)}px, ${f2((rnd(i*2.9)-.5)*p.jit*6,1)}px); }`).join('\n  ')}
+}
+/* Grain: overlay a noise image and shift it every frame */
+.film::after {
+  content: ""; position: absolute; inset: -50%;
+  background: url(noise.png); opacity: ${f2(p.grain*.6)}; mix-blend-mode: overlay;
+  animation: grain ${f2(8/+p.fps,2)}s steps(8) infinite;
+}
+@keyframes grain { to { transform: translate(10%, -10%); } }
+.film { box-shadow: inset 0 0 ${Math.round(80+p.vg*120)}px rgba(0,0,0,${f2(p.vg*.85)}); }  /* Vignetting */`,
+ae:`[After Effects]
+Frames: Effect → Time → Posterize Time, ${p.fps}
+Grain: Effect → Noise & Grain → Add Grain (Intensity ${f2(p.grain*1.5,2)}, Size 1.2)
+Color: Lumetri Color → ${{orig:'unchanged',warm:'Temperature +20, Saturation 115',faded:'Faded Film 40, Saturation 60',bw:'Saturation 0, Contrast +20',cool:'Temperature -20'}[p.col]}
+Vignetting: Lumetri → Vignette Amount ${f2(-p.vg*3,1)}
+Texture: ${{none:'None',paper:'Paper image layer on top, Blending Mode: Multiply, Opacity 55%',scan:'Effect → Generate → Venetian Blinds (horizontal lines) or a scanline image in Overlay',dust:'Layer a dust·scratch footage source in Screen mode',leak:'Layer a light leak source in Screen mode'}[p.tex]}
+Gate weave: expression on Position  posterizeTime(${p.fps}); wiggle(${p.fps}, ${f2(p.jit*4,1)});`}},
+
+trans2:p=>{const td=f2(p.td,2),dir={l:'left',r:'right',u:'up',d:'down'}[p.dir],tx={l:'-100%',r:'100%',u:'0',d:'0'}[p.dir],ty={l:'0',r:'0',u:'-100%',d:'100%'}[p.dir],inv=v=>v==='0'?'0':v[0]==='-'?v.slice(1):'-'+v;const T={
+action:[`// Cut on action: cut to a different shot size while the action is at its peak (no effect)
+setTimeout(() => { wide.hidden = true; close.hidden = false; }, ${Math.round(p.hold*1000)});`,`[Premiere Pro] Cut the wide clip on the frame where the action is half done
+Start the close clip on the very next moment of the same action
+Match the direction of motion in both clips and the cut nearly disappears`],
+jump:[`// Jump cut: keep the camera position, skip ahead in time
+const cuts = [0, ${f2(p.hold*.5,1)}, ${f2(p.hold,1)}, ${f2(p.hold*1.5,1)}];   // start of each kept segment (s)
+// Each removed stretch makes the on-screen person slightly 'jump'`,`[Premiere Pro] In a long clip from one camera angle, remove the unwanted stretches (Ripple Delete)
+No transition effect between the remaining pieces
+If it jumps too much, enlarge the next piece slightly to Scale 105–110% for a 'punch-in'`],
+push:[`/* Push: the new scene shoves the previous one out (${dir}) */
+.scene-a.out { animation: a ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+.scene-b.in  { animation: b ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+@keyframes a { to   { transform: translate(${tx}, ${ty}); } }
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); } }`,`[Premiere Pro] Video Transitions → Slide → Push (direction: ${dir}), duration ${td}s
+[After Effects] Move both scenes’ Position together by one frame size, F9 on keyframes`],
+whip:[`/* Whip transition: a very fast push + directional blur */
+.scene-a.out { animation: a ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
+.scene-b.in  { animation: b ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
+@keyframes a { 50% { filter: blur(12px); } to { transform: translate(${tx}, ${ty}); filter: blur(0); } }
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); filter: blur(12px); } }`,`[After Effects] Position keyframes at the end of the first scene and the start of the next (${td}s)
+Very strong Easy Ease at 90% Influence + Motion Blur on (or Directional Blur keyframes)`],
+zoom:[`/* Zoom transition: plunge into the first scene, then the next scene settles from a zoomed-in state */
+.scene-a.out { animation: za ${f2(p.td/2,2)}s cubic-bezier(.55, .055, .675, .19) forwards; }
+.scene-b.in  { animation: zb ${f2(p.td/2,2)}s cubic-bezier(.215, .61, .355, 1) both ${f2(p.td/2,2)}s; }
+@keyframes za { to { transform: scale(3.2); filter: blur(12px); } }
+@keyframes zb { from { transform: scale(2.6); filter: blur(12px); } }`,`[After Effects] First scene Scale 100 → 320% (first half, Ease In), next scene 260 → 100% (second half, Ease Out)
+Keyframe Effect → Blur → Radial Blur (Zoom) or Camera Lens Blur only at the transition`],
+portal:[`/* Into the screen: put the next scene inside the 'Screen' in the first scene, then zoom into it */
+.scene-a { transform-origin: 50% 50%; }   /* center of the screen */
+.scene-a.go { animation: in ${td}s cubic-bezier(.55, .055, .675, .19) forwards; }
+@keyframes in { to { transform: scale(2.94); } }   /* when the screen is 34% of the width: 1/0.34 */
+.screen { overflow: hidden; } /* the next scene is placed inside, scaled down */`,`[After Effects] Put the next scene comp inside the monitor screen in the first scene (Corner Pin, or just match the size)
+Parent both layers to a Null and animate the Null Scale 100 → 294% (${td}s), with the anchor point at the screen center
+Cut to the full next scene the moment the screen fills the frame`],
+morph:[`// Morph transition: the shape in the first scene becomes the shape in the next
+gsap.to("#circle", { morphSVG: "#square", x: 280, duration: ${td}, ease: "power2.inOut" });
+gsap.to(".scene-b", { opacity: 1, duration: ${td} });`,`[After Effects] Copy the square Path from the next scene onto the circle shape layer Path from the first scene ${td}s later as a keyframe
+Change Position and color over the same time, and Cross Dissolve the background`],
+camera:[`/* Camera move transition: lay both scenes side by side on one board and move the whole board */
+.board { display: flex; gap: 15vw; animation: move ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+@keyframes move { to { transform: translate(${p.dir==='l'||p.dir==='r'?(p.dir==='l'?'-':'')+'115vw':'0'}, ${p.dir==='u'||p.dir==='d'?(p.dir==='u'?'-':'')+'115vh':'0'}); } }`,`[After Effects] Place both scenes side by side in one comp (15% gap between)
+Move the camera (or a Null holding everything) to the next scene over ${td}s, F9
+Add a foreground layer such as leaves that passes faster for depth`],
+obj:[`/* Object wipe: the next scene is revealed behind an object crossing the frame */
+.wiper { animation: wipe ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+.scene-b { clip-path: inset(0 0 0 100%); animation: reveal ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+@keyframes wipe   { from { transform: translateX(100vw); } to { transform: translateX(-50vw); } }
+@keyframes reveal { to { clip-path: inset(0 0 0 0); } }`,`[After Effects] Move the crossing object layer by tracking or keyframes (${td}s)
+Put a mask that follows the object’s trailing edge on the next scene (Track Matte: Alpha)`],
+leak:[`/* Light leak transition: swap scenes at the moment it blazes brightest */
+.leak {
+  background: radial-gradient(circle at 30% 30%, rgba(255,180,110,.9), transparent 60%),
+              radial-gradient(circle at 70% 60%, rgba(255,110,160,.7), transparent 60%);
+  mix-blend-mode: screen; animation: leak ${td}s ease-in-out;
+}
+@keyframes leak { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }`,`[Premiere Pro / After Effects] Overlap a light leak source between the two clips for ${td}s
+Blending Mode: Screen or Add; cut the clip underneath at the brightest moment`]}[p.tr];return{web:T[0],ae:T[1]}},
+
+jl:p=>{const o=f2(p.off,1),m=p.mode;return{
+web:`// Switch picture and sound at different times (scene duration ${f2(p.hold,1)}s)
+const CUT = ${f2(p.hold,1)};   // when the picture changes
+${m==='plain'?'const AUDIO_CUT = CUT;                 // plain cut':m==='j'?`const AUDIO_CUT = CUT - ${o};   // J-cut: sound ${o}s earlier`:m==='l'?`const AUDIO_CUT = CUT + ${o};   // L-cut: sound ${o}s later`:`// First cut is a J-cut (sound ${o}s earlier), second is an L-cut (sound ${o}s later)`}
+setTimeout(() => { videoA.hidden = true; videoB.hidden = false; }, CUT * 1000);
+setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT * 1000);`,
+ae:`[Premiere Pro]
+1) Unlink picture and sound: select the clip → right-click Unlink (or select while holding Alt/Option)
+2) Use the Rolling Edit tool (N) to move only the edit point on the sound track
+${m==='plain'?'Plain cut: picture and sound edit points at the same place':m==='j'?`J-cut: move the sound edit point ${o}s earlier than the picture (the next scene’s sound comes first)`:m==='l'?`L-cut: move the sound edit point ${o}s later than the picture (the previous scene’s sound continues)`:`First cut: sound ${o}s earlier (J), second cut: sound ${o}s later (L)`}
+3) If the overlap sounds rough, add a Constant Power crossfade at the sound edit point (0.2–0.5 s)`}}
+});
+/* Code matching the expanded options of existing demos */
+Object.assign(CODE,{
+cut:p=>{const td=Math.min(p.td,p.hold*.9),nm={cut:'Hard cut',dis:'Cross dissolve',fade:'Fade to black',white:'Dip to white',wipe:'Wipe'}[p.tr],dip=c=>`.stage { background: ${c}; }
+.scene { opacity: 0; transition: opacity ${f2(td/2)}s linear; }
+.scene.active { opacity: 1; transition-delay: ${f2(td/2)}s; }`;const css={cut:`.scene { visibility: hidden; }
+.scene.active { visibility: visible; }   /* Hard cut: no transition effect */`,dis:`.scene { opacity: 0; transition: opacity ${f2(td)}s linear; }
+.scene.prev { opacity: 1; transition: none; }
+.scene.active { opacity: 1; z-index: 1; }`,fade:dip('#000'),white:dip('#fff'),wipe:`.scene { clip-path: inset(0 100% 0 0); }
+.scene.prev { clip-path: inset(0); }
+.scene.active { clip-path: inset(0); z-index: 1; transition: clip-path ${f2(td)}s ease-in-out; }`}[p.tr];return{
+web:`/* Scenes ${f2(p.hold,1)}s each · transition: ${nm} */
+.scene { position: absolute; inset: 0; }
+${css}
+
+const scenes = document.querySelectorAll(".scene");
+let i = 0;
+scenes[0].classList.add("active");
+setInterval(() => {
+  scenes.forEach(s => s.classList.remove("prev"));
+  scenes[i].classList.replace("active", "prev");
+  i = (i + 1) % scenes.length;
+  scenes[i].classList.add("active");
+}, ${Math.round(p.hold*1000)});`,
+ae:`[Premiere Pro / After Effects] Butt clips together ${f2(p.hold,1)}s each (at 30fps: ${Math.round(p.hold*30)} frames)
+${p.tr==='cut'?'Joining clips with no effect is a hard cut.':`Transition: Effects → Video Transitions → ${{dis:'Dissolve → Cross Dissolve',fade:'Dissolve → Dip to Black',white:'Dissolve → Dip to White',wipe:'Wipe → Wipe (or Linear Wipe in After Effects, angle 90°)'}[p.tr]}
+Duration: ${f2(td)}s (${Math.round(td*30)} frames @30fps)`}`}},
+
+match:p=>({web:`/* Put the ball in scene A and the moon in scene B at the same spot and size */
+.ball-end, .moon {
+  position: absolute; left: 64%; top: 30%;
+  width: 17vh; height: 17vh; border-radius: 50%;
+  transform: translate(-50%, -50%);
+}${p.match?'':`
+/* With matching off, place the moon elsewhere (e.g. left: 22%; top: 60%; size 9vh) to compare */`}${p.tr==='white'||p.tr==='black'?`
+.flash { position: absolute; inset: 0; background: ${p.tr==='white'?'#fff':'#000'}; opacity: 0; pointer-events: none; }
+.flash.go { animation: flash 0.44s ease-in-out; }
+@keyframes flash { 50% { opacity: 1; } }`:''}
+
+setTimeout(() => {
+${p.tr==='dis'?`  sceneB.style.transition = "opacity 0.4s";
+  sceneB.style.opacity = 1;`:p.tr==='cut'?`  sceneA.hidden = true;
+  sceneB.hidden = false;`:`  flash.classList.add("go");                 // swap scenes at the ${p.tr==='white'?'brightest':'darkest'} moment
+  setTimeout(() => { sceneA.hidden = true; sceneB.hidden = false; }, 220);`}
+}, ${Math.round(p.at*1000)});`,
+ae:`[After Effects / Premiere Pro]
+1) On the last frame of scene A (${f2(p.at,1)}s), note the ball’s Position·Scale
+2) Place the moon in scene B at the same Position·Scale
+   At 1920×1080: center ${Math.round(.64*1920)}, ${Math.round(.3*1080)} · diameter ${Math.round(.17*1080)} px
+3) ${f2(p.at,1)}s: join with ${{cut:'a cut, no effect',dis:'Cross Dissolve 0.4 s (12 frames @30fps)',white:'Dip to White 0.44 s (about 13 frames)',black:'Dip to Black 0.44 s (about 13 frames)'}[p.tr]} 
+Tip: overlay the two layers, lower the top one to 50% Opacity, align, then restore for a precise match.`}),
+
+ken:p=>{const P=KBP[p.dir],cc=(c,z)=>Math.min(1-1/(2*z),Math.max(1/(2*z),c)),s0=[cc(P[0][0],p.z0),cc(P[0][1],p.z0)],s1=[cc(P[1][0],p.z1),cc(P[1][1],p.z1)],tr=c=>f2((.5-c)*100,1),pos=(s,z)=>`${Math.round(960-z*(s[0]-.5)*1920)}, ${Math.round(540-z*(s[1]-.5)*1080)}`;return{
+web:`.photo-frame { overflow: hidden; aspect-ratio: 16 / 9; }
+.photo-frame img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: kenburns ${f2(p.dur,1)}s ${EZCSS[p.ez]} forwards;
+}
+@keyframes kenburns {
+  from { transform: scale(${f2(p.z0)}) translate(${tr(s0[0])}%, ${tr(s0[1])}%); }
+  to   { transform: scale(${f2(p.z1)}) translate(${tr(s1[0])}%, ${tr(s1[1])}%); }
+}`,
+ae:`[After Effects] 1920×1080 comp, photo fitted to the frame (anchor point at center)
+0 s        Scale ${f2(p.z0*100,1)}%    Position ${pos(s0,p.z0)}
+${f2(p.dur,1)}s    Scale ${f2(p.z1*100,1)}%    Position ${pos(s1,p.z1)}
+${EZAE[p.ez]}
+[Premiere Pro] Effect Controls → Motion: keyframe Scale·Position with the same values`}},
+
+vig:p=>{const sh=p.shape,inner=f2(p.rad*(1-p.soft)*100,1),outer=f2(p.rad*100,1),g={ell:'ellipse farthest-corner',cir:'circle farthest-corner',wide:'ellipse 100% 62%',tall:'ellipse 52% 100%'}[sh],clipF={ell:'ellipse(71% 71% at 50% 50%)',cir:'circle(71% at 50% 50%)',wide:'ellipse(80% 60% at 50% 50%)',tall:'ellipse(45% 80% at 50% 50%)',rect:'inset(0 round 4%)'}[sh],clipZ={ell:'ellipse(0% 0% at 50% 50%)',cir:'circle(0% at 50% 50%)',wide:'ellipse(0% 0% at 50% 50%)',tall:'ellipse(0% 0% at 50% 50%)',rect:'inset(50% round 4%)'}[sh];return{
+web:sh==='rect'?`.frame { position: relative; }
+.frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 ${Math.round(40+p.soft*160)}px ${Math.round((1-Math.min(1,p.rad))*200)}px rgba(0, 0, 0, ${f2(p.s)});
+  border-radius: 4%;
+}`:`.frame { position: relative; }
+.frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(${g} at center,
+    transparent ${inner}%, rgba(0, 0, 0, ${f2(p.s)}) ${outer}%);
+}${p.iris?`
+
+/* Iris in/out (4 s cycle) */
+.stage { background: #000; }
+.frame { animation: iris 4s ease-in-out infinite; }
+@keyframes iris {
+  0%, 30%   { clip-path: ${clipF}; }
+  50%, 60%  { clip-path: ${clipZ}; }
+  85%, 100% { clip-path: ${clipF}; }
+}`:''}`,
+ae:`[After Effects / Premiere Pro] Lumetri Color → Vignette (approximate)
+  Amount: ${f2(-p.s*3,1)}   (negative = darker)
+  Midpoint: ${f2(Math.min(100,p.rad*60),0)}
+  Roundness: ${{ell:'0 (frame-ratio ellipse)',cir:'100 (circle)',wide:'-40 (wider)',tall:'60 (taller)',rect:'-100 (closer to a rectangle)'}[sh]}
+  Feather: ${f2(p.soft*100,0)}${p.iris?`
+Iris: on a black solid layer, add a ${sh==='rect'?'Rounded rectangle':'elliptical'} mask (Inverted) → Mask Expansion keyframes
+  0 s·1.2 s wide open → 2 s·2.4 s closed to 0 → 3.4 s open again, Mask Feather 0
+  Premiere: Video Transitions → Iris → ${sh==='rect'?'Iris Box':'Iris Round'}`:''}`}},
+
+stagger:p=>{const from={seq:'"start"',center:'"center"',diag:'"start", grid: "auto"',rand:'"random"'}[p.ord],fx={up:'y: 40, opacity: 0',scale:'scale: 0, opacity: 0',rot:'rotation: -144, scale: 0.3, opacity: 0',drop:'y: -300, opacity: 0'}[p.fx],ez={out:'power2.out',back:'back.out(1.7)',lin:'none'}[p.ez],cez={out:EZCSS.out,back:EZCSS.back,lin:'linear'}[p.ez],ckf={up:'from { transform: translateY(40px); opacity: 0; }',scale:'from { transform: scale(0); opacity: 0; }',rot:'from { transform: rotate(-144deg) scale(.3); opacity: 0; }',drop:'from { transform: translateY(-300px); opacity: 0; }'}[p.fx],ord={seq:'In order',center:'from center',diag:'Diagonal',rand:'Random'}[p.ord],lay={grid:'Grid: display: grid',list:'List: stack vertically',ring:'Ring: each element rotate(angle) translateY(-radius) rotate(-angle)',row:'Single row: display: flex'}[p.lay];return{
+web:`// Layout — ${lay}
+// GSAP
+gsap.from(".item", {
+  ${fx},
+  duration: ${f2(p.dur)},
+  ease: "${ez}",
+  stagger: { each: ${f2(p.dl/1000,3)}, from: ${from} }   // Offset ${p.dl} ms · ${ord}
+});
+
+/* CSS only (number each element style="--i:0", "--i:1" … ) */
+.item {
+  animation: enter ${f2(p.dur)}s ${cez} both;
+  animation-delay: calc(var(--i) * ${p.dl}ms);
+}
+@keyframes enter { ${ckf} }`,
+ae:`[After Effects] ${p.n} layers · offset ${p.dl} ms (${f2(p.dl/1000*30,1)} frames @30fps)
+Method 1) Select all layers → Animation → Keyframe Assistant → Sequence Layers
+Method 2) Animate the entrance on layer 1, and put this expression on Position of the other layers:
+  var L = thisComp.layer(1).transform.position, lag = ${f2(p.dl/1000,3)} * (index - 1);
+  add(value, sub(L.valueAtTime(time - lag), L.valueAtTime(0)));
+Order '${ord}': sort layer order (index) in that order
+Layout '${{grid:'Grid',list:'List',ring:'Ring',row:'Single row'}[p.lay]}'${p.lay==='ring'?': make the layers children of a Null and duplicate around it at each angle (a Repeater can do it with one layer)':''}`}}
+});
+
+/* ---------- Page layout ---------- */
+function ctrl(d,c){const id=`${d.id}-${c.k}`;if(c.t==='s')return `<label for="${id}">${c.l}<select id="${id}">${c.o.map(([v,n])=>`<option value="${v}"${v==c.v?' selected':''}>${n}</option>`).join('')}</select></label>`;if(c.t==='c')return `<label class="ck" for="${id}"><input type="checkbox" id="${id}"${c.v?' checked':''}>${c.l}</label>`;if(c.t==='x')return `<label for="${id}">${c.l}<input type="text" id="${id}" value="${esc(c.v)}"></label>`;return `<label for="${id}"><span class="lr">${c.l}<output id="${id}-o"></output></span><input type="range" id="${id}" min="${c.min}" max="${c.max}" step="${c.s}" value="${c.v}"></label>`}
+function card(d){return `<article class="card" id="d-${d.id}"><div class="stage"><canvas role="img" aria-label="${d.title} animation"></canvas><div class="bar"><button class="pl" type="button">Pause</button><button class="rs" type="button">Restart</button><button class="df" type="button">Defaults</button><span class="tm"></span></div></div><div class="side"><h3>${d.title}</h3><p class="chips">${d.terms.map(x=>`<span>${x}</span>`).join('')}</p><p class="ds">${d.desc}</p><div class="ctl">${d.ctl.map(c=>ctrl(d,c)).join('')}</div>${d.extra||''}<div class="exp"><p class="exh">Take the current settings as code</p><div class="tabs" role="tablist" aria-label="Code type"><button type="button" role="tab" class="tab" data-k="web" aria-selected="true">Web (CSS / JS)</button><button type="button" role="tab" class="tab" data-k="ae" aria-selected="false">Video tools</button></div><pre class="code" tabindex="0"><code></code></pre><div class="cprow"><button type="button" class="cp">Copy code</button><span class="cpmsg" aria-live="polite"></span></div></div></div></article>`}
+document.getElementById('demos').innerHTML=SEC.map(([id,tt,ds])=>`<section id="${id}"><h2>${tt}</h2><p class="lede">${ds}</p>${D.filter(d=>d.sec===id).map(card).join('')}</section>`).join('');
+
+const fmt=(v,c)=>{const dec=(String(c.s).split('.')[1]||'').length;return v.toFixed(dec)+c.u};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const resizeObs=new ResizeObserver(es=>es.forEach(e=>{const d=D.find(x=>x.cv===e.target);if(!d)return;const r=e.contentRect,dp=Math.min(2,devicePixelRatio||1);d.W=r.width;d.H=r.height;d.dp=dp;d.cv.width=Math.round(r.width*dp);d.cv.height=Math.round(r.height*dp);d.dirty=true}));
+const visObs=new IntersectionObserver(es=>es.forEach(e=>{const d=D.find(x=>x.el===e.target);if(!d)return;d.vis=e.isIntersecting;if(!d.vis)d.stop?.();d.dirty=true}),{rootMargin:'120px'});
+D.forEach(d=>{const el=document.getElementById('d-'+d.id);Object.assign(d,{el,cv:el.querySelector('canvas'),tm:el.querySelector('.tm'),t:0,playing:!RM,vis:false,L:{},p:{}});d.cx=d.cv.getContext('2d');
+const rd=c=>{const e=document.getElementById(d.id+'-'+c.k);d.p[c.k]=c.t==='c'?e.checked:c.t==='r'?+e.value:e.value;if(c.t==='r')document.getElementById(d.id+'-'+c.k+'-o').textContent=fmt(d.p[c.k],c);d.dirty=true;if(d.ready)d.upd()};
+d.set=(k,v)=>{const c=d.ctl.find(x=>x.k===k),e=document.getElementById(d.id+'-'+k);if(c.t==='c')e.checked=v;else e.value=v;rd(c)};
+d.on=(k,f)=>{(d.L[k]=d.L[k]||[]).push(f)};
+d.ctl.forEach(c=>{const e=document.getElementById(d.id+'-'+c.k),h=ev=>{rd(c);if(ev.isTrusted||ev.type==='input')(d.L[c.k]||[]).forEach(f=>f(d.p[c.k]))};e.addEventListener(c.t==='r'||c.t==='x'?'input':'change',h)});
+const pl=el.querySelector('.pl'),sync=()=>{pl.textContent=d.playing?'Pause':'Play';pl.setAttribute('aria-pressed',String(!d.playing))};d.sync=sync;
+pl.addEventListener('click',()=>{d.playing=!d.playing;sync();if(!d.playing)d.stop?.();d.dirty=true});
+el.querySelector('.rs').addEventListener('click',()=>{d.t=0;d.lb=undefined;if(!d.playing){d.playing=true;sync()}d.dirty=true});
+el.querySelector('.df').addEventListener('click',()=>{d.ctl.forEach(c=>d.set(c.k,c.v));if(d.stop&&!d.p.snd)d.stop();d.t=0});
+d.tab='web';const codeEl=el.querySelector('pre.code code'),msg=el.querySelector('.cpmsg');
+d.upd=()=>{const g=CODE[d.id];if(!g)return;try{codeEl.textContent=g(d.p)[d.tab]}catch(e){codeEl.textContent='Could not generate code';console.error(e)}};
+el.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{d.tab=b.dataset.k;el.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));d.upd()}));
+el.querySelector('.cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(codeEl.textContent);msg.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(codeEl);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);msg.textContent='Code selected. Press Ctrl+C (⌘C) to copy'}clearTimeout(d.mt);d.mt=setTimeout(()=>msg.textContent='',3000)});
+d.ctl.forEach(c=>rd(c));d.setup?.(d);sync();d.ready=true;d.upd();resizeObs.observe(d.cv);visObs.observe(el)});
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+for(const d of D){if(!d.vis||!d.W)continue;const du=d.dur(d.p),hold=d.hold??.6;if(d.playing){d.t+=dt;if(d.t>du+hold){d.t=hold===0?d.t-du:0;if(d.t<0||d.t>du)d.t=0}}else if(!d.dirty)continue;
+const c=d.cx;c.setTransform(d.dp,0,0,d.dp,0,0);c.globalAlpha=1;c.fillStyle=S.bg;c.fillRect(0,0,d.W,d.H);
+try{d.draw(c,d.W,d.H,Math.min(d.t,du),d.p,d)}catch(e){console.error(d.id,e)}
+c.globalAlpha=1;d.tm.textContent=du>100?`${d.t.toFixed(1)}s`:`${Math.min(d.t,du).toFixed(1)} / ${du.toFixed(1)}s`;d.dirty=false}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
