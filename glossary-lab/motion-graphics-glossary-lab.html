@@ -137,7 +137,8 @@ const PRE={ease:[.25,.1,.25,1],in:[.42,0,1,1],out:[0,0,.58,1],io:[.42,0,.58,1],b
 function rampTab(p){return memo('ramp'+[p.slow,p.pos,p.wid,p.soft],()=>{const N=400,A=[0],h=p.wid/2,e=h*p.soft;const r=x=>{const d=Math.abs(x-p.pos);let b=0;if(d<=h-e)b=1;else if(d<h){const q=(h-d)/e;b=q*q*(3-2*q)}return 1-(1-p.slow)*b};for(let i=0;i<N;i++)A.push(A[i]+1/N/r((i+.5)/N));return{T:A[N],A,r,N}})}
 function bnc(p){return memo('b'+[p.e,p.n,p.T],()=>{const s=[{t0:0,d:p.T,pk:1,fall:1}];let t0=p.T;for(let i=1;i<=p.n;i++){const d=2*p.T*p.e**i;s.push({t0,d,pk:p.e**(2*i)});t0+=d}return{s,end:t0}})}
 function bh(p,t){const {s,end}=bnc(p);if(t<0)return 1;if(t>=end)return 0;for(const g of s)if(t<g.t0+g.d){const q=(t-g.t0)/g.d;return g.fall?1-q*q:g.pk*4*q*(1-q)}return 0}
-function spr(p){return memo('s'+[p.k,p.z,p.m],()=>{let x=0,v=0,mx=0;const a=[0],dt=1/240;for(let i=0;i<240*6;i++){const f=-p.k*(x-1)-p.z*v;v+=f/p.m*dt;x+=v*dt;a.push(x);mx=Math.max(mx,x);if(i>30&&Math.abs(x-1)<.001&&Math.abs(v)<.002)break}return{a,mx,dt}})}
+function springX(k,c,m,t){const w=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m));if(z<1){const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))}if(z>1){const s=Math.sqrt(z*z-1),r1=-w*(z-s),r2=-w*(z+s);return 1-(r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r2-r1)}return 1-Math.exp(-w*t)*(1+w*t)}
+function spr(p){return memo('s'+[p.k,p.z,p.m],()=>{const a=[0],dt=1/240;let mx=0;for(let i=1;i<=240*6;i++){const x=springX(p.k,p.z,p.m,i*dt),v=(x-a[i-1])/dt;a.push(x);mx=Math.max(mx,x);if(i>30&&Math.abs(x-1)<.001&&Math.abs(v)<.002)break}return{a,mx,dt}})}
 const VO=[[1.2,2.8],[4,4.8],[5.4,7]],inV=t=>VO.some(([a,b])=>t>=a&&t<b);
 function duckCurve(p){return memo('d'+[p.depth,p.att,p.rel],()=>{const dt=1/120,a=[];let g=0;for(let i=0;i<=960;i++){const t=i*dt,tg=inV(t)?p.depth:0;if(g>tg)g=Math.max(tg,g+p.depth/p.att*dt);else g=Math.min(tg,g-p.depth/p.rel*dt);a.push(g)}return a})}
 function tyT(p){return memo('ty'+p.txt+[p.cps,p.jit,p.pun],()=>{const ch=Array.from(p.txt||' '),T=[];let t=.4;const b=1/p.cps;for(let i=0;i<ch.length;i++){T.push(t);t+=b*(1+p.jit*(rnd(i+1)*2-1)*.9);if(p.pun&&/[.,!?…:;]/.test(ch[i]))t+=b*5}return{ch,T,end:t}})}
@@ -405,7 +406,7 @@ const POW={2:{g:'power1',in:'.55, .085, .68, .53',out:'.25, .46, .45, .94',io:'.
 const KBP={lr:[[.3,.5],[.7,.5]],rl:[[.7,.5],[.3,.5]],tb:[[.5,.3],[.5,.7]],sun:[[.5,.5],[.75,.28]],house:[[.5,.5],[.25,.66]],cen:[[.5,.5],[.5,.5]]};
 const CODE={
 ease4:p=>{const k=Math.min(5,Math.max(2,Math.round(p.k))),P=POW[k],inf=Math.min(100,Math.round(33+(p.k-2)*22)),K=f2(p.k,1),D=f2(p.dur);return{
-web:`/* Duration ${D}s · strength ${K} (nearest standard curve: ${P.g}) */
+web:`/* Duration ${D}s · strength ${K} (nearest standard curve: ${P.g} · CSS values are approximate; the functions at the bottom give the exact shape) */
 .ball { transition: transform ${D}s; }
 .linear      { transition-timing-function: linear; }
 .ease-in     { transition-timing-function: cubic-bezier(${P.in}); }
@@ -434,7 +435,7 @@ Strength ${K}: right-click a keyframe → Keyframe Velocity
 ※ In AE, 'Ease In' means slowing down when arriving at a keyframe, the opposite of the CSS name.
 [Premiere Pro] In Effect Controls, right-click a keyframe → Temporal Interpolation → Ease In / Ease Out`}},
 
-bez:p=>{const{x1,y1,x2,y2,dur}=p,B=`${f2(x1)}, ${f2(y1)}, ${f2(x2)}, ${f2(y2)}`,v=400/dur,o=x1>0?f2(y1/x1*v,0):'∞',i=x2<1?f2((1-y2)/(1-x2)*v,0):'∞';return{
+bez:p=>{const{x1,y1,x2,y2,dur}=p,B=`${f2(x1)}, ${f2(y1)}, ${f2(x2)}, ${f2(y2)}`,v=400/dur,s0=x1>0?y1/x1:y1===0?(x2>0?y2/x2:1):Infinity,s1=x2<1?(1-y2)/(1-x2):y2===1?(x1<1?(1-y1)/(1-x1):1):Infinity,o=isFinite(s0)?f2(s0*v,0):'max',i=isFinite(s1)?f2(s1*v,0):'max';return{
 web:`.box { transition: transform ${f2(dur)}s cubic-bezier(${B}); }
 .box.go { transform: translateX(400px); }
 
@@ -457,7 +458,7 @@ Last keyframe → Keyframe Velocity → Incoming
   Speed: ${i} px/s    Influence: ${f2(Math.max(.1,(1-x2)*100),1)}%
 
 ※ For a different distance, Speed = (distance ÷ duration) × ratio
-   Ratio: start ${x1>0?f2(y1/x1):'∞'} · end ${x2<1?f2((1-y2)/(1-x2)):'∞'}
+   Ratio: start ${isFinite(s0)?f2(s0):'∞'} · end ${isFinite(s1)?f2(s1):'∞'}
 ※ In easing plugins such as Flow, paste cubic-bezier(${B}) as is.`}},
 
 ramp:p=>{const R2=rampTab(p),tot=R2.T*p.base,pts=[];for(let i=0;i<=10;i++){const tt=i/10*R2.T;let x=1;if(i<10){let a=0,b=R2.N;while(b-a>1){const m=(a+b)>>1;if(R2.A[m]<=tt)a=m;else b=m}x=(a+(tt-R2.A[a])/(R2.A[a+1]-R2.A[a]))/R2.N}pts.push([i*10,x])}return{
@@ -480,8 +481,9 @@ ${pts.map(([q,x])=>`  ${f2(tot*q/100)}s → ${f2(x*p.base)}s`).join('\n')}
 Select all keyframes → F9 (transition smoothness ${f2(p.soft)})
 
 [Premiere Pro] Clip → Show Clip Keyframes → Time Remapping → Speed
-  ${f2((p.pos-p.wid/2)*p.base)}s: switch to ${f2(p.slow*100,0)}% speed; ${f2((p.pos+p.wid/2)*p.base)}s: back to 100%
-  Pull each speed keyframe apart to create a transition and it becomes smooth.`}},
+${(()=>{const h=p.wid/2,e=h*p.soft,ot=x=>f2(R2.A[Math.round(cl(x)*R2.N)]*p.base),sl=f2(p.slow*100,0);return `  (timeline time: everything after the slow section shifts later)
+  Four Speed keyframes: ${ot(p.pos-h)}s 100% → ${ot(p.pos-h+e)}s ${sl}% → ${ot(p.pos+h-e)}s ${sl}% → ${ot(p.pos+h)}s 100%
+  The middle two keyframes bound the slow section; the outer two spans are the speed transitions.`})()}`}},
 
 bounce:p=>({
 web:`// Elasticity ${f2(p.e)} · ${p.n} bounces · first drop ${f2(p.T)}s
@@ -522,7 +524,7 @@ else {
 // Squash and stretch: move the anchor point to the bottom of the ball, and at each landing frame
 // Scale [130, 70] → [100, 100] keyframe 3 frames later`:''}`}),
 
-spring:p=>{const{a,dt}=spr(p),dur=a.length*dt,pts=[];for(let i=0;i<=40;i++)pts.push(f2(a[Math.min(a.length-1,Math.round(i/40*(a.length-1)))],3));const Z=f2(p.z,1),M=f2(p.m,1);return{
+spring:p=>{const{a,dt}=spr(p),dur=(a.length-1)*dt,pts=[];const D2=+f2(dur);for(let i=0;i<=40;i++)pts.push(f2(springX(p.k,p.z,p.m,i/40*D2),3));pts[40]='1';const Z=f2(p.z,1),M=f2(p.m,1);return{
 web:`/* Stiffness ${p.k} · damping ${Z} · mass ${M} → about ${f2(dur)}s */
 
 // React (Motion / Framer Motion)
@@ -544,6 +546,9 @@ if (numKeys < 2) { value; } else {
     if (z < 1) {
       var wd = w * Math.sqrt(1 - z * z);
       x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+    } else if (z > 1) {
+      var s = Math.sqrt(z * z - 1), r1 = -w * (z - s), r2 = -w * (z + s);
+      x = 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
     } else { x = 1 - Math.exp(-w * t) * (1 + w * t); }
     add(a, mul(sub(b, a), x));
   }
@@ -784,7 +789,7 @@ Iris: black solid layer with an elliptical mask (Inverted) → Mask Expansion ke
 drop:p=>{const fps=+p.fps;return{
 web:`// Refresh only at the chosen frame rate (${fps} fps)
 const FPS = ${fps}, FRAME = 1000 / FPS;
-let last = 0;
+let last = 0;   // draw(now) is your own drawing function
 requestAnimationFrame(function loop(now) {
   if (now - last >= FRAME) {
     last = now - ((now - last) % FRAME);
@@ -795,6 +800,7 @@ requestAnimationFrame(function loop(now) {
 
 /* CSS only: low frame rate feel */
 .ball { animation: move ${f2(1/(2*p.sp))}s steps(${Math.max(1,Math.round(fps/(2*p.sp)))}) infinite alternate; }
+@keyframes move { from { transform: translateX(-300px); } to { transform: translateX(300px); } }
 
 // Limit GSAP’s global frame rate
 gsap.ticker.fps(${fps});
@@ -1135,12 +1141,15 @@ const lay=`.far  { --k: ${f2(rel[0])}; }   /* Far layer: moves less */
 if(p.mv==='pushin'||p.mv==='pullout'){const z0=p.mv==='pushin'?1:1+a*1.6,z1=p.mv==='pushin'?1+a*1.6:1;web=`@property --zoom { syntax: "<number>"; inherits: true; initial-value: 1; }
 .world { animation: cam ${D}s ${ez} both; }
 @keyframes cam { from { --zoom: ${f2(z0)}; } to { --zoom: ${f2(z1)}; } }
-${lay}
-.layer { transform: scale(calc(1 + (var(--zoom) - 1) * var(--k))); }`;ae=`[After Effects] 3D layers + camera (Zoom ${zoom} px)
+.far  { --zk: ${f2(lerp(1,.35+.65*.15,dep)/lerp(1,.35+.65*.55,dep))}; }   /* far layer: grows less */
+.mid  { --zk: 1; }
+.near { --zk: ${f2(1/lerp(1,.35+.65*.55,dep))}; }   /* near layer: grows more */
+.layer { transform: scale(pow(var(--zoom), var(--zk))); }`;ae=`[After Effects] 3D layers + camera (Zoom ${zoom} px)
 Camera Position Z: 0 s ${-Math.round(zoom/z0)}  →  ${D}s ${-Math.round(zoom/z1)}
 ${ezA}
 Layer depths:
-${ZL}`}
+${ZL}
+※ An AE 3D camera uses true perspective, so the front leaves grow more than in the demo as it moves in`}
 else if(p.mv==='pan'||p.mv==='tilt'){const ax=p.mv==='pan'?'X':'Y',v=f2(a*95,1),th=f2(Math.atan(a*.95*(p.mv==='pan'?1920:1080)/zoom)*180/Math.PI,1);web=`/* ${p.mv==='pan'?'Pan':'Tilt'}: every layer moves by the same amount (no depth difference) */
 .world { animation: cam ${D}s ${ez} both; }
 @keyframes cam {
@@ -1148,6 +1157,7 @@ else if(p.mv==='pan'||p.mv==='tilt'){const ax=p.mv==='pan'?'X':'Y',v=f2(a*95,1),
   to   { transform: translate${ax}(-${v}%); }
 }`;ae=`[After Effects] Camera stays in place; only its direction turns
 Camera ${p.mv==='pan'?'Y Rotation':'X Rotation'}: 0 s ${p.mv==='pan'?'-':''}${th}°  →  ${D}s ${p.mv==='pan'?'':'-'}${th}°
+(If the picture moves the wrong way, flip the sign of both values)
 ${ezA}
 (For 2D: parent all layers to a Null and move the Null Position ${ax}by ±${Math.round(a*.95*(p.mv==='pan'?1920:1080))} px)`}
 else if(p.mv==='truck'){const v=f2(a*95,1);web=`@property --camx { syntax: "<length>"; inherits: true; initial-value: 0px; }
@@ -1216,11 +1226,12 @@ var amp = ${Math.round(a*40)}, freq = ${p.freq}, decay = ${p.decay};
 var t = time - hit;
 if (t < 0) { value; } else {
   var e = amp * Math.exp(-decay * t);
-  value + [e * Math.sin(2 * Math.PI * freq * t), e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1)];
+  var d = [e * Math.sin(2 * Math.PI * freq * t), e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1)];
+  add(value, value.length > 2 ? [d[0], d[1], 0] : d);
 }`)}
 return{web:web.join('\n\n'),ae:ae.join('\n\n')}},
 
-lens:p=>{const f=+p.lens,N=+p.ap,D=5*f/50,Z={near:Math.max(.6,D-2.5),mid:D,far:D+400},vf=f2(2*Math.atan(12/f)*180/Math.PI,1),inv=1/Z[p.fp],bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z));return{
+lens:p=>{const f=+p.lens,N=+p.ap,D=5*f/50,Z={near:Math.max(.6,D-2.5),mid:D,far:D+400},vf=f2(2*Math.atan(12/f)*180/Math.PI,1),inv=1/Z[p.fp],bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z)),bl2=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(1/Z[p.to]-1/z));return{
 web:`/* ${f}mm · f/${N} · focus: ${({near:'Front',mid:'Person',far:'Back'})[p.fp]} — blur amount per layer */
 .near   { filter: blur(${f2(bl(Z.near),1)}px); }
 .person { filter: blur(${f2(bl(Z.mid),1)}px); }
@@ -1228,7 +1239,10 @@ web:`/* ${f}mm · f/${N} · focus: ${({near:'Front',mid:'Person',far:'Back'})[p.
 .mount  { filter: blur(${f2(bl(Z.far),1)}px); }
 ${p.rack?`/* Rack focus: add class .focus-${p.to} and focus shifts over ${f2(p.dur,1)}s */
 .layer { transition: filter ${f2(p.dur,1)}s cubic-bezier(.645, .045, .355, 1); }
-.focus-${p.to} .${{near:'near',mid:'person',far:'mount'}[p.to]} { filter: blur(0); }`:''}
+.focus-${p.to} .near   { filter: blur(${f2(bl2(Z.near),1)}px); }
+.focus-${p.to} .person { filter: blur(${f2(bl2(Z.mid),1)}px); }
+.focus-${p.to} .trees  { filter: blur(${f2(bl2(D+15),1)}px); }
+.focus-${p.to} .mount  { filter: blur(${f2(bl2(Z.far),1)}px); }`:''}
 // three.js camera: camera.fov = ${vf}  (vertical field of view, full frame ${f}mm)`,
 ae:`[After Effects] Camera Settings
   Preset: ${f}mm   (vertical field of view about ${vf}°)
@@ -1240,13 +1254,13 @@ Rack focus: Focus Distance keyframes
 Distance to the camera that keeps the subject the same size: ${Math.round(D*100)} px`}},
 
 fly:p=>{const segT=2/p.sp,n=p.n;return{
-web:`/* Scenes ${n} laid out in depth (Z); the camera passes through */
+web:`/* ${n} scenes laid out in depth (Z); the camera passes through */
 .stage { perspective: 900px; overflow: hidden; }
-.world { transform-style: preserve-3d; animation: fly ${f2(n*segT,1)}s ${p.oner?EZCSS[p.ez==='lin'?'lin':'io']:'steps('+n+', end)'} infinite; }
+.world { transform-style: preserve-3d; animation: fly ${f2(n*segT,1)}s infinite; }
 ${Array.from({length:n},(_,i)=>`.scene-${i+1} { transform: translateZ(${-(i+1)*1000}px)${p.path==='curve'?` translateX(${Math.round(Math.sin((i+1)*1.7)*300)}px)`:''}; }`).join('\n')}
+/* 600px in front of each scene: ${p.oner?{lin:'pass without stopping',io:'slow down, then set off again',expo:'fast approach, long ease-out'}[p.ez]:'cut straight to the next scene'} */
 @keyframes fly {
-  from { transform: translateZ(0); }
-  to   { transform: translateZ(${n*1000}px); }
+${Array.from({length:n+1},(_,j)=>`  ${f2(j/n*100,1)}% { transform: translate3d(${p.path==='curve'&&j>0?-Math.round(Math.sin(j*1.7)*300):0}px, 0, ${j?j*1000-600:0}px);${j<n?` animation-timing-function: ${p.oner?{lin:'linear',io:'ease-in-out',expo:'cubic-bezier(.16, 1, .3, 1)'}[p.ez]:'steps(1, end)'};`:''} }`).join('\n')}
 }${p.path==='over'?`
 /* Flyover: lay the ground flat and look down from above */
 .ground { transform: rotateX(70deg); transform-origin: 50% 100%; }`:''}`,
@@ -1282,7 +1296,7 @@ const expoOut = t => (1 - 2 ** (-${f2(p.k,1)} * t)) / (1 - 2 ** -${f2(p.k,1)});
 const backOut = t => 1 + ${f2(p.ov+1)} * (t - 1) ** 3 + ${f2(p.ov)} * (t - 1) ** 2;`,
 ae:`[After Effects] Position keyframes 0 s → ${f2(p.dur)}s
 Long ease-out: first keyframe Outgoing Influence 60%, last keyframe Incoming Influence 100%
-Exponential ease-out: make the first keyframe Outgoing Speed large (about ${f2(p.k/2.2,1)}× average speed), Influence 10% / last keyframe Incoming Influence 90%
+Exponential ease-out: make the first keyframe Outgoing Speed large (about ${f2(p.k*Math.LN2/(1-2**(-p.k)),1)}× average speed), Influence 10% / last keyframe Incoming Influence 90%
 Overshoot: just before the last keyframe add one that is ${f2(p.ov*4,0)}% past the target → F9 on all
 Hold: copy the midpoint keyframe and paste it ${f2(p.dur*p.hold,2)}s later (or Toggle Hold Keyframe)
 Exit: Easy Ease Out on the first keyframe only (Ctrl/Cmd+Shift+F9) → starts slowly, leaves fast`}),
@@ -1397,8 +1411,10 @@ float:[`.card { animation: float ${f2(p.dur*2,1)}s ease-in-out infinite; }
   50%      { transform: translateY(${-Math.round(p.amt*12)}px) rotate(${f2(p.amt*3,1)}deg); }
 }`,`[After Effects] Expression on Position
 var period = ${f2(p.dur*2,1)}, amp = ${Math.round(p.amt*12)};
-value + [0, Math.sin(time * 2 * Math.PI / period) * amp];
-Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)} + 1) * ${f2(p.amt*3,1)};`],
+add(value, [0, Math.sin(time * 2 * Math.PI / period) * amp]);
+
+Expression on Rotation (paste separately):
+Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)} + 1) * ${f2(p.amt*3,1)};`],
 flip:[`.flip { perspective: 900px; }
 .flip .inner { transition: transform ${D}s ${ez}; transform-style: preserve-3d; }
 .flip.on .inner { transform: rotateY(180deg); }
@@ -1412,9 +1428,11 @@ card.addEventListener("pointermove", e => {
   const r = card.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
   card.style.transform = "perspective(900px) rotateY(" + (x * ${Math.round(p.amt*40)}) + "deg) rotateX(" + (-y * ${Math.round(p.amt*30)}) + "deg)";
-});`,`[After Effects] Expressions on 3D layer X/Y Rotation
-Y Rotation: Math.cos(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*34)}
-X Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*26)}`],
+});`,`[After Effects] Make the layer 3D, then paste into each property separately
+Expression on Y Rotation:
+Math.cos(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*34)};
+Expression on X Rotation:
+Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*26)};`],
 loop:[`/* Seamless loop: make the start (0%) and end (100%) states identical */
 .spinner { animation: spin ${f2(p.dur*2,1)}s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -1427,6 +1445,7 @@ rates:p=>({web:`/* Show the same motion at a fixed number of frames: steps() */
 .fps-30 { animation: move 1s steps(30) infinite alternate; }
 .fps-24 { animation: move 1s steps(24) infinite alternate; }
 .fps-12 { animation: move 1s steps(12) infinite alternate; }
+@keyframes move { from { transform: translateX(-300px); } to { transform: translateX(300px); } }
 /* 60fps is just linear/ease (the browser’s native refresh) */
 
 // Run all of GSAP at 24fps
@@ -1482,41 +1501,52 @@ push:[`/* Push: the new scene shoves the previous one out (${dir}) */
 .scene-a.out { animation: a ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
 .scene-b.in  { animation: b ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
 @keyframes a { to   { transform: translate(${tx}, ${ty}); } }
-@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); } }`,`[Premiere Pro] Video Transitions → Slide → Push (direction: ${dir}), duration ${td}s
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); } }
+// Start the transition: sceneA.classList.add("out"); sceneB.classList.add("in");`,`[Premiere Pro] Video Transitions → Slide → Push (direction: ${dir}), duration ${td}s
 [After Effects] Move both scenes’ Position together by one frame size, F9 on keyframes`],
 whip:[`/* Whip transition: a very fast push + directional blur */
 .scene-a.out { animation: a ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
 .scene-b.in  { animation: b ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
 @keyframes a { 50% { filter: blur(12px); } to { transform: translate(${tx}, ${ty}); filter: blur(0); } }
-@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); filter: blur(12px); } }`,`[After Effects] Position keyframes at the end of the first scene and the start of the next (${td}s)
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); filter: blur(12px); } }
+// Start the transition: sceneA.classList.add("out"); sceneB.classList.add("in");`,`[After Effects] Position keyframes at the end of the first scene and the start of the next (${td}s)
 Very strong Easy Ease at 90% Influence + Motion Blur on (or Directional Blur keyframes)`],
 zoom:[`/* Zoom transition: plunge into the first scene, then the next scene settles from a zoomed-in state */
 .scene-a.out { animation: za ${f2(p.td/2,2)}s cubic-bezier(.55, .055, .675, .19) forwards; }
 .scene-b.in  { animation: zb ${f2(p.td/2,2)}s cubic-bezier(.215, .61, .355, 1) both ${f2(p.td/2,2)}s; }
 @keyframes za { to { transform: scale(3.2); filter: blur(12px); } }
-@keyframes zb { from { transform: scale(2.6); filter: blur(12px); } }`,`[After Effects] First scene Scale 100 → 320% (first half, Ease In), next scene 260 → 100% (second half, Ease Out)
+@keyframes zb { from { transform: scale(2.6); filter: blur(12px); } }
+// Start the transition: sceneA.classList.add("out"); sceneB.classList.add("in");`,`[After Effects] First scene Scale 100 → 320% (first half, Ease In), next scene 260 → 100% (second half, Ease Out)
 Keyframe Effect → Blur → Radial Blur (Zoom) or Camera Lens Blur only at the transition`],
 portal:[`/* Into the screen: put the next scene inside the 'Screen' in the first scene, then zoom into it */
 .scene-a { transform-origin: 50% 50%; }   /* center of the screen */
 .scene-a.go { animation: in ${td}s cubic-bezier(.55, .055, .675, .19) forwards; }
 @keyframes in { to { transform: scale(2.94); } }   /* when the screen is 34% of the width: 1/0.34 */
-.screen { overflow: hidden; } /* the next scene is placed inside, scaled down */`,`[After Effects] Put the next scene comp inside the monitor screen in the first scene (Corner Pin, or just match the size)
+.screen { overflow: hidden; } /* the next scene is placed inside, scaled down */
+// Start the transition: sceneA.classList.add("go");`,`[After Effects] Put the next scene comp inside the monitor screen in the first scene (Corner Pin, or just match the size)
 Parent both layers to a Null and animate the Null Scale 100 → 294% (${td}s), with the anchor point at the screen center
 Cut to the full next scene the moment the screen fills the frame`],
 morph:[`// Morph transition: the shape in the first scene becomes the shape in the next
 gsap.to("#circle", { morphSVG: "#square", x: 280, duration: ${td}, ease: "power2.inOut" });
 gsap.to(".scene-b", { opacity: 1, duration: ${td} });`,`[After Effects] Copy the square Path from the next scene onto the circle shape layer Path from the first scene ${td}s later as a keyframe
 Change Position and color over the same time, and Cross Dissolve the background`],
-camera:[`/* Camera move transition: lay both scenes side by side on one board and move the whole board */
-.board { display: flex; gap: 15vw; animation: move ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
-@keyframes move { to { transform: translate(${p.dir==='l'||p.dir==='r'?(p.dir==='l'?'-':'')+'115vw':'0'}, ${p.dir==='u'||p.dir==='d'?(p.dir==='u'?'-':'')+'115vh':'0'}); } }`,`[After Effects] Place both scenes side by side in one comp (15% gap between)
+camera:[`/* Camera move transition: put both scenes on one board and move the whole board (${dir}) */
+<div class="board">${p.dir==='r'||p.dir==='d'?'<div class="scene-b"></div><div class="scene-a"></div>':'<div class="scene-a"></div><div class="scene-b"></div>'}</div>
+.board { display: flex; flex-direction: ${p.dir==='u'||p.dir==='d'?'column':'row'}; gap: ${p.dir==='u'||p.dir==='d'?'15vh':'15vw'};
+  animation: move ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+.board > div { flex: none; width: 100vw; height: 100vh; }
+@keyframes move {
+  from { transform: translate(${{l:'0, 0',r:'-115vw, 0',u:'0, 0',d:'0, -115vh'}[p.dir]}); }
+  to   { transform: translate(${{l:'-115vw, 0',r:'0, 0',u:'0, -115vh',d:'0, 0'}[p.dir]}); }
+}`,`[After Effects] Place both scenes side by side in one comp (15% gap between)
 Move the camera (or a Null holding everything) to the next scene over ${td}s, F9
 Add a foreground layer such as leaves that passes faster for depth`],
-obj:[`/* Object wipe: the next scene is revealed behind an object crossing the frame */
-.wiper { animation: wipe ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
-.scene-b { clip-path: inset(0 0 0 100%); animation: reveal ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
-@keyframes wipe   { from { transform: translateX(100vw); } to { transform: translateX(-50vw); } }
-@keyframes reveal { to { clip-path: inset(0 0 0 0); } }`,`[After Effects] Move the crossing object layer by tracking or keyframes (${td}s)
+obj:[`/* Object wipe: the next scene is revealed behind an object crossing the frame (${dir}) */
+/* Keep both animations linear so the reveal line stays on the object’s trailing edge */
+.wiper { position: absolute; top: 0; left: 0; ${p.dir==='l'||p.dir==='r'?'width: 50vw; height: 100vh;':'width: 100vw; height: 50vh;'} animation: wipe ${td}s linear forwards; }
+.scene-b { clip-path: ${{l:'inset(0 0 0 100%)',r:'inset(0 100% 0 0)',u:'inset(100% 0 0 0)',d:'inset(0 0 100% 0)'}[p.dir]}; animation: reveal ${td}s linear forwards; }
+@keyframes wipe { from { transform: ${{l:'translateX(100vw)',r:'translateX(-50vw)',u:'translateY(100vh)',d:'translateY(-50vh)'}[p.dir]}; } to { transform: ${{l:'translateX(-50vw)',r:'translateX(100vw)',u:'translateY(-50vh)',d:'translateY(100vh)'}[p.dir]}; } }
+@keyframes reveal { 0%, 33.3% { clip-path: ${{l:'inset(0 0 0 100%)',r:'inset(0 100% 0 0)',u:'inset(100% 0 0 0)',d:'inset(0 0 100% 0)'}[p.dir]}; } 100% { clip-path: inset(0); } }`,`[After Effects] Move the crossing object layer by tracking or keyframes (${td}s)
 Put a mask that follows the object’s trailing edge on the next scene (Track Matte: Alpha)`],
 leak:[`/* Light leak transition: swap scenes at the moment it blazes brightest */
 .leak {
@@ -1529,10 +1559,16 @@ Blending Mode: Screen or Add; cut the clip underneath at the brightest moment`]}
 
 jl:p=>{const o=f2(p.off,1),m=p.mode;return{
 web:`// Switch picture and sound at different times (scene duration ${f2(p.hold,1)}s)
-const CUT = ${f2(p.hold,1)};   // when the picture changes
-${m==='plain'?'const AUDIO_CUT = CUT;                 // plain cut':m==='j'?`const AUDIO_CUT = CUT - ${o};   // J-cut: sound ${o}s earlier`:m==='l'?`const AUDIO_CUT = CUT + ${o};   // L-cut: sound ${o}s later`:`// First cut is a J-cut (sound ${o}s earlier), second is an L-cut (sound ${o}s later)`}
+${m==='both'?`const CUT1 = ${f2(p.hold,1)}, CUT2 = ${f2(p.hold*2,1)};   // when the picture changes (A→B, B→C)
+const AUDIO_CUT1 = CUT1 - ${o};   // first cut is a J-cut: sound ${o}s earlier
+const AUDIO_CUT2 = CUT2 + ${o};   // second cut is an L-cut: sound ${o}s later
+setTimeout(() => { videoA.hidden = true; videoB.hidden = false; }, CUT1 * 1000);
+setTimeout(() => { videoB.hidden = true; videoC.hidden = false; }, CUT2 * 1000);
+setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT1 * 1000);
+setTimeout(() => { audioB.pause(); audioC.play(); }, AUDIO_CUT2 * 1000);`:`const CUT = ${f2(p.hold,1)};   // when the picture changes
+${m==='plain'?'const AUDIO_CUT = CUT;                 // plain cut':m==='j'?`const AUDIO_CUT = CUT - ${o};   // J-cut: sound ${o}s earlier`:`const AUDIO_CUT = CUT + ${o};   // L-cut: sound ${o}s later`}
 setTimeout(() => { videoA.hidden = true; videoB.hidden = false; }, CUT * 1000);
-setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT * 1000);`,
+setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT * 1000);`}`,
 ae:`[Premiere Pro]
 1) Unlink picture and sound: select the clip → right-click Unlink (or select while holding Alt/Option)
 2) Use the Rolling Edit tool (N) to move only the edit point on the sound track

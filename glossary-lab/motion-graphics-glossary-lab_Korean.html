@@ -137,7 +137,8 @@ const PRE={ease:[.25,.1,.25,1],in:[.42,0,1,1],out:[0,0,.58,1],io:[.42,0,.58,1],b
 function rampTab(p){return memo('ramp'+[p.slow,p.pos,p.wid,p.soft],()=>{const N=400,A=[0],h=p.wid/2,e=h*p.soft;const r=x=>{const d=Math.abs(x-p.pos);let b=0;if(d<=h-e)b=1;else if(d<h){const q=(h-d)/e;b=q*q*(3-2*q)}return 1-(1-p.slow)*b};for(let i=0;i<N;i++)A.push(A[i]+1/N/r((i+.5)/N));return{T:A[N],A,r,N}})}
 function bnc(p){return memo('b'+[p.e,p.n,p.T],()=>{const s=[{t0:0,d:p.T,pk:1,fall:1}];let t0=p.T;for(let i=1;i<=p.n;i++){const d=2*p.T*p.e**i;s.push({t0,d,pk:p.e**(2*i)});t0+=d}return{s,end:t0}})}
 function bh(p,t){const {s,end}=bnc(p);if(t<0)return 1;if(t>=end)return 0;for(const g of s)if(t<g.t0+g.d){const q=(t-g.t0)/g.d;return g.fall?1-q*q:g.pk*4*q*(1-q)}return 0}
-function spr(p){return memo('s'+[p.k,p.z,p.m],()=>{let x=0,v=0,mx=0;const a=[0],dt=1/240;for(let i=0;i<240*6;i++){const f=-p.k*(x-1)-p.z*v;v+=f/p.m*dt;x+=v*dt;a.push(x);mx=Math.max(mx,x);if(i>30&&Math.abs(x-1)<.001&&Math.abs(v)<.002)break}return{a,mx,dt}})}
+function springX(k,c,m,t){const w=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m));if(z<1){const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))}if(z>1){const s=Math.sqrt(z*z-1),r1=-w*(z-s),r2=-w*(z+s);return 1-(r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r2-r1)}return 1-Math.exp(-w*t)*(1+w*t)}
+function spr(p){return memo('s'+[p.k,p.z,p.m],()=>{const a=[0],dt=1/240;let mx=0;for(let i=1;i<=240*6;i++){const x=springX(p.k,p.z,p.m,i*dt),v=(x-a[i-1])/dt;a.push(x);mx=Math.max(mx,x);if(i>30&&Math.abs(x-1)<.001&&Math.abs(v)<.002)break}return{a,mx,dt}})}
 const VO=[[1.2,2.8],[4,4.8],[5.4,7]],inV=t=>VO.some(([a,b])=>t>=a&&t<b);
 function duckCurve(p){return memo('d'+[p.depth,p.att,p.rel],()=>{const dt=1/120,a=[];let g=0;for(let i=0;i<=960;i++){const t=i*dt,tg=inV(t)?p.depth:0;if(g>tg)g=Math.max(tg,g+p.depth/p.att*dt);else g=Math.min(tg,g-p.depth/p.rel*dt);a.push(g)}return a})}
 function tyT(p){return memo('ty'+p.txt+[p.cps,p.jit,p.pun],()=>{const ch=Array.from(p.txt||' '),T=[];let t=.4;const b=1/p.cps;for(let i=0;i<ch.length;i++){T.push(t);t+=b*(1+p.jit*(rnd(i+1)*2-1)*.9);if(p.pun&&/[.,!?…:;]/.test(ch[i]))t+=b*5}return{ch,T,end:t}})}
@@ -405,7 +406,7 @@ const POW={2:{g:'power1',in:'.55, .085, .68, .53',out:'.25, .46, .45, .94',io:'.
 const KBP={lr:[[.3,.5],[.7,.5]],rl:[[.7,.5],[.3,.5]],tb:[[.5,.3],[.5,.7]],sun:[[.5,.5],[.75,.28]],house:[[.5,.5],[.25,.66]],cen:[[.5,.5],[.5,.5]]};
 const CODE={
 ease4:p=>{const k=Math.min(5,Math.max(2,Math.round(p.k))),P=POW[k],inf=Math.min(100,Math.round(33+(p.k-2)*22)),K=f2(p.k,1),D=f2(p.dur);return{
-web:`/* 길이 ${D}초 · 강도 ${K} (가장 가까운 표준 곡선: ${P.g}) */
+web:`/* 길이 ${D}초 · 강도 ${K} (가장 가까운 표준 곡선: ${P.g} · CSS 값은 근사, 정확한 모양은 맨 아래 함수) */
 .ball { transition: transform ${D}s; }
 .linear      { transition-timing-function: linear; }
 .ease-in     { transition-timing-function: cubic-bezier(${P.in}); }
@@ -418,7 +419,7 @@ gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.in" });     // 이즈 �
 gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.out" });    // 이즈 아웃
 gsap.to(".ball", { x: 400, duration: ${D}, ease: "${P.g}.inOut" });  // 이즈 인 아웃
 
-// 강도 ${K}를 그대로 쓰는 이징 함수
+// 강도 ${K} 값을 그대로 쓰는 이징 함수
 const easeIn    = t => t ** ${K};
 const easeOut   = t => 1 - (1 - t) ** ${K};
 const easeInOut = t => t < 0.5 ? (2 * t) ** ${K} / 2 : 1 - (2 - 2 * t) ** ${K} / 2;`,
@@ -434,7 +435,7 @@ ae:`[After Effects] 위치 키프레임 2개: 0초, ${D}초
 ※ AE의 'Ease In'은 키프레임에 도착할 때의 감속이라 CSS 이름과 반대입니다.
 [Premiere Pro] Effect Controls에서 키프레임 우클릭 → Temporal Interpolation → Ease In / Ease Out`}},
 
-bez:p=>{const{x1,y1,x2,y2,dur}=p,B=`${f2(x1)}, ${f2(y1)}, ${f2(x2)}, ${f2(y2)}`,v=400/dur,o=x1>0?f2(y1/x1*v,0):'∞',i=x2<1?f2((1-y2)/(1-x2)*v,0):'∞';return{
+bez:p=>{const{x1,y1,x2,y2,dur}=p,B=`${f2(x1)}, ${f2(y1)}, ${f2(x2)}, ${f2(y2)}`,v=400/dur,s0=x1>0?y1/x1:y1===0?(x2>0?y2/x2:1):Infinity,s1=x2<1?(1-y2)/(1-x2):y2===1?(x1<1?(1-y1)/(1-x1):1):Infinity,o=isFinite(s0)?f2(s0*v,0):'최대',i=isFinite(s1)?f2(s1*v,0):'최대';return{
 web:`.box { transition: transform ${f2(dur)}s cubic-bezier(${B}); }
 .box.go { transform: translateX(400px); }
 
@@ -457,7 +458,7 @@ ae:`[After Effects] 400 px를 ${f2(dur)}초 동안 이동하는 경우
   Speed: ${i} px/초    Influence: ${f2(Math.max(.1,(1-x2)*100),1)}%
 
 ※ 이동 거리가 다르면 Speed = (거리 ÷ 길이) × 비율
-   비율: 시작 ${x1>0?f2(y1/x1):'∞'} · 끝 ${x2<1?f2((1-y2)/(1-x2)):'∞'}
+   비율: 시작 ${isFinite(s0)?f2(s0):'∞'} · 끝 ${isFinite(s1)?f2(s1):'∞'}
 ※ Flow 같은 이징 플러그인에는 cubic-bezier(${B})를 그대로 붙여 넣으면 됩니다.`}},
 
 ramp:p=>{const R2=rampTab(p),tot=R2.T*p.base,pts=[];for(let i=0;i<=10;i++){const tt=i/10*R2.T;let x=1;if(i<10){let a=0,b=R2.N;while(b-a>1){const m=(a+b)>>1;if(R2.A[m]<=tt)a=m;else b=m}x=(a+(tt-R2.A[a])/(R2.A[a+1]-R2.A[a]))/R2.N}pts.push([i*10,x])}return{
@@ -480,8 +481,9 @@ ${pts.map(([q,x])=>`  ${f2(tot*q/100)}초 → ${f2(x*p.base)}초`).join('\n')}
 모든 키프레임 선택 → F9 (전환 부드러움 ${f2(p.soft)})
 
 [Premiere Pro] 클립 → Show Clip Keyframes → Time Remapping → Speed
-  ${f2((p.pos-p.wid/2)*p.base)}초부터 ${f2(p.slow*100,0)}% 속도, ${f2((p.pos+p.wid/2)*p.base)}초에 100%로 복귀
-  속도 키프레임을 반으로 벌려 전환 구간을 만들면 부드러워집니다.`}},
+${(()=>{const h=p.wid/2,e=h*p.soft,ot=x=>f2(R2.A[Math.round(cl(x)*R2.N)]*p.base),sl=f2(p.slow*100,0);return `  (타임라인 시간 기준: 느려진 구간만큼 뒤쪽 시간이 늘어납니다)
+  Speed 키프레임 4개: ${ot(p.pos-h)}초 100% → ${ot(p.pos-h+e)}초 ${sl}% → ${ot(p.pos+h-e)}초 ${sl}% → ${ot(p.pos+h)}초 100%
+  가운데 두 키프레임 사이가 슬로 구간, 바깥 두 구간이 속도 전환 구간입니다.`})()}`}},
 
 bounce:p=>({
 web:`// 탄성 ${f2(p.e)} · ${p.n}번 · 첫 낙하 ${f2(p.T)}초
@@ -522,7 +524,7 @@ else {
 // 스쿼시 앤 스트레치: 앵커 포인트를 공 아래로 옮기고, 착지 프레임마다
 // Scale [130, 70] → 3프레임 뒤 [100, 100] 키프레임`:''}`}),
 
-spring:p=>{const{a,dt}=spr(p),dur=a.length*dt,pts=[];for(let i=0;i<=40;i++)pts.push(f2(a[Math.min(a.length-1,Math.round(i/40*(a.length-1)))],3));const Z=f2(p.z,1),M=f2(p.m,1);return{
+spring:p=>{const{a,dt}=spr(p),dur=(a.length-1)*dt,pts=[];const D2=+f2(dur);for(let i=0;i<=40;i++)pts.push(f2(springX(p.k,p.z,p.m,i/40*D2),3));pts[40]='1';const Z=f2(p.z,1),M=f2(p.m,1);return{
 web:`/* 강성 ${p.k} · 감쇠 ${Z} · 질량 ${M} → 약 ${f2(dur)}초 */
 
 // React (Motion / Framer Motion)
@@ -544,6 +546,9 @@ if (numKeys < 2) { value; } else {
     if (z < 1) {
       var wd = w * Math.sqrt(1 - z * z);
       x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+    } else if (z > 1) {
+      var s = Math.sqrt(z * z - 1), r1 = -w * (z - s), r2 = -w * (z + s);
+      x = 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
     } else { x = 1 - Math.exp(-w * t) * (1 + w * t); }
     add(a, mul(sub(b, a), x));
   }
@@ -784,7 +789,7 @@ ae:`[After Effects / Premiere Pro] Lumetri Color → Vignette (근사값)
 drop:p=>{const fps=+p.fps;return{
 web:`// 정한 프레임레이트(${fps} fps)로만 화면 갱신
 const FPS = ${fps}, FRAME = 1000 / FPS;
-let last = 0;
+let last = 0;   // draw(now)는 화면을 그리는 내 함수
 requestAnimationFrame(function loop(now) {
   if (now - last >= FRAME) {
     last = now - ((now - last) % FRAME);
@@ -795,6 +800,7 @@ requestAnimationFrame(function loop(now) {
 
 /* CSS만으로 낮은 프레임레이트 느낌 */
 .ball { animation: move ${f2(1/(2*p.sp))}s steps(${Math.max(1,Math.round(fps/(2*p.sp)))}) infinite alternate; }
+@keyframes move { from { transform: translateX(-300px); } to { transform: translateX(300px); } }
 
 // GSAP 전체 프레임레이트 제한
 gsap.ticker.fps(${fps});
@@ -1135,12 +1141,15 @@ const lay=`.far  { --k: ${f2(rel[0])}; }   /* 먼 층: 덜 움직임 */
 if(p.mv==='pushin'||p.mv==='pullout'){const z0=p.mv==='pushin'?1:1+a*1.6,z1=p.mv==='pushin'?1+a*1.6:1;web=`@property --zoom { syntax: "<number>"; inherits: true; initial-value: 1; }
 .world { animation: cam ${D}s ${ez} both; }
 @keyframes cam { from { --zoom: ${f2(z0)}; } to { --zoom: ${f2(z1)}; } }
-${lay}
-.layer { transform: scale(calc(1 + (var(--zoom) - 1) * var(--k))); }`;ae=`[After Effects] 3D 레이어 + 카메라 (Zoom ${zoom} px)
+.far  { --zk: ${f2(lerp(1,.35+.65*.15,dep)/lerp(1,.35+.65*.55,dep))}; }   /* 먼 층: 덜 커짐 */
+.mid  { --zk: 1; }
+.near { --zk: ${f2(1/lerp(1,.35+.65*.55,dep))}; }   /* 가까운 층: 더 커짐 */
+.layer { transform: scale(pow(var(--zoom), var(--zk))); }`;ae=`[After Effects] 3D 레이어 + 카메라 (Zoom ${zoom} px)
 카메라 Position Z: 0초 ${-Math.round(zoom/z0)}  →  ${D}초 ${-Math.round(zoom/z1)}
 ${ezA}
 레이어 깊이:
-${ZL}`}
+${ZL}
+※ AE 3D 카메라는 실제 원근이라, 다가갈수록 앞 나뭇잎이 데모보다 더 크게 커집니다`}
 else if(p.mv==='pan'||p.mv==='tilt'){const ax=p.mv==='pan'?'X':'Y',v=f2(a*95,1),th=f2(Math.atan(a*.95*(p.mv==='pan'?1920:1080)/zoom)*180/Math.PI,1);web=`/* ${p.mv==='pan'?'팬':'틸트'}: 모든 층이 같은 양만큼 움직임 (깊이 차이 없음) */
 .world { animation: cam ${D}s ${ez} both; }
 @keyframes cam {
@@ -1148,6 +1157,7 @@ else if(p.mv==='pan'||p.mv==='tilt'){const ax=p.mv==='pan'?'X':'Y',v=f2(a*95,1),
   to   { transform: translate${ax}(-${v}%); }
 }`;ae=`[After Effects] 카메라는 제자리, 방향만 돌리기
 카메라 ${p.mv==='pan'?'Y Rotation':'X Rotation'}: 0초 ${p.mv==='pan'?'-':''}${th}°  →  ${D}초 ${p.mv==='pan'?'':'-'}${th}°
+(화면이 반대 방향으로 움직이면 두 값의 부호를 바꾸세요)
 ${ezA}
 (2D로 만들 때는 모든 레이어를 Null에 묶고 Null의 Position ${ax}를 ±${Math.round(a*.95*(p.mv==='pan'?1920:1080))} px 이동)`}
 else if(p.mv==='truck'){const v=f2(a*95,1);web=`@property --camx { syntax: "<length>"; inherits: true; initial-value: 0px; }
@@ -1216,11 +1226,12 @@ var amp = ${Math.round(a*40)}, freq = ${p.freq}, decay = ${p.decay};
 var t = time - hit;
 if (t < 0) { value; } else {
   var e = amp * Math.exp(-decay * t);
-  value + [e * Math.sin(2 * Math.PI * freq * t), e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1)];
+  var d = [e * Math.sin(2 * Math.PI * freq * t), e * Math.sin(2 * Math.PI * freq * 1.3 * t + 1)];
+  add(value, value.length > 2 ? [d[0], d[1], 0] : d);
 }`)}
 return{web:web.join('\n\n'),ae:ae.join('\n\n')}},
 
-lens:p=>{const f=+p.lens,N=+p.ap,D=5*f/50,Z={near:Math.max(.6,D-2.5),mid:D,far:D+400},vf=f2(2*Math.atan(12/f)*180/Math.PI,1),inv=1/Z[p.fp],bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z));return{
+lens:p=>{const f=+p.lens,N=+p.ap,D=5*f/50,Z={near:Math.max(.6,D-2.5),mid:D,far:D+400},vf=f2(2*Math.atan(12/f)*180/Math.PI,1),inv=1/Z[p.fp],bl=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(inv-1/z)),bl2=z=>Math.min(26,41*(f/50)**2*(2.8/N)*Math.abs(1/Z[p.to]-1/z));return{
 web:`/* ${f}mm · f/${N} · 초점: ${({near:'앞',mid:'사람',far:'뒤'})[p.fp]} — 층마다 흐림 정도 */
 .near   { filter: blur(${f2(bl(Z.near),1)}px); }
 .person { filter: blur(${f2(bl(Z.mid),1)}px); }
@@ -1228,7 +1239,10 @@ web:`/* ${f}mm · f/${N} · 초점: ${({near:'앞',mid:'사람',far:'뒤'})[p.fp
 .mount  { filter: blur(${f2(bl(Z.far),1)}px); }
 ${p.rack?`/* 랙 포커스: 클래스 .focus-${p.to}를 붙이면 ${f2(p.dur,1)}초 동안 초점 이동 */
 .layer { transition: filter ${f2(p.dur,1)}s cubic-bezier(.645, .045, .355, 1); }
-.focus-${p.to} .${{near:'near',mid:'person',far:'mount'}[p.to]} { filter: blur(0); }`:''}
+.focus-${p.to} .near   { filter: blur(${f2(bl2(Z.near),1)}px); }
+.focus-${p.to} .person { filter: blur(${f2(bl2(Z.mid),1)}px); }
+.focus-${p.to} .trees  { filter: blur(${f2(bl2(D+15),1)}px); }
+.focus-${p.to} .mount  { filter: blur(${f2(bl2(Z.far),1)}px); }`:''}
 // three.js 카메라: camera.fov = ${vf}  (세로 화각, 풀프레임 ${f}mm 기준)`,
 ae:`[After Effects] Camera Settings
   Preset: ${f}mm   (세로 화각 약 ${vf}°)
@@ -1242,11 +1256,11 @@ ae:`[After Effects] Camera Settings
 fly:p=>{const segT=2/p.sp,n=p.n;return{
 web:`/* 장면 ${n}개를 깊이(Z)로 늘어놓고 카메라가 통과 */
 .stage { perspective: 900px; overflow: hidden; }
-.world { transform-style: preserve-3d; animation: fly ${f2(n*segT,1)}s ${p.oner?EZCSS[p.ez==='lin'?'lin':'io']:'steps('+n+', end)'} infinite; }
+.world { transform-style: preserve-3d; animation: fly ${f2(n*segT,1)}s infinite; }
 ${Array.from({length:n},(_,i)=>`.scene-${i+1} { transform: translateZ(${-(i+1)*1000}px)${p.path==='curve'?` translateX(${Math.round(Math.sin((i+1)*1.7)*300)}px)`:''}; }`).join('\n')}
+/* 각 장면 600px 앞에서 ${p.oner?{lin:'멈추지 않고 통과',io:'감속했다 다시 출발',expo:'빠르게 다가가 길게 감속'}[p.ez]:'컷으로 다음 장면에 바로 이동'} */
 @keyframes fly {
-  from { transform: translateZ(0); }
-  to   { transform: translateZ(${n*1000}px); }
+${Array.from({length:n+1},(_,j)=>`  ${f2(j/n*100,1)}% { transform: translate3d(${p.path==='curve'&&j>0?-Math.round(Math.sin(j*1.7)*300):0}px, 0, ${j?j*1000-600:0}px);${j<n?` animation-timing-function: ${p.oner?{lin:'linear',io:'ease-in-out',expo:'cubic-bezier(.16, 1, .3, 1)'}[p.ez]:'steps(1, end)'};`:''} }`).join('\n')}
 }${p.path==='over'?`
 /* 플라이오버: 바닥을 눕혀서 위에서 내려다보기 */
 .ground { transform: rotateX(70deg); transform-origin: 50% 100%; }`:''}`,
@@ -1282,7 +1296,7 @@ const expoOut = t => (1 - 2 ** (-${f2(p.k,1)} * t)) / (1 - 2 ** -${f2(p.k,1)});
 const backOut = t => 1 + ${f2(p.ov+1)} * (t - 1) ** 3 + ${f2(p.ov)} * (t - 1) ** 2;`,
 ae:`[After Effects] 위치 키프레임 0초 → ${f2(p.dur)}초
 긴 감속: 첫 키프레임 Outgoing Influence 60%, 끝 키프레임 Incoming Influence 100%
-지수 감속: 첫 키프레임 Outgoing Speed를 크게(평균 속도의 ${f2(p.k/2.2,1)}배), Influence 10% / 끝 키프레임 Incoming Influence 90%
+지수 감속: 첫 키프레임 Outgoing Speed를 크게(평균 속도의 ${f2(p.k*Math.LN2/(1-2**(-p.k)),1)}배), Influence 10% / 끝 키프레임 Incoming Influence 90%
 오버슈트: 끝 키프레임 바로 앞에 목표보다 ${f2(p.ov*4,0)}% 넘친 키프레임 추가 → 모두 F9
 홀드: 중간 지점 키프레임을 복사해 ${f2(p.dur*p.hold,2)}초 뒤에 붙여 넣기 (또는 Toggle Hold Keyframe)
 퇴장: 첫 키프레임만 Easy Ease Out (Ctrl/Cmd+Shift+F9) → 천천히 출발해 빠르게 나감`}),
@@ -1397,8 +1411,10 @@ float:[`.card { animation: float ${f2(p.dur*2,1)}s ease-in-out infinite; }
   50%      { transform: translateY(${-Math.round(p.amt*12)}px) rotate(${f2(p.amt*3,1)}deg); }
 }`,`[After Effects] Position에 익스프레션
 var period = ${f2(p.dur*2,1)}, amp = ${Math.round(p.amt*12)};
-value + [0, Math.sin(time * 2 * Math.PI / period) * amp];
-Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)} + 1) * ${f2(p.amt*3,1)};`],
+add(value, [0, Math.sin(time * 2 * Math.PI / period) * amp]);
+
+Rotation에 익스프레션 (따로 붙여 넣기):
+Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)} + 1) * ${f2(p.amt*3,1)};`],
 flip:[`.flip { perspective: 900px; }
 .flip .inner { transition: transform ${D}s ${ez}; transform-style: preserve-3d; }
 .flip.on .inner { transform: rotateY(180deg); }
@@ -1412,9 +1428,11 @@ card.addEventListener("pointermove", e => {
   const r = card.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
   card.style.transform = "perspective(900px) rotateY(" + (x * ${Math.round(p.amt*40)}) + "deg) rotateX(" + (-y * ${Math.round(p.amt*30)}) + "deg)";
-});`,`[After Effects] 3D 레이어 X/Y Rotation에 익스프레션
-Y Rotation: Math.cos(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*34)}
-X Rotation: Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*26)}`],
+});`,`[After Effects] 레이어를 3D로 켜고, 속성마다 따로 붙여 넣기
+Y Rotation에 익스프레션:
+Math.cos(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*34)};
+X Rotation에 익스프레션:
+Math.sin(time * 2 * Math.PI / ${f2(p.dur*2,1)}) * ${Math.round(p.amt*26)};`],
 loop:[`/* 무한 루프: 처음(0%)과 끝(100%)의 상태를 똑같이 */
 .spinner { animation: spin ${f2(p.dur*2,1)}s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -1427,6 +1445,7 @@ rates:p=>({web:`/* 같은 움직임을 정한 프레임 수로만 보여 주기:
 .fps-30 { animation: move 1s steps(30) infinite alternate; }
 .fps-24 { animation: move 1s steps(24) infinite alternate; }
 .fps-12 { animation: move 1s steps(12) infinite alternate; }
+@keyframes move { from { transform: translateX(-300px); } to { transform: translateX(300px); } }
 /* 60fps는 그냥 linear/ease (브라우저 기본 갱신) */
 
 // GSAP 전체를 24fps로
@@ -1482,41 +1501,52 @@ push:[`/* 푸시: 새 장면이 앞 장면을 밀어내며 들어옴 (${dir}으�
 .scene-a.out { animation: a ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
 .scene-b.in  { animation: b ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
 @keyframes a { to   { transform: translate(${tx}, ${ty}); } }
-@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); } }`,`[Premiere Pro] Video Transitions → Slide → Push (방향: ${dir}), 길이 ${td}초
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); } }
+// 전환 시작: sceneA.classList.add("out"); sceneB.classList.add("in");`,`[Premiere Pro] Video Transitions → Slide → Push (방향: ${dir}), 길이 ${td}초
 [After Effects] 두 장면의 Position을 함께 한 화면 크기만큼 이동, 키프레임 F9`],
 whip:[`/* 휩 전환: 아주 빠른 푸시 + 방향 블러 */
 .scene-a.out { animation: a ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
 .scene-b.in  { animation: b ${td}s cubic-bezier(.87, 0, .13, 1) forwards; }
 @keyframes a { 50% { filter: blur(12px); } to { transform: translate(${tx}, ${ty}); filter: blur(0); } }
-@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); filter: blur(12px); } }`,`[After Effects] 앞 장면 끝과 다음 장면 시작에 Position 키프레임 (${td}초)
+@keyframes b { from { transform: translate(${inv(tx)}, ${inv(ty)}); filter: blur(12px); } }
+// 전환 시작: sceneA.classList.add("out"); sceneB.classList.add("in");`,`[After Effects] 앞 장면 끝과 다음 장면 시작에 Position 키프레임 (${td}초)
 Influence 90%의 아주 강한 Easy Ease + Motion Blur 켜기 (또는 Directional Blur 키프레임)`],
 zoom:[`/* 줌 전환: 앞 장면으로 확 들어갔다가 다음 장면이 확대된 상태에서 풀림 */
 .scene-a.out { animation: za ${f2(p.td/2,2)}s cubic-bezier(.55, .055, .675, .19) forwards; }
 .scene-b.in  { animation: zb ${f2(p.td/2,2)}s cubic-bezier(.215, .61, .355, 1) both ${f2(p.td/2,2)}s; }
 @keyframes za { to { transform: scale(3.2); filter: blur(12px); } }
-@keyframes zb { from { transform: scale(2.6); filter: blur(12px); } }`,`[After Effects] 앞 장면 Scale 100 → 320% (앞 절반, Ease In), 다음 장면 260 → 100% (뒤 절반, Ease Out)
+@keyframes zb { from { transform: scale(2.6); filter: blur(12px); } }
+// 전환 시작: sceneA.classList.add("out"); sceneB.classList.add("in");`,`[After Effects] 앞 장면 Scale 100 → 320% (앞 절반, Ease In), 다음 장면 260 → 100% (뒤 절반, Ease Out)
 Effect → Blur → Radial Blur(Zoom) 또는 Camera Lens Blur를 전환 순간에만 키프레임`],
 portal:[`/* 화면 속으로: 앞 장면 안의 '화면'에 다음 장면을 넣고 그 화면으로 확대 */
 .scene-a { transform-origin: 50% 50%; }   /* 화면의 중심 */
 .scene-a.go { animation: in ${td}s cubic-bezier(.55, .055, .675, .19) forwards; }
 @keyframes in { to { transform: scale(2.94); } }   /* 화면 폭이 전체의 34%일 때 1/0.34 */
-.screen { overflow: hidden; } /* 안에 다음 장면을 축소해 넣어 둠 */`,`[After Effects] 다음 장면 컴포지션을 앞 장면의 모니터 화면 안에 넣기 (Corner Pin 또는 크기만 맞춤)
+.screen { overflow: hidden; } /* 안에 다음 장면을 축소해 넣어 둠 */
+// 전환 시작: sceneA.classList.add("go");`,`[After Effects] 다음 장면 컴포지션을 앞 장면의 모니터 화면 안에 넣기 (Corner Pin 또는 크기만 맞춤)
 두 레이어를 Null에 묶고 Null의 Scale을 100 → 294%로 (${td}초), 앵커 포인트는 화면 중심
 화면이 꽉 찬 순간 다음 장면 원본으로 컷`],
 morph:[`// 모프 전환: 앞 장면의 모양이 다음 장면의 모양으로 바뀌며 이어짐
 gsap.to("#circle", { morphSVG: "#square", x: 280, duration: ${td}, ease: "power2.inOut" });
 gsap.to(".scene-b", { opacity: 1, duration: ${td} });`,`[After Effects] 앞 장면의 원 모양 레이어 Path → 다음 장면의 사각형 Path를 복사해 ${td}초 뒤 키프레임
 Position·색도 같은 시간에 바꾸고, 배경은 Cross Dissolve`],
-camera:[`/* 카메라 이동 전환: 두 장면을 한 판 위에 나란히 두고 판 전체를 이동 */
-.board { display: flex; gap: 15vw; animation: move ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
-@keyframes move { to { transform: translate(${p.dir==='l'||p.dir==='r'?(p.dir==='l'?'-':'')+'115vw':'0'}, ${p.dir==='u'||p.dir==='d'?(p.dir==='u'?'-':'')+'115vh':'0'}); } }`,`[After Effects] 두 장면을 한 컴포지션에 나란히 배치 (사이 간격 15%)
+camera:[`/* 카메라 이동 전환: 두 장면을 한 판 위에 이어 두고 판 전체를 이동 (${dir}) */
+<div class="board">${p.dir==='r'||p.dir==='d'?'<div class="scene-b"></div><div class="scene-a"></div>':'<div class="scene-a"></div><div class="scene-b"></div>'}</div>
+.board { display: flex; flex-direction: ${p.dir==='u'||p.dir==='d'?'column':'row'}; gap: ${p.dir==='u'||p.dir==='d'?'15vh':'15vw'};
+  animation: move ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
+.board > div { flex: none; width: 100vw; height: 100vh; }
+@keyframes move {
+  from { transform: translate(${{l:'0, 0',r:'-115vw, 0',u:'0, 0',d:'0, -115vh'}[p.dir]}); }
+  to   { transform: translate(${{l:'-115vw, 0',r:'0, 0',u:'0, -115vh',d:'0, 0'}[p.dir]}); }
+}`,`[After Effects] 두 장면을 한 컴포지션에 나란히 배치 (사이 간격 15%)
 카메라(또는 전체를 묶은 Null)를 ${td}초 동안 옆 장면으로 이동, F9
 앞쪽에 잎사귀 같은 레이어를 두고 더 빨리 지나가게 하면 입체감`],
-obj:[`/* 오브젝트 와이프: 화면을 가로지르는 물체 뒤로 다음 장면이 드러남 */
-.wiper { animation: wipe ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
-.scene-b { clip-path: inset(0 0 0 100%); animation: reveal ${td}s cubic-bezier(.645, .045, .355, 1) forwards; }
-@keyframes wipe   { from { transform: translateX(100vw); } to { transform: translateX(-50vw); } }
-@keyframes reveal { to { clip-path: inset(0 0 0 0); } }`,`[After Effects] 화면을 지나가는 물체 레이어를 Tracking 또는 키프레임으로 이동 (${td}초)
+obj:[`/* 오브젝트 와이프: 화면을 가로지르는 물체 뒤로 다음 장면이 드러남 (${dir}) */
+/* 두 애니메이션을 모두 linear로 두어야 물체의 뒤쪽 가장자리와 드러나는 선이 맞습니다 */
+.wiper { position: absolute; top: 0; left: 0; ${p.dir==='l'||p.dir==='r'?'width: 50vw; height: 100vh;':'width: 100vw; height: 50vh;'} animation: wipe ${td}s linear forwards; }
+.scene-b { clip-path: ${{l:'inset(0 0 0 100%)',r:'inset(0 100% 0 0)',u:'inset(100% 0 0 0)',d:'inset(0 0 100% 0)'}[p.dir]}; animation: reveal ${td}s linear forwards; }
+@keyframes wipe { from { transform: ${{l:'translateX(100vw)',r:'translateX(-50vw)',u:'translateY(100vh)',d:'translateY(-50vh)'}[p.dir]}; } to { transform: ${{l:'translateX(-50vw)',r:'translateX(100vw)',u:'translateY(-50vh)',d:'translateY(100vh)'}[p.dir]}; } }
+@keyframes reveal { 0%, 33.3% { clip-path: ${{l:'inset(0 0 0 100%)',r:'inset(0 100% 0 0)',u:'inset(100% 0 0 0)',d:'inset(0 0 100% 0)'}[p.dir]}; } 100% { clip-path: inset(0); } }`,`[After Effects] 화면을 지나가는 물체 레이어를 Tracking 또는 키프레임으로 이동 (${td}초)
 물체의 뒤쪽 가장자리를 따라가는 마스크를 다음 장면에 걸기 (Track Matte: Alpha)`],
 leak:[`/* 빛 번짐 전환: 밝게 타오르는 순간에 장면 교체 */
 .leak {
@@ -1529,10 +1559,16 @@ Blending Mode: Screen 또는 Add, 가장 밝은 순간에 아래 클립을 컷`]
 
 jl:p=>{const o=f2(p.off,1),m=p.mode;return{
 web:`// 화면과 소리를 다른 시점에 바꾸기 (장면 길이 ${f2(p.hold,1)}초)
-const CUT = ${f2(p.hold,1)};   // 화면이 바뀌는 시간
-${m==='plain'?'const AUDIO_CUT = CUT;                 // 일반 컷':m==='j'?`const AUDIO_CUT = CUT - ${o};   // J컷: 소리가 ${o}초 먼저`:m==='l'?`const AUDIO_CUT = CUT + ${o};   // L컷: 소리가 ${o}초 늦게`:`// 첫 컷은 J컷 (소리 ${o}초 먼저), 둘째 컷은 L컷 (소리 ${o}초 늦게)`}
+${m==='both'?`const CUT1 = ${f2(p.hold,1)}, CUT2 = ${f2(p.hold*2,1)};   // 화면이 바뀌는 시간 (A→B, B→C)
+const AUDIO_CUT1 = CUT1 - ${o};   // 첫 컷은 J컷: 소리가 ${o}초 먼저
+const AUDIO_CUT2 = CUT2 + ${o};   // 둘째 컷은 L컷: 소리가 ${o}초 늦게
+setTimeout(() => { videoA.hidden = true; videoB.hidden = false; }, CUT1 * 1000);
+setTimeout(() => { videoB.hidden = true; videoC.hidden = false; }, CUT2 * 1000);
+setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT1 * 1000);
+setTimeout(() => { audioB.pause(); audioC.play(); }, AUDIO_CUT2 * 1000);`:`const CUT = ${f2(p.hold,1)};   // 화면이 바뀌는 시간
+${m==='plain'?'const AUDIO_CUT = CUT;                 // 일반 컷':m==='j'?`const AUDIO_CUT = CUT - ${o};   // J컷: 소리가 ${o}초 먼저`:`const AUDIO_CUT = CUT + ${o};   // L컷: 소리가 ${o}초 늦게`}
 setTimeout(() => { videoA.hidden = true; videoB.hidden = false; }, CUT * 1000);
-setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT * 1000);`,
+setTimeout(() => { audioA.pause(); audioB.play(); }, AUDIO_CUT * 1000);`}`,
 ae:`[Premiere Pro]
 1) 화면과 소리 클립의 연결 풀기: 클립 선택 → 우클릭 Unlink (또는 Alt/Option 누른 채 선택)
 2) Rolling Edit 도구(N)로 소리 줄의 편집점만 옮기기
