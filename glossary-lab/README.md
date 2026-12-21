@@ -22,3 +22,10 @@ Each demo runs live on a canvas. Change the sliders and options to see the effec
 9. **Frames and Texture**: frames and fps (60 / 30 / 24 / 12 compared), frame drops, motion blur and shutter angle, analog look (film grain, paper, scanline, dust and light-leak textures, gate weave, 1-pixel stepping in slow text)
 
 All animations and scene illustrations are drawn directly in code.
+
+## Updates
+
+- **2026-12-22**: Corrected both the English and Korean files. The demos and sections are unchanged.
+  - Spring: more accurate motion and exported code, including high damping
+  - Code export fixes: easing, speed ramp, virtual camera, rack focus, fly-through, frame rates, scene transitions, J-cut / L-cut
+  - After Effects expressions: camera shake, float and 3D tilt
