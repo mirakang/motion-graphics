@@ -25,7 +25,4 @@ All animations and scene illustrations are drawn directly in code.
 
 ## Updates
 
-- **2026-12-22**: Corrected both the English and Korean files. The demos and sections are unchanged.
-  - Spring: more accurate motion and exported code, including high damping
-  - Code export fixes: easing, speed ramp, virtual camera, rack focus, fly-through, frame rates, scene transitions, J-cut / L-cut
-  - After Effects expressions: camera shake, float and 3D tilt
+- **2026-12-22**: Corrected both the English and Korean files. 
